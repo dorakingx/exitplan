@@ -1,5 +1,6 @@
 {
   "draft": true,
+  "burnedCaptions": true,
   "totalSeconds": 160,
   "scenes": [
     {
@@ -13,7 +14,7 @@
       "data": "synthetic",
       "actions": [
         {
-          "at": 6.234,
+          "at": 6.231,
           "what": "scroll to holdings"
         }
       ],
@@ -41,19 +42,19 @@
     {
       "id": "s2-inputs",
       "source": "artifacts/video/raw/s2-inputs.webm",
-      "in": 1.2800000000000011,
-      "out": 23.28,
+      "in": 1.3200000000000003,
+      "out": 23.32,
       "editStart": 18,
       "editEnd": 40,
       "label": "App recording · Synthetic data · Deterministic demo",
       "data": "synthetic",
       "actions": [
         {
-          "at": 2.5,
+          "at": 2.554,
           "what": "type cash 20"
         },
         {
-          "at": 3.707,
+          "at": 3.759,
           "what": "zoom limits"
         }
       ],
@@ -76,7 +77,7 @@
       ],
       "zoom": [
         {
-          "at": 3.707,
+          "at": 3.759,
           "what": "zoom limits"
         }
       ],
@@ -99,20 +100,20 @@
       "data": "synthetic",
       "actions": [
         {
-          "at": 1.751,
+          "at": 1.752,
           "what": "click Compare plans"
         },
         {
-          "at": 2.554,
-          "what": "show outcome table"
+          "at": 2.555,
+          "what": "show result and outcome table"
         },
         {
           "at": 7.56,
           "what": "zoom cancel row"
         },
         {
-          "at": 17.575,
-          "what": "show plans"
+          "at": 17.576,
+          "what": "show table and plans"
         }
       ],
       "captions": [
@@ -149,8 +150,8 @@
     {
       "id": "s4-fork-proof",
       "source": "artifacts/video/raw/s4-fork-proof.webm",
-      "in": 10.600000000000001,
-      "out": 40.6,
+      "in": 10.520000000000003,
+      "out": 40.52,
       "editStart": 85,
       "editEnd": 115,
       "label": "Recorded result · Local fork of Devnet state",
@@ -198,11 +199,11 @@
       "data": "synthetic",
       "actions": [
         {
-          "at": 2.369,
+          "at": 2.411,
           "what": "compare with cash 1000"
         },
         {
-          "at": 2.976,
+          "at": 3.017,
           "what": "show no-plan verdict"
         }
       ],

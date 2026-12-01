@@ -31,37 +31,37 @@ The closest single sale — thirty-four NO C — reaches the cash, but if the gr
 Selling thirty-five YES A and thirty-five YES B together gives twenty point five eight, and every outcome, including cancellation, stays within its limit.
 
 9
-00:01:25,350 --> 00:01:39,236
+00:01:25,310 --> 00:01:39,196
 On a local fork running the real pm-AMM program, redeeming every pair plus two sells fits in one transaction: about one point one million compute units and under nine hundred bytes.
 
 10
-00:01:39,236 --> 00:01:44,376
+00:01:39,196 --> 00:01:44,336
 If the second sale would fall short, the whole transaction reverts.
 
 11
-00:01:44,376 --> 00:01:54,350
+00:01:44,336 --> 00:01:54,310
 Across eight test cases fixed before running, ExitPlan was the only method meeting the limits in three and kept more value in two.
 
 12
-00:01:55,350 --> 00:02:11,604
+00:01:55,270 --> 00:02:11,524
 If nothing in this candidate set meets your conditions, ExitPlan says so plainly, and it does not claim that no solution exists in the whole market.
 
 13
-00:02:11,604 --> 00:02:14,350
+00:02:11,524 --> 00:02:14,270
 There is nothing to sign.
 
 14
-00:02:15,350 --> 00:02:24,767
+00:02:15,270 --> 00:02:24,687
 What is shown on a local fork: the plan fits in one transaction, it is atomic, and on fixed snapshots it did better than the best single sale in five of eight cases and the same in three.
 
 15
-00:02:24,767 --> 00:02:27,587
+00:02:24,687 --> 00:02:27,507
 Not yet shown: execution on Devnet and real user demand.
 
 16
-00:02:27,587 --> 00:02:29,350
+00:02:27,507 --> 00:02:29,270
 This runs on Devnet with mock USDC.
 
 17
-00:02:30,350 --> 00:02:39,350
+00:02:30,230 --> 00:02:39,230
 If you hold multi-outcome positions on pm-AMM, try ExitPlan on Devnet and tell us what limits you would set.
