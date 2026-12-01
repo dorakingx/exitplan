@@ -5,15 +5,15 @@
     {
       "id": "s1-problem",
       "source": "artifacts/video/raw/s1-problem.webm",
-      "in": 5.760000000000002,
-      "out": 23.76,
+      "in": 5.84,
+      "out": 23.84,
       "editStart": 0,
       "editEnd": 18,
       "label": "App recording · Synthetic data · Deterministic demo",
       "data": "synthetic",
       "actions": [
         {
-          "at": 6.159,
+          "at": 6.234,
           "what": "scroll to holdings"
         }
       ],
@@ -49,11 +49,11 @@
       "data": "synthetic",
       "actions": [
         {
-          "at": 2.496,
+          "at": 2.5,
           "what": "type cash 20"
         },
         {
-          "at": 3.702,
+          "at": 3.707,
           "what": "zoom limits"
         }
       ],
@@ -76,7 +76,7 @@
       ],
       "zoom": [
         {
-          "at": 3.702,
+          "at": 3.707,
           "what": "zoom limits"
         }
       ],
@@ -91,27 +91,27 @@
     {
       "id": "s3-compare",
       "source": "artifacts/video/raw/s3-compare.webm",
-      "in": 5.439999999999998,
-      "out": 50.44,
+      "in": 5.359999999999999,
+      "out": 50.36,
       "editStart": 40,
       "editEnd": 85,
       "label": "App recording · Synthetic data · Deterministic demo",
       "data": "synthetic",
       "actions": [
         {
-          "at": 1.72,
+          "at": 1.751,
           "what": "click Compare plans"
         },
         {
-          "at": 2.524,
+          "at": 2.554,
           "what": "show outcome table"
         },
         {
-          "at": 7.529,
+          "at": 7.56,
           "what": "zoom cancel row"
         },
         {
-          "at": 17.54,
+          "at": 17.575,
           "what": "show plans"
         }
       ],
@@ -134,7 +134,7 @@
       ],
       "zoom": [
         {
-          "at": 7.529,
+          "at": 7.56,
           "what": "zoom cancel row"
         }
       ],
@@ -149,8 +149,8 @@
     {
       "id": "s4-fork-proof",
       "source": "artifacts/video/raw/s4-fork-proof.webm",
-      "in": 10.520000000000003,
-      "out": 40.52,
+      "in": 10.600000000000001,
+      "out": 40.6,
       "editStart": 85,
       "editEnd": 115,
       "label": "Recorded result · Local fork of Devnet state",
@@ -190,19 +190,19 @@
     {
       "id": "s6-failure",
       "source": "artifacts/video/raw/s6-failure.webm",
-      "in": 3.280000000000001,
-      "out": 23.28,
+      "in": 3.3200000000000003,
+      "out": 23.32,
       "editStart": 115,
       "editEnd": 135,
       "label": "App recording · Synthetic data · Deterministic demo",
       "data": "synthetic",
       "actions": [
         {
-          "at": 2.34,
+          "at": 2.369,
           "what": "compare with cash 1000"
         },
         {
-          "at": 2.947,
+          "at": 2.976,
           "what": "show no-plan verdict"
         }
       ],
@@ -230,8 +230,8 @@
     {
       "id": "s7-scope",
       "source": "artifacts/video/raw/s7-scope.webm",
-      "in": 3.5199999999999996,
-      "out": 18.52,
+      "in": 2.7600000000000016,
+      "out": 17.76,
       "editStart": 135,
       "editEnd": 150,
       "label": "Explainer",
@@ -240,16 +240,16 @@
       "captions": [
         {
           "start": 135.35,
-          "end": 142.94036144578314,
-          "text": "What is proven: the plan fits and is atomic, and it beats single sales on fixed snapshots."
+          "end": 144.76726618705035,
+          "text": "What is shown on a local fork: the plan fits in one transaction, it is atomic, and on fixed snapshots it did better than the best single sale in five of eight cases and the same in three."
         },
         {
-          "start": 142.94036144578314,
-          "end": 146.39819277108433,
-          "text": "What is not yet proven: real user demand."
+          "start": 144.76726618705035,
+          "end": 147.58741007194246,
+          "text": "Not yet shown: execution on Devnet and real user demand."
         },
         {
-          "start": 146.39819277108433,
+          "start": 147.58741007194246,
           "end": 149.35,
           "text": "This runs on Devnet with mock USDC."
         }

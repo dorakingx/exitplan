@@ -51,15 +51,15 @@ If nothing in this candidate set meets your conditions, ExitPlan says so plainly
 There is nothing to sign.
 
 14
-00:02:15,350 --> 00:02:22,940
-What is proven: the plan fits and is atomic, and it beats single sales on fixed snapshots.
+00:02:15,350 --> 00:02:24,767
+What is shown on a local fork: the plan fits in one transaction, it is atomic, and on fixed snapshots it did better than the best single sale in five of eight cases and the same in three.
 
 15
-00:02:22,940 --> 00:02:26,398
-What is not yet proven: real user demand.
+00:02:24,767 --> 00:02:27,587
+Not yet shown: execution on Devnet and real user demand.
 
 16
-00:02:26,398 --> 00:02:29,350
+00:02:27,587 --> 00:02:29,350
 This runs on Devnet with mock USDC.
 
 17

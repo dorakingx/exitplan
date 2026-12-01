@@ -7,20 +7,21 @@
 - **Selection** (`SELECTION_RULE`): feasible → smallest worst-outcome reduction of cash+payout → lower fee → fewer instructions → larger G_min → id.
 - **Outputs:** two passes on the same frozen state S0: (a) the app's off-chain estimate with a 50 bps minOutput buffer; (b) **exact** per-sell outputs from simulating each candidate on the LiteSVM fork (minOut = exact). The verdict column uses (b). The "finished tx" column is the full transaction of the plan chosen by (a), as the app would build it.
 - **Case split:** `dev-1` was used during development. `h1`–`h8` were written and committed (`50313e2`) **before their first run** and were not used for tuning.
+- **Freeze evidence (honest note):** commit `50313e2` contains only the case files. The search/selection code used by the first held-out runs (21:22–21:23 JST) was first committed later in `056b632`; file modification times (21:10–21:12) indicate it was unchanged, but git alone cannot prove it. All held-out cases were therefore **re-run with committed code `e361a14`** (recorded as `gitCommit` in each `result.json`, `gitDirty: false`); verdicts were identical to the first runs. The table shows these re-runs.
 
 ## Results (fork, latest run per case — `artifacts/runs/benchmark-summary.json`)
 
 | case | type | baseline (exact) worst reduction | ExitPlan (exact) worst reduction | ExitPlan plan | feasible base/ExitPlan | verdict | finished tx: sim · CU · bytes · checks |
 |---|---|---|---|---|---|---|---|
 | dev-1 | development | 1.618 (G 9.000) | 1.275 (G 9.000) | s2:yes0x5262406+yes1x5370557 | 5/490 | value: smaller worst reduction | ok · 1,079,047 · 873 · pass |
-| h1 | held-out | none | 1.775 (G 6.170) | s2:yes0x7944657+yes1x7944662 | 0/134 | feasibility: only ExitPlan | ok · 1,059,917 · 844 · pass |
-| h2 | held-out | 1.175 (G 3.000) | 0.843 (G 3.129) | s2:yes0x3972328+yes1x3972330 | 38/865 | value: smaller worst reduction | ok · 1,059,937 · 844 · pass |
-| h3 | held-out | 2.157 (G 5.000) | 2.157 (G 5.000) | s1:no1x7157456 | 8/26 | no difference | ok · 575,104 · 612 · pass |
+| h1 | held-out | none | 1.775 (G 6.170) | s2:yes0x7944428+yes1x7944432 | 0/134 | feasibility: only ExitPlan | ok · 1,060,003 · 844 · pass |
+| h2 | held-out | 1.175 (G 3.000) | 0.843 (G 3.129) | s2:yes0x3972213+yes1x3972215 | 38/865 | value: smaller worst reduction | ok · 1,059,924 · 844 · pass |
+| h3 | held-out | 2.157 (G 5.000) | 2.157 (G 5.000) | s1:no1x7157319 | 8/26 | no difference | ok · 575,081 · 612 · pass |
 | h4 | held-out | 0.000 (G 7.668) | 0.000 (G 7.668) | pairs | 1/1 | no difference | ok · 17,675 · 537 · pass |
 | h5 | held-out | none | none | — | 0/0 | no plan (both) | — |
-| h6 | held-out | 1.406 (G 5.000) | 0.000 (G 5.000) | s2:yes0x3704805+yes2x4362096 | 12/801 | value: smaller worst reduction | ok · 1,119,674 · 844 · pass |
-| h7 | held-out | none | 1.359 (G 4.321) | s2:yes0x5253836+yes1x5680192 | 0/70 | feasibility: only ExitPlan | ok · 1,049,126 · 844 · pass |
-| h8 | held-out | none | 0.000 (G 27.507) | s2:yes0x25761589+yes1x25761622 | 0/442 | feasibility: only ExitPlan | ok · 1,060,948 · 844 · pass |
+| h6 | held-out | 1.406 (G 5.000) | 0.000 (G 5.000) | s2:yes0x2556585+yes2x4985213 | 12/801 | value: smaller worst reduction | ok · 1,119,344 · 844 · pass |
+| h7 | held-out | none | 1.359 (G 4.321) | s2:yes0x5253712+yes1x5679775 | 0/70 | feasibility: only ExitPlan | ok · 1,049,114 · 844 · pass |
+| h8 | held-out | none | 0.000 (G 27.508) | s2:yes0x25759840+yes1x25759872 | 0/442 | feasibility: only ExitPlan | ok · 1,061,043 · 844 · pass |
 
 Amounts in mUSDC (worst reduction = max over outcomes of the guaranteed drop in cash+payout; G = guaranteed cash).
 
@@ -31,7 +32,8 @@ Amounts in mUSDC (worst reduction = max over outcomes of the guaranteed drop in 
 
 ## Counter-examples and limits
 - The synthetic fixture (`tests/domain.test.ts`) shows that dropping the cancel state would wrongly accept "sell 35 NO C" (cancel −14.42 vs limit 10).
-- Cash-target boundaries are probed, but the interior of the feasible region and every loss-limit boundary are **not** exhaustively covered by the 5% grid; the search can miss better plans between grid points (it reports "none in this candidate set", never "no solution exists").
+- Cash-target boundaries are probed, but the interior of the feasible region and every loss-limit boundary are **not** exhaustively covered; the search reports "none in this candidate set", never "no solution exists".
+- **Structural gap (found by independent review):** the two-sale candidates (grid × grid plus a one-sided deficit fill) have no joint balancing step, so the balanced optimum is usually missed. Synthetic example: the search picks 35 + 35 YES (worst reduction 14.42, G 20.58) while 34.0136 + 34.0136 is feasible with worst reduction 14.01 and G 20.00. This biases the comparison **against** ExitPlan (the single-sale inverse search is already optimal for one token), so the reported improvements are conservative; a balancing step is the next planned improvement and would be evaluated as a new, separately labelled rule version.
 - Pools are 100 mUSDC per leg; positions were created by the test holder; results are not market-wide performance claims.
 - Devnet execution is not part of this table (see `feasibility.md`).
 

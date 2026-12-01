@@ -24,8 +24,8 @@ for (const sc of raw) {
   const out = path.join(encDir, `${sc.id}.mp4`);
   execFileSync("ffmpeg", ["-y", "-v", "error", "-ss", inT.toFixed(3), "-to", outT.toFixed(3), "-i", src,
     "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo",
-    "-vf", `fps=30,scale=1920:1080:flags=lanczos,format=yuv420p,fade=t=in:st=0:d=0.125:color=0x0b1c2a,fade=t=out:st=${(len - 0.125).toFixed(3)}:d=0.125:color=0x0b1c2a`,
-    "-map", "0:v", "-map", "1:a", "-shortest", "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-c:a", "aac", "-b:a", "160k", "-ar", "48000", out]);
+    "-vf", `fps=30,scale=1920:1080:flags=lanczos,fade=t=in:st=0:d=0.125:color=0x0b1c2a,fade=t=out:st=${(len - 0.125).toFixed(3)}:d=0.125:color=0x0b1c2a,format=yuv420p`,
+    "-map", "0:v", "-map", "1:a", "-shortest", "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-profile:v", "high", "-c:a", "aac", "-b:a", "160k", "-ar", "48000", out]);
   clips.push(out);
   for (const c of sc.captions) { srt.push(String(n++), `${ts(t + c.start)} --> ${ts(t + c.end)}`, c.text, ""); }
   timeline.push({ id: sc.id, source: sc.file, in: inT, out: outT, editStart: t, editEnd: t + len, label: sc.label, data: sc.data, actions: sc.actions, captions: sc.captions.map((c: { start: number; end: number; text: string }) => ({ ...c, start: t + c.start, end: t + c.end })), zoom: sc.actions.filter((a: { what: string }) => a.what.startsWith("zoom")), speed: 1, fade: { in: 0.125, out: 0.125, color: "#0b1c2a" }, narration: null });

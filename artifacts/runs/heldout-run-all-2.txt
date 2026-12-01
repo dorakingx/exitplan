@@ -1,0 +1,61 @@
+=== benchmarks/cases/h1.json
+S0 holdings yes ["26481429","26481443","0"] no ["0","0","27872201"] cash "960000000" clock "1796129547" prices ["0.4077","0.4077","0.2616"]
+EXACT search {"candidates":{"baseline":232,"exitplan":2003,"pairsOnly":0,"none":1},"feasible":{"baseline":0,"exitplan":134},"exitplanBest":{"id":"s2:yes0x7944428+yes1x7944432","gMin":"6169615","gExpected":"6169615","maxReduction":"1774817","deltas":[["win:0","-1774813","5000000"],["win:1","-1774817","5000000"],["win:2","6169615","0"],["cancel","6169615","1000000"]],"fee":"125910"},"exactSims":1173}
+estimate − exact net (raw units): n 1167 median|err| 5 max|err| 11 estimate>exact count 850
+FINISHED {"label":"estimate-exitplan","plan":"s2:yes0x7944428+yes1x7944432","size":844,"ixCount":4,"ataCreates":0,"verify":{"ok":true,"errors":[]},"sim":{"ok":true,"cu":"1060003"},"simCashDelta":"6169615","gMin":"6138773","deltaErrs":[],"messageHash":"6124afcb6987ba0584a47cb4d5b2265a361ffc3c71ee7f8b248095b6ed4db730"}
+independence: combined "6169615" vs R+single+single "6169615"
+ROLLBACK {"failed":true,"err":"FailedTransactionMetadata(FailedTransactionMetadata { err: InstructionError(3, Custom(6007)), meta: TransactionMetadata { signature: 3EEUfpmENN6bLzY2UuYC4C61bjnys1seA71cqDw8Z8P626DLHx44DZDYxYPn8Q6gVAn1ZTbgdtzrkxiabhWy9yUp, logs: [\"Program ComputeBudget111111111111111111111111111111 invoke [1]\", \"Pro","tokenBalancesUnchanged":true,"solFeeCharged":"6400"}
+run 2026-12-01T12-50-26-463Z-h1
+=== benchmarks/cases/h2.json
+S0 holdings yes ["26481425","26481439","0"] no ["0","0","27872199"] cash "960000000" clock "1796129555" prices ["0.4077","0.4077","0.2616"]
+EXACT search {"candidates":{"baseline":136,"exitplan":1799,"pairsOnly":0,"none":1},"feasible":{"baseline":38,"exitplan":865},"baselineBest":{"id":"s1:no2x4174561","gMin":"3000001","gExpected":"3000001","maxReduction":"1174560","deltas":[["win:0","-1174560","10000000"],["win:1","-1174560","10000000"],["win:2","3000001","10000000"],["cancel","-1174560","10000000"]],"fee":"61224"},"exitplanBest":{"id":"s2:yes0x3972213+yes1x3972215","gMin":"3129185","gExpected":"3129185","maxReduction":"843030","deltas":[["win:0","-843028","10000000"],["win:1","-843030","10000000"],["win:2","3129185","10000000"],[
+estimate − exact net (raw units): n 585 median|err| 4 max|err| 11 estimate>exact count 416
+FINISHED {"label":"estimate-exitplan","plan":"s2:yes0x3972213+yes1x3972215","size":844,"ixCount":4,"ataCreates":0,"verify":{"ok":true,"errors":[]},"sim":{"ok":true,"cu":"1059924"},"simCashDelta":"3129185","gMin":"3113546","deltaErrs":[],"messageHash":"5bbad7531d33e957dffeaf6f603ceadcc41920a821484a6f0bd5d453cc263c8d"}
+FINISHED {"label":"estimate-baseline","plan":"s1:no2x4195701","size":612,"ixCount":3,"ataCreates":0,"verify":{"ok":true,"errors":[]},"sim":{"ok":true,"cu":"574937"},"simCashDelta":"3015086","gMin":"3000001","deltaErrs":[],"messageHash":"31ee5d1aa40363b12e8bcfacf395ea83f0b974ad76e0d0c8732e2102cdb2beb3"}
+independence: combined "3129185" vs R+single+single "3129185"
+ROLLBACK {"failed":true,"err":"FailedTransactionMetadata(FailedTransactionMetadata { err: InstructionError(3, Custom(6007)), meta: TransactionMetadata { signature: 8imwUP6m1YY3rBZwc1Pv9jzBkjcS7LCCRnLkCNpnxtPx7umaFLABvrqBBruNAxakbyZq13iBphMksFjG8WX2DqL, logs: [\"Program ComputeBudget111111111111111111111111111111 invoke [1]\", \"Prog","tokenBalancesUnchanged":true,"solFeeCharged":"6400"}
+run 2026-12-01T12-50-33-348Z-h2
+=== benchmarks/cases/h3.json
+S0 holdings yes ["38025951","0","0"] no ["0","21161505","0"] cash "970000000" clock "1796129560" prices ["0.4413","0.2781","0.3333"]
+EXACT search {"candidates":{"baseline":85,"exitplan":652,"pairsOnly":0,"none":1},"feasible":{"baseline":8,"exitplan":26},"baselineBest":{"id":"s1:no1x7157319","gMin":"5000000","gExpected":"5000000","maxReduction":"2157319","deltas":[["win:0","-2157319","4000000"],["win:1","5000000","4000000"],["win:2","-2157319","4000000"],["cancel","-2157319","4000000"]],"fee":"102040"},"exitplanBest":{"id":"s1:no1x7157319","gMin":"5000000","gExpected":"5000000","maxReduction":"2157319","deltas":[["win:0","-2157319","4000000"],["win:1","5000000","4000000"],["win:2","-2157319","4000000"],["cancel","-2157319","
+estimate − exact net (raw units): n 383 median|err| 1 max|err| 7 estimate>exact count 60
+FINISHED {"label":"estimate-exitplan","plan":"s1:no1x7193763","size":612,"ixCount":3,"ataCreates":0,"verify":{"ok":true,"errors":[]},"sim":{"ok":true,"cu":"575081"},"simCashDelta":"5025131","gMin":"5000001","deltaErrs":[],"messageHash":"5253a85d45bffcc15553d57248760c20931d596a5b92e091956f651a01135b21"}
+FINISHED {"label":"estimate-baseline","plan":"s1:no1x7193763","size":612,"ixCount":3,"ataCreates":0,"verify":{"ok":true,"errors":[]},"sim":{"ok":true,"cu":"575081"},"simCashDelta":"5025131","gMin":"5000001","deltaErrs":[],"messageHash":"5253a85d45bffcc15553d57248760c20931d596a5b92e091956f651a01135b21"}
+run 2026-12-01T12-50-39-487Z-h3
+=== benchmarks/cases/h4.json
+S0 holdings yes ["13904934","8523165","0"] no ["7668332","0","0"] cash "987000000" clock "1796129564" prices ["0.3504","0.3567","0.3333"]
+EXACT search {"candidates":{"baseline":42,"exitplan":442,"pairsOnly":1,"none":1},"feasible":{"baseline":1,"exitplan":1},"baselineBest":{"id":"pairs","gMin":"7668332","gExpected":"7668332","maxReduction":"0","deltas":[["win:0","0","0"],["win:1","0","0"],["win:2","0","0"],["cancel","0","0"]],"fee":"0"},"exitplanBest":{"id":"pairs","gMin":"7668332","gExpected":"7668332","maxReduction":"0","deltas":[["win:0","0","0"],["win:1","0","0"],["win:2","0","0"],["cancel","0","0"]],"fee":"0"},"exactSims":40}
+estimate − exact net (raw units): n 40 median|err| 6 max|err| 6 estimate>exact count 40
+FINISHED {"label":"estimate-exitplan","plan":"pairs","size":537,"ixCount":3,"ataCreates":0,"verify":{"ok":true,"errors":[]},"sim":{"ok":true,"cu":"17675"},"simCashDelta":"7668332","gMin":"7668332","deltaErrs":[],"messageHash":"87f52d0f5c22416a3cdd2c427fc18fcf91dd9e73ea939f56a22f02762c2a2c65"}
+FINISHED {"label":"estimate-baseline","plan":"pairs","size":537,"ixCount":3,"ataCreates":0,"verify":{"ok":true,"errors":[]},"sim":{"ok":true,"cu":"17675"},"simCashDelta":"7668332","gMin":"7668332","deltaErrs":[],"messageHash":"87f52d0f5c22416a3cdd2c427fc18fcf91dd9e73ea939f56a22f02762c2a2c65"}
+run 2026-12-01T12-50-43-530Z-h4
+=== benchmarks/cases/h5.json
+S0 holdings yes ["13904934","13904938","0"] no ["0","0","0"] cash "990000000" clock "1796129567" prices ["0.3717","0.3717","0.3333"]
+EXACT search {"candidates":{"baseline":41,"exitplan":441,"pairsOnly":0,"none":1},"feasible":{"baseline":0,"exitplan":0},"exactSims":40}
+estimate − exact net (raw units): n 40 median|err| 6 max|err| 7 estimate>exact count 40
+run 2026-12-01T12-50-46-620Z-h5
+=== benchmarks/cases/h6.json
+S0 holdings yes ["25268201","0","12463033"] no ["0","14093681","0"] cash "970000000" clock "1796129570" prices ["0.4439","0.2768","0.8067"]
+EXACT search {"candidates":{"baseline":248,"exitplan":2017,"pairsOnly":0,"none":1},"feasible":{"baseline":12,"exitplan":801},"baselineBest":{"id":"s1:yes2x6406104","gMin":"5000001","gExpected":"5000001","maxReduction":"1406103","deltas":[["win:0","5000001","5000000"],["win:1","5000001","0"],["win:2","-1406103","5000000"],["cancel","5000001","2000000"]],"fee":"102040"},"exitplanBest":{"id":"s2:yes0x2556585+yes2x4985213","gMin":"5000000","gExpected":"5000000","maxReduction":"0","deltas":[["win:0","2443415","5000000"],["win:1","5000000","0"],["win:2","14787","5000000"],["cancel","5000000","200000
+estimate − exact net (raw units): n 1300 median|err| 3 max|err| 8 estimate>exact count 110
+FINISHED {"label":"estimate-exitplan","plan":"s2:yes0x2615925+yes2x4985213","size":844,"ixCount":4,"ataCreates":0,"verify":{"ok":true,"errors":[]},"sim":{"ok":true,"cu":"1119344"},"simCashDelta":"5025134","gMin":"5000000","deltaErrs":[],"messageHash":"70f9880a288ed4d5e86a22a25f6b3b96a13694c691acf7473734b507554a0cff"}
+FINISHED {"label":"estimate-baseline","plan":"s1:yes2x6438738","size":612,"ixCount":3,"ataCreates":0,"verify":{"ok":true,"errors":[]},"sim":{"ok":true,"cu":"602960"},"simCashDelta":"5025134","gMin":"5000001","deltaErrs":[],"messageHash":"de2476207a7b8f5ad7c25cf1bb790d3badc2289e6fbb39afd70bc0a189923b3a"}
+independence: combined "5025134" vs R+single+single "5025134"
+ROLLBACK {"failed":true,"err":"FailedTransactionMetadata(FailedTransactionMetadata { err: InstructionError(3, Custom(6007)), meta: TransactionMetadata { signature: 5fUso3VSttJxqgkEGJBJ7VTmigAkhxWBTi91gn9dpkiLhircF93YCZGsr8nLvHgcHt7CoYaRUA5kXvkjGsrFxRxa, logs: [\"Program ComputeBudget111111111111111111111111111111 invoke [1]\", \"Pro","tokenBalancesUnchanged":true,"solFeeCharged":"6400"}
+run 2026-12-01T12-50-49-320Z-h6
+=== benchmarks/cases/h7.json
+S0 holdings yes ["21014849","33814518","0"] no ["0","0","14277225"] cash "969110000" clock "1796129578" prices ["0.3919","0.4290","0.2956"]
+EXACT search {"candidates":{"baseline":222,"exitplan":1963,"pairsOnly":0,"none":1},"feasible":{"baseline":0,"exitplan":70},"exitplanBest":{"id":"s2:yes0x5253712+yes1x5679775","gMin":"4321000","gExpected":"4321000","maxReduction":"1358775","deltas":[["win:0","-932712","3300000"],["win:1","-1358775","3300000"],["win:2","4321000","500000"],["cancel","4321000","1200000"]],"fee":"88183"},"exactSims":1184}
+estimate − exact net (raw units): n 1180 median|err| 2 max|err| 7 estimate>exact count 744
+FINISHED {"label":"estimate-exitplan","plan":"s2:yes0x5253712+yes1x5733489","size":844,"ixCount":4,"ataCreates":0,"verify":{"ok":true,"errors":[]},"sim":{"ok":true,"cu":"1049114"},"simCashDelta":"4342706","gMin":"4321000","deltaErrs":[],"messageHash":"c64c01ae50494219e12b3aecb54508e0569c44f9207473ee090c63a39206e519"}
+independence: combined "4342706" vs R+single+single "4342706"
+ROLLBACK {"failed":true,"err":"FailedTransactionMetadata(FailedTransactionMetadata { err: InstructionError(3, Custom(6007)), meta: TransactionMetadata { signature: 4EukNze7qhXtdZT61FyVeAqBAUsrkAda3wsKaF6exHdqiLiiE7dryxuaDL1rPqWrNmpukssYxdaGPNGmwo73xAN9, logs: [\"Program ComputeBudget111111111111111111111111111111 invoke [1]\", \"Pro","tokenBalancesUnchanged":true,"solFeeCharged":"6400"}
+run 2026-12-01T12-50-57-001Z-h7
+=== benchmarks/cases/h8.json
+S0 holdings yes ["85866135","85866242","0"] no ["0","0","0"] cash "920000000" clock "1796129584" prices ["0.5827","0.5827","0.3333"]
+EXACT search {"candidates":{"baseline":113,"exitplan":708,"pairsOnly":0,"none":1},"feasible":{"baseline":0,"exitplan":442},"exitplanBest":{"id":"s2:yes0x25759840+yes1x25759872","gMin":"27507898","gExpected":"27507898","maxReduction":"0","deltas":[["win:0","1748058","25000000"],["win:1","1748026","25000000"],["win:2","27507898","0"],["cancel","27507898","25000000"]],"fee":"561384"},"exactSims":644}
+estimate − exact net (raw units): n 642 median|err| 1 max|err| 2 estimate>exact count 127
+FINISHED {"label":"estimate-exitplan","plan":"s2:yes0x25759840+yes1x25759872","size":844,"ixCount":4,"ataCreates":0,"verify":{"ok":true,"errors":[]},"sim":{"ok":true,"cu":"1061043"},"simCashDelta":"27507898","gMin":"27370358","deltaErrs":[],"messageHash":"09b9b61b644032e6848e89481e461bde586db8119d40845963f61506fe0aa7e4"}
+independence: combined "27507898" vs R+single+single "27507898"
+ROLLBACK {"failed":true,"err":"FailedTransactionMetadata(FailedTransactionMetadata { err: InstructionError(3, Custom(6007)), meta: TransactionMetadata { signature: 4sZptA5zSvZW73Kp1gH5T9dVmbgHWMSRzTgHFCAiKRUQLH3LLdNNPkNXbDiQn7ohujrTBbyde9jHx7xMvXHKEL6F, logs: [\"Program ComputeBudget111111111111111111111111111111 invoke [1]\", \"Pro","tokenBalancesUnchanged":true,"solFeeCharged":"6400"}
+run 2026-12-01T12-51-04-171Z-h8

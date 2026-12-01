@@ -7,6 +7,7 @@ Status values: pass / fail / not-run / not-applicable. Version = git commit at t
 | Payoff matrix incl. cancel; pair redemption value-neutral | vitest `tests/domain.test.ts` | 15/15 | pass | 2026-12-01 |
 | Synthetic fixture 185.58/185.58/20.58/120.58; plan 1 rejected on cancel; no single sale feasible | vitest | as specified | pass | 2026-12-01 |
 | Boundaries ±1 raw unit (cash, loss), minOut lowering, overspend/duplicate leg | vitest | as specified | pass | 2026-12-01 |
+| Plan-shape comparison for re-check warning | vitest | 2/2 | pass | 2026-12-01 |
 | Send state: unknown on timeout, expiry needs finalized height + 2nd history miss, finalized err → failed, wrong cluster | vitest `tests/intent.test.ts` | 7/7 | pass | 2026-12-01 |
 | Independent verifier rejects flipped direction, amount, minOut, swapped leg, wrong payer, fee cap; message changed after review | vitest `tests/verify.test.ts` | 8/8 | pass | 2026-12-01 |
 | Mainnet / unknown genesis refused | vitest | refused | pass | 2026-12-01 |
@@ -22,5 +23,7 @@ Status values: pass / fail / not-run / not-applicable. Version = git commit at t
 | Multi-tab / reload / double click on a real send | browser on Devnet | logic unit-tested only | not-run | — |
 | 200 % zoom, screen reader | — | — | not-run | — |
 | LCP/INP/CLS lab measurement | — | — | not-run | — |
-| Independent review of maths/fairness/UX | — | — | not-run | — |
-| Demo video, narration, captions | — | — | not-run (rules + Devnet scene pending) | — |
+| Independent review of maths/fairness/UX | separate agent given code only, no conclusions | 0 critical, 2 major (live-flow lock-out on unsigned intent; clock in state hash), 10 minor; all fixed or documented in `e361a14` | pass (after fixes) | 2026-12-01 |
+| Held-out re-run with committed code | fork, `e361a14`, gitDirty false | identical verdicts | pass (fork) | 2026-12-01 |
+| Demo video (silent draft) | Playwright 1920×1080 + ffmpeg; see artifacts/video/qc/report.md | 160 s draft, captions, labels | pass (draft) | 2026-12-01 |
+| Narration (Gemini TTS) | — | AI voice unconfirmed | not-run | — |

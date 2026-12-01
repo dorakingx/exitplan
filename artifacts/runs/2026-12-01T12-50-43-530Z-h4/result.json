@@ -1,0 +1,359 @@
+{
+  "runId": "2026-12-01T12-50-43-530Z-h4",
+  "gitCommit": "e361a14cb50b59a128fd2ecaab2f96f59567d06f",
+  "gitDirty": false,
+  "case": {
+    "id": "h4",
+    "group": "8FzNhmEa8A5AtdQii4hUV8zyLJRLwJgejv62HrxZeBLt",
+    "note": "held-out: pairs on A cover the target",
+    "buys": [
+      {
+        "leg": 0,
+        "side": "yes",
+        "usdc": 5
+      },
+      {
+        "leg": 0,
+        "side": "no",
+        "usdc": 5
+      },
+      {
+        "leg": 1,
+        "side": "yes",
+        "usdc": 3
+      }
+    ],
+    "requiredCash": 2,
+    "allowedLoss": {
+      "win:0": 0,
+      "win:1": 0,
+      "win:2": 0,
+      "cancel": 0
+    },
+    "slippageBps": 50
+  },
+  "group": "8FzNhmEa8A5AtdQii4hUV8zyLJRLwJgejv62HrxZeBLt",
+  "cloneSlot": 528310961,
+  "programDataSha256": "72db63de2e5eb4f99f97f09a01cdf89be8f8e59fcbc27bfd1bfbd5eccdd80c09",
+  "S0": {
+    "holdings": {
+      "yes": [
+        "13904934",
+        "8523165",
+        "0"
+      ],
+      "no": [
+        "7668332",
+        "0",
+        "0"
+      ]
+    },
+    "cash": "987000000",
+    "clockUnix": "1796129564",
+    "stateHash": "65ea2de503f9bf41cdc9d7e43d12aca7c2ac2470a73f5ddb0093e4c3a5486b56"
+  },
+  "constraints": {
+    "requiredCash": "2000000",
+    "allowedLoss": {
+      "win:0": "0",
+      "win:1": "0",
+      "win:2": "0",
+      "cancel": "0"
+    }
+  },
+  "estimate": {
+    "report": {
+      "rule": {
+        "gridSteps": 20,
+        "singleTargetBoundary": [
+          "-1",
+          "0",
+          "1"
+        ],
+        "pairFillBoundary": [
+          "-1",
+          "0",
+          "1"
+        ],
+        "maxSells": 2,
+        "maxCandidates": 50000
+      },
+      "selectionRule": [
+        "feasible only",
+        "smallest maximum per-outcome reduction of cash+payout (ΔW_min)",
+        "smallest estimated swap fee",
+        "fewest pm-AMM instructions",
+        "largest guaranteed cash G_min",
+        "plan id (deterministic tie-break)"
+      ],
+      "quoter": "pm-AMM estimate @ 1796129564 (slippage 50 bps)",
+      "R": "7668332",
+      "tokens": [
+        {
+          "leg": 0,
+          "side": "yes",
+          "residual": "6236602",
+          "gridSize": 20,
+          "monotonic": true,
+          "monotonicNote": "grid quotes ok and minOut non-decreasing"
+        },
+        {
+          "leg": 1,
+          "side": "yes",
+          "residual": "8523165",
+          "gridSize": 20,
+          "monotonic": true,
+          "monotonicNote": "grid quotes ok and minOut non-decreasing"
+        }
+      ],
+      "quoteCalls": 40,
+      "quoteFailures": {},
+      "candidates": {
+        "baseline": 42,
+        "exitplan": 442,
+        "pairsOnly": 1,
+        "none": 1
+      },
+      "truncated": false,
+      "feasible": {
+        "baseline": 1,
+        "exitplan": 1
+      },
+      "rejectReasons": {
+        "cash below target": 1,
+        "reduction exceeds limit in win:0": 283,
+        "reduction exceeds limit in win:1": 351
+      },
+      "elapsedMs": 4
+    },
+    "baselineBest": {
+      "id": "pairs",
+      "gMin": "7668332",
+      "gExpected": "7668332",
+      "maxReduction": "0",
+      "deltas": [
+        [
+          "win:0",
+          "0",
+          "0"
+        ],
+        [
+          "win:1",
+          "0",
+          "0"
+        ],
+        [
+          "win:2",
+          "0",
+          "0"
+        ],
+        [
+          "cancel",
+          "0",
+          "0"
+        ]
+      ],
+      "fee": "0"
+    },
+    "exitplanBest": {
+      "id": "pairs",
+      "gMin": "7668332",
+      "gExpected": "7668332",
+      "maxReduction": "0",
+      "deltas": [
+        [
+          "win:0",
+          "0",
+          "0"
+        ],
+        [
+          "win:1",
+          "0",
+          "0"
+        ],
+        [
+          "win:2",
+          "0",
+          "0"
+        ],
+        [
+          "cancel",
+          "0",
+          "0"
+        ]
+      ],
+      "fee": "0"
+    }
+  },
+  "exact": {
+    "report": {
+      "rule": {
+        "gridSteps": 20,
+        "singleTargetBoundary": [
+          "-1",
+          "0",
+          "1"
+        ],
+        "pairFillBoundary": [
+          "-1",
+          "0",
+          "1"
+        ],
+        "maxSells": 2,
+        "maxCandidates": 50000
+      },
+      "selectionRule": [
+        "feasible only",
+        "smallest maximum per-outcome reduction of cash+payout (ΔW_min)",
+        "smallest estimated swap fee",
+        "fewest pm-AMM instructions",
+        "largest guaranteed cash G_min",
+        "plan id (deterministic tie-break)"
+      ],
+      "quoter": "exact LiteSVM simulation on S0 (minOut = exact net)",
+      "R": "7668332",
+      "tokens": [
+        {
+          "leg": 0,
+          "side": "yes",
+          "residual": "6236602",
+          "gridSize": 20,
+          "monotonic": true,
+          "monotonicNote": "grid quotes ok and minOut non-decreasing"
+        },
+        {
+          "leg": 1,
+          "side": "yes",
+          "residual": "8523165",
+          "gridSize": 20,
+          "monotonic": true,
+          "monotonicNote": "grid quotes ok and minOut non-decreasing"
+        }
+      ],
+      "quoteCalls": 40,
+      "quoteFailures": {},
+      "candidates": {
+        "baseline": 42,
+        "exitplan": 442,
+        "pairsOnly": 1,
+        "none": 1
+      },
+      "truncated": false,
+      "feasible": {
+        "baseline": 1,
+        "exitplan": 1
+      },
+      "rejectReasons": {
+        "cash below target": 1,
+        "reduction exceeds limit in win:0": 282,
+        "reduction exceeds limit in win:1": 350
+      },
+      "elapsedMs": 179
+    },
+    "baselineBest": {
+      "id": "pairs",
+      "gMin": "7668332",
+      "gExpected": "7668332",
+      "maxReduction": "0",
+      "deltas": [
+        [
+          "win:0",
+          "0",
+          "0"
+        ],
+        [
+          "win:1",
+          "0",
+          "0"
+        ],
+        [
+          "win:2",
+          "0",
+          "0"
+        ],
+        [
+          "cancel",
+          "0",
+          "0"
+        ]
+      ],
+      "fee": "0"
+    },
+    "exitplanBest": {
+      "id": "pairs",
+      "gMin": "7668332",
+      "gExpected": "7668332",
+      "maxReduction": "0",
+      "deltas": [
+        [
+          "win:0",
+          "0",
+          "0"
+        ],
+        [
+          "win:1",
+          "0",
+          "0"
+        ],
+        [
+          "win:2",
+          "0",
+          "0"
+        ],
+        [
+          "cancel",
+          "0",
+          "0"
+        ]
+      ],
+      "fee": "0"
+    },
+    "sims": 40
+  },
+  "estimateError": {
+    "n": 40,
+    "medianAbs": 6,
+    "maxAbs": 6,
+    "estAboveExact": 40
+  },
+  "finished": {
+    "exitplan": {
+      "label": "estimate-exitplan",
+      "plan": "pairs",
+      "size": 537,
+      "ixCount": 3,
+      "ataCreates": 0,
+      "verify": {
+        "ok": true,
+        "errors": []
+      },
+      "sim": {
+        "ok": true,
+        "cu": "17675"
+      },
+      "simCashDelta": "7668332",
+      "gMin": "7668332",
+      "deltaErrs": [],
+      "messageHash": "87f52d0f5c22416a3cdd2c427fc18fcf91dd9e73ea939f56a22f02762c2a2c65"
+    },
+    "baseline": {
+      "label": "estimate-baseline",
+      "plan": "pairs",
+      "size": 537,
+      "ixCount": 3,
+      "ataCreates": 0,
+      "verify": {
+        "ok": true,
+        "errors": []
+      },
+      "sim": {
+        "ok": true,
+        "cu": "17675"
+      },
+      "simCashDelta": "7668332",
+      "gMin": "7668332",
+      "deltaErrs": [],
+      "messageHash": "87f52d0f5c22416a3cdd2c427fc18fcf91dd9e73ea939f56a22f02762c2a2c65"
+    }
+  }
+}
