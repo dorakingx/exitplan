@@ -1,5 +1,5 @@
 {
-  "burnedCaptions": true,
+  "burnedCaptions": false,
   "scenes": [
     {
       "id": "s1-problem",
@@ -22,7 +22,7 @@
       ],
       "actions": [
         {
-          "at": 6.231,
+          "at": 6.199,
           "what": "scroll to holdings"
         }
       ],
@@ -54,11 +54,11 @@
       ],
       "actions": [
         {
-          "at": 2.554,
+          "at": 2.543,
           "what": "type cash 20"
         },
         {
-          "at": 3.759,
+          "at": 3.749,
           "what": "zoom limits"
         }
       ],
@@ -90,19 +90,19 @@
       ],
       "actions": [
         {
-          "at": 1.752,
+          "at": 1.721,
           "what": "click Compare plans"
         },
         {
-          "at": 2.555,
+          "at": 2.525,
           "what": "show result and outcome table"
         },
         {
-          "at": 7.56,
+          "at": 7.528,
           "what": "zoom cancel row"
         },
         {
-          "at": 17.576,
+          "at": 17.535,
           "what": "show table and plans"
         }
       ],
@@ -161,11 +161,11 @@
       ],
       "actions": [
         {
-          "at": 2.411,
+          "at": 2.362,
           "what": "compare with cash 1000"
         },
         {
-          "at": 3.017,
+          "at": 2.966,
           "what": "show no-plan verdict"
         }
       ],

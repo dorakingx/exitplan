@@ -1,9 +1,44 @@
 {
-  "updated": "2026-12-01T21:55:00+09:00",
-  "production": { "status": "not-run", "reason": "Devnet execution scene (s5) has no real evidence yet; recording deferred so no scene is faked." },
-  "qa": { "status": "not-run" },
-  "rule_compliance": { "status": "unconfirmed", "open": ["sponsor 'short demo' length/format", "AI voice permission", "prior publication / public timing", "platform 'private until judging' vs external video"] },
-  "upload": { "status": "not-run", "reason": "publication conditions unconfirmed; no external upload of any visibility" },
-  "post_publish_check": { "status": "not-applicable" },
-  "resume_when": ["Devnet execution recorded with signature + meta check", "official rules confirm demo format and AI-voice use", "owner approves publication"]
+  "updated": "2026-12-01T22:40:00+09:00",
+  "production": {
+    "status": "draft",
+    "file": "artifacts/video/exitplan-demo.draft.mp4",
+    "note": "silent, no burned-in captions; Devnet execution scene (s5) omitted until a real execution exists"
+  },
+  "qa": {
+    "status": "not-run"
+  },
+  "rule_compliance": {
+    "status": "unconfirmed",
+    "open": [
+      "sponsor 'short demo' length/format",
+      "AI voice permission",
+      "prior publication / public timing",
+      "platform 'private until judging' vs external video"
+    ]
+  },
+  "upload": {
+    "status": "not-run",
+    "reason": "publication conditions unconfirmed; no external upload of any visibility"
+  },
+  "post_publish_check": {
+    "status": "not-applicable"
+  },
+  "resume_when": [
+    "Devnet execution recorded with signature + meta check",
+    "official rules confirm demo format and AI-voice use",
+    "owner approves publication"
+  ],
+  "captions": {
+    "delivery": "external SRT uploaded as a YouTube caption track (not burned in, not embedded as mov_text)",
+    "file": "artifacts/video/exitplan-demo.srt",
+    "language": "en",
+    "upload_steps": [
+      "YouTube Studio → Content → the video → Subtitles",
+      "Add language: English",
+      "Add subtitles → Upload file → With timing → select exitplan-demo.srt",
+      "Publish the track; after publishing confirm English appears in the player's CC menu"
+    ],
+    "status": "not-run"
+  }
 }

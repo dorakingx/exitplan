@@ -25,5 +25,5 @@ Status values: pass / fail / not-run / not-applicable. Version = git commit at t
 | LCP/INP/CLS lab measurement | — | — | not-run | — |
 | Independent review of maths/fairness/UX | separate agent given code only, no conclusions | 0 critical, 2 major (live-flow lock-out on unsigned intent; clock in state hash), 10 minor; all fixed or documented in `e361a14` | pass (after fixes) | 2026-12-01 |
 | Held-out re-run with committed code | fork, `e361a14`, gitDirty false | identical verdicts | pass (fork) | 2026-12-01 |
-| Demo video (silent draft) | Playwright 1920×1080 + ffmpeg; see artifacts/video/qc/report.md | 160 s draft, captions, labels | pass (draft) | 2026-12-01 |
+| Demo video (silent draft) | Playwright 1920×1080 + ffmpeg; see artifacts/video/qc/report.md | 159.9 s draft, no burned-in captions, labels in top strip; English SRT validated for upload as a YouTube caption track | pass (draft) | 2026-12-01 |
 | Narration (Gemini TTS) | — | AI voice unconfirmed | not-run | — |

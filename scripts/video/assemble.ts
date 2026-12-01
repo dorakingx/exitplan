@@ -5,11 +5,12 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 const root = path.join(import.meta.dirname, "..", "..");
 const vdir = path.join(root, "artifacts", "video");
-const NOBURN = process.env.BURN === "0";
-const rawFile = JSON.parse(fs.readFileSync(path.join(vdir, NOBURN ? "timeline.raw.noburn.json" : "timeline.raw.json"), "utf8"));
+// Default: no burned-in captions (SRT uploaded separately). BURN=1 assembles the local QA preview with captions.
+const BURN = process.env.BURN === "1";
+const rawFile = JSON.parse(fs.readFileSync(path.join(vdir, BURN ? "timeline.raw.burn.json" : "timeline.raw.json"), "utf8"));
 const raw = Array.isArray(rawFile) ? rawFile : rawFile.scenes;
 const probe = (f: string) => Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f]).toString().trim());
-const encDir = path.join(vdir, NOBURN ? "raw-noburn" : "raw", "enc");
+const encDir = path.join(vdir, BURN ? "raw-burn" : "raw", "enc");
 fs.mkdirSync(encDir, { recursive: true });
 const clips: string[] = [];
 const timeline: unknown[] = [];
@@ -35,9 +36,9 @@ for (const sc of raw) {
 }
 const list = path.join(encDir, "list.txt");
 fs.writeFileSync(list, clips.map((c) => `file '${c}'`).join("\n"));
-const master = path.join(vdir, NOBURN ? "exitplan-demo.draft.noburn.mp4" : "exitplan-demo.draft.mp4");
+const master = path.join(vdir, BURN ? "exitplan-demo.draft.captions-preview.mp4" : "exitplan-demo.draft.mp4");
 execFileSync("ffmpeg", ["-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", list, "-c", "copy", "-movflags", "+faststart", master]);
-fs.writeFileSync(path.join(vdir, "exitplan-demo.draft.srt"), srt.join("\n"));
-const tlName = NOBURN ? "timeline.noburn.json" : "timeline.json";
-fs.writeFileSync(path.join(vdir, tlName), JSON.stringify({ draft: true, burnedCaptions: !NOBURN, totalSeconds: Number(t.toFixed(3)), scenes: timeline }, null, 2));
+fs.writeFileSync(path.join(vdir, "exitplan-demo.srt"), srt.join("\n"));
+const tlName = BURN ? "timeline.captions-preview.json" : "timeline.json";
+fs.writeFileSync(path.join(vdir, tlName), JSON.stringify({ draft: true, burnedCaptions: BURN, captions: { delivery: "external SRT (YouTube caption track)", file: "artifacts/video/exitplan-demo.srt", language: "en" }, totalSeconds: Number(t.toFixed(3)), scenes: timeline }, null, 2));
 console.log("draft", master, t.toFixed(2), "s");

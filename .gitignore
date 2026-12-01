@@ -16,4 +16,5 @@ playwright-report/
 artifacts/cache/
 .claude/
 artifacts/video/*.srt.bak
+artifacts/video/raw-burn/
 artifacts/video/raw-noburn/

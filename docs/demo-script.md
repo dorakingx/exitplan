@@ -2,7 +2,7 @@
 
 ExitPlan — cash out without guessing which outcome you give up
 
-Draft values: 180s target, en, 1080p MP4. Draft production values only; official length/format and AI-voice permission are unconfirmed.
+Draft values: 180s target, en, 1080p MP4. Captions: external English SRT uploaded to YouTube as a caption track; never burned in. Draft production values only; official length/format and AI-voice permission are unconfirmed.
 
 | # | id | start (min) | min s | data | mode | one point | judging |
 |---|---|---|---|---|---|---|---|

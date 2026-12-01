@@ -8,13 +8,15 @@ import { chromium, type Page } from "playwright";
 const root = path.join(import.meta.dirname, "..", "..");
 const scenes = JSON.parse(fs.readFileSync(path.join(root, "docs", "demo-scenes.json"), "utf8")).scenes as Scene[];
 const bench = JSON.parse(fs.readFileSync(path.join(root, "artifacts", "runs", "benchmark-summary.json"), "utf8"));
-const rawDir = path.join(root, "artifacts", "video", process.env.BURN === "0" ? "raw-noburn" : "raw");
 const BASE = "http://localhost:4173/";
 interface Scene { id: string; kind: string; min_seconds: number; text: string; mode: string; data: string }
 const W = 1920, H = 1080;
-/** BURN=0 records without burned-in captions (for a narrated version; the SRT is still produced). */
-const BURN = process.env.BURN !== "0";
+/** Captions are NOT burned in by default: the SRT is uploaded to YouTube as a separate caption track.
+ *  BURN=1 renders a preview copy with captions in a reserved bottom band (local QA only). */
+const BURN = process.env.BURN === "1";
 const TOP = 64, BAND = 200;
+const rawDir = path.join(root, "artifacts", "video", BURN ? "raw-burn" : "raw");
+
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 function cues(text: string, dur: number) {
@@ -141,4 +143,4 @@ for (const sc of scenes) {
   console.log("recorded", sc.id, recorded.toFixed(1), "s");
 }
 await browser.close();
-fs.writeFileSync(path.join(root, "artifacts", "video", BURN ? "timeline.raw.json" : "timeline.raw.noburn.json"), JSON.stringify({ burnedCaptions: BURN, scenes: timeline }, null, 2));
+fs.writeFileSync(path.join(root, "artifacts", "video", BURN ? "timeline.raw.burn.json" : "timeline.raw.json"), JSON.stringify({ burnedCaptions: BURN, scenes: timeline }, null, 2));

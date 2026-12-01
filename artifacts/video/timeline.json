@@ -1,20 +1,25 @@
 {
   "draft": true,
-  "burnedCaptions": true,
-  "totalSeconds": 160,
+  "burnedCaptions": false,
+  "captions": {
+    "delivery": "external SRT (YouTube caption track)",
+    "file": "artifacts/video/exitplan-demo.srt",
+    "language": "en"
+  },
+  "totalSeconds": 159.84,
   "scenes": [
     {
       "id": "s1-problem",
       "source": "artifacts/video/raw/s1-problem.webm",
-      "in": 5.84,
-      "out": 23.84,
+      "in": 5.960000000000001,
+      "out": 23.96,
       "editStart": 0,
       "editEnd": 18,
       "label": "App recording · Synthetic data · Deterministic demo",
       "data": "synthetic",
       "actions": [
         {
-          "at": 6.231,
+          "at": 6.199,
           "what": "scroll to holdings"
         }
       ],
@@ -50,11 +55,11 @@
       "data": "synthetic",
       "actions": [
         {
-          "at": 2.554,
+          "at": 2.543,
           "what": "type cash 20"
         },
         {
-          "at": 3.759,
+          "at": 3.749,
           "what": "zoom limits"
         }
       ],
@@ -77,7 +82,7 @@
       ],
       "zoom": [
         {
-          "at": 3.759,
+          "at": 3.749,
           "what": "zoom limits"
         }
       ],
@@ -92,27 +97,27 @@
     {
       "id": "s3-compare",
       "source": "artifacts/video/raw/s3-compare.webm",
-      "in": 5.359999999999999,
-      "out": 50.36,
+      "in": 0,
+      "out": 44.96,
       "editStart": 40,
-      "editEnd": 85,
+      "editEnd": 84.96000000000001,
       "label": "App recording · Synthetic data · Deterministic demo",
       "data": "synthetic",
       "actions": [
         {
-          "at": 1.752,
+          "at": 1.721,
           "what": "click Compare plans"
         },
         {
-          "at": 2.555,
+          "at": 2.525,
           "what": "show result and outcome table"
         },
         {
-          "at": 7.56,
+          "at": 7.528,
           "what": "zoom cancel row"
         },
         {
-          "at": 17.576,
+          "at": 17.535,
           "what": "show table and plans"
         }
       ],
@@ -135,7 +140,7 @@
       ],
       "zoom": [
         {
-          "at": 7.56,
+          "at": 7.528,
           "what": "zoom cancel row"
         }
       ],
@@ -150,27 +155,27 @@
     {
       "id": "s4-fork-proof",
       "source": "artifacts/video/raw/s4-fork-proof.webm",
-      "in": 10.520000000000003,
-      "out": 40.52,
-      "editStart": 85,
-      "editEnd": 115,
+      "in": 0,
+      "out": 29.96,
+      "editStart": 84.96000000000001,
+      "editEnd": 114.92000000000002,
       "label": "Recorded result · Local fork of Devnet state",
       "data": "fork",
       "actions": [],
       "captions": [
         {
-          "start": 85.35,
-          "end": 99.23624338624339,
+          "start": 85.31,
+          "end": 99.1962433862434,
           "text": "On a local fork running the real pm-AMM program, redeeming every pair plus two sells fits in one transaction: about one point one million compute units and under nine hundred bytes."
         },
         {
-          "start": 99.23624338624339,
-          "end": 104.37645502645503,
+          "start": 99.1962433862434,
+          "end": 104.33645502645504,
           "text": "If the second sale would fall short, the whole transaction reverts."
         },
         {
-          "start": 104.37645502645503,
-          "end": 114.35,
+          "start": 104.33645502645504,
+          "end": 114.31,
           "text": "Across eight test cases fixed before running, ExitPlan was the only method meeting the limits in three and kept more value in two."
         }
       ],
@@ -191,31 +196,31 @@
     {
       "id": "s6-failure",
       "source": "artifacts/video/raw/s6-failure.webm",
-      "in": 3.3200000000000003,
-      "out": 23.32,
-      "editStart": 115,
-      "editEnd": 135,
+      "in": 0.5599999999999987,
+      "out": 20.56,
+      "editStart": 114.92000000000002,
+      "editEnd": 134.92000000000002,
       "label": "App recording · Synthetic data · Deterministic demo",
       "data": "synthetic",
       "actions": [
         {
-          "at": 2.411,
+          "at": 2.362,
           "what": "compare with cash 1000"
         },
         {
-          "at": 3.017,
+          "at": 2.966,
           "what": "show no-plan verdict"
         }
       ],
       "captions": [
         {
-          "start": 115.35,
-          "end": 131.60433526011562,
+          "start": 115.27000000000001,
+          "end": 131.52433526011563,
           "text": "If nothing in this candidate set meets your conditions, ExitPlan says so plainly, and it does not claim that no solution exists in the whole market."
         },
         {
-          "start": 131.60433526011562,
-          "end": 134.35,
+          "start": 131.52433526011563,
+          "end": 134.27,
           "text": "There is nothing to sign."
         }
       ],
@@ -231,27 +236,27 @@
     {
       "id": "s7-scope",
       "source": "artifacts/video/raw/s7-scope.webm",
-      "in": 2.7600000000000016,
-      "out": 17.76,
-      "editStart": 135,
-      "editEnd": 150,
+      "in": 0,
+      "out": 14.96,
+      "editStart": 134.92000000000002,
+      "editEnd": 149.88000000000002,
       "label": "Explainer",
       "data": "summary",
       "actions": [],
       "captions": [
         {
-          "start": 135.35,
-          "end": 144.76726618705035,
+          "start": 135.27,
+          "end": 144.68726618705037,
           "text": "What is shown on a local fork: the plan fits in one transaction, it is atomic, and on fixed snapshots it did better than the best single sale in five of eight cases and the same in three."
         },
         {
-          "start": 144.76726618705035,
-          "end": 147.58741007194246,
+          "start": 144.68726618705037,
+          "end": 147.50741007194247,
           "text": "Not yet shown: execution on Devnet and real user demand."
         },
         {
-          "start": 147.58741007194246,
-          "end": 149.35,
+          "start": 147.50741007194247,
+          "end": 149.27,
           "text": "This runs on Devnet with mock USDC."
         }
       ],
@@ -267,17 +272,17 @@
     {
       "id": "s8-ask",
       "source": "artifacts/video/raw/s8-ask.webm",
-      "in": 0.2400000000000002,
-      "out": 10.24,
-      "editStart": 150,
-      "editEnd": 160,
+      "in": 0,
+      "out": 9.96,
+      "editStart": 149.88000000000002,
+      "editEnd": 159.84000000000003,
       "label": "End card (URL only once a public URL exists)",
       "data": "none",
       "actions": [],
       "captions": [
         {
-          "start": 150.35,
-          "end": 159.35,
+          "start": 150.23000000000002,
+          "end": 159.23000000000002,
           "text": "If you hold multi-outcome positions on pm-AMM, try ExitPlan on Devnet and tell us what limits you would set."
         }
       ],
