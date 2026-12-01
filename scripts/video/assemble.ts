@@ -1,0 +1,40 @@
+// Assemble the silent DRAFT: per-scene H.264 encode with 0.125 s dark fades, concat, SRT + timeline.
+// Output names say "draft"; this is not a rule-checked or narrated master.
+import fs from "node:fs";
+import path from "node:path";
+import { execFileSync } from "node:child_process";
+const root = path.join(import.meta.dirname, "..", "..");
+const vdir = path.join(root, "artifacts", "video");
+const raw = JSON.parse(fs.readFileSync(path.join(vdir, "timeline.raw.json"), "utf8"));
+const probe = (f: string) => Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f]).toString().trim());
+const encDir = path.join(vdir, "raw", "enc");
+fs.mkdirSync(encDir, { recursive: true });
+const clips: string[] = [];
+const timeline: unknown[] = [];
+const srt: string[] = [];
+let t = 0, n = 1;
+const ts = (s: number) => { const ms = Math.round(s * 1000); const h = Math.floor(ms / 3.6e6), m = Math.floor((ms % 3.6e6) / 6e4), sec = Math.floor((ms % 6e4) / 1000); return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(sec).padStart(2, "0")},${String(ms % 1000).padStart(3, "0")}`; };
+for (const sc of raw) {
+  if (sc.status === "pending") { timeline.push(sc); continue; }
+  const src = path.join(root, sc.file);
+  const dur = probe(src);
+  const lead = Math.max(0, dur - sc.recordedSeconds); // context start → scene t0
+  const inT = lead, outT = Math.min(dur, lead + sc.plannedSeconds);
+  const len = outT - inT;
+  const out = path.join(encDir, `${sc.id}.mp4`);
+  execFileSync("ffmpeg", ["-y", "-v", "error", "-ss", inT.toFixed(3), "-to", outT.toFixed(3), "-i", src,
+    "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo",
+    "-vf", `fps=30,scale=1920:1080:flags=lanczos,format=yuv420p,fade=t=in:st=0:d=0.125:color=0x0b1c2a,fade=t=out:st=${(len - 0.125).toFixed(3)}:d=0.125:color=0x0b1c2a`,
+    "-map", "0:v", "-map", "1:a", "-shortest", "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-c:a", "aac", "-b:a", "160k", "-ar", "48000", out]);
+  clips.push(out);
+  for (const c of sc.captions) { srt.push(String(n++), `${ts(t + c.start)} --> ${ts(t + c.end)}`, c.text, ""); }
+  timeline.push({ id: sc.id, source: sc.file, in: inT, out: outT, editStart: t, editEnd: t + len, label: sc.label, data: sc.data, actions: sc.actions, captions: sc.captions.map((c: { start: number; end: number; text: string }) => ({ ...c, start: t + c.start, end: t + c.end })), zoom: sc.actions.filter((a: { what: string }) => a.what.startsWith("zoom")), speed: 1, fade: { in: 0.125, out: 0.125, color: "#0b1c2a" }, narration: null });
+  t += len;
+}
+const list = path.join(encDir, "list.txt");
+fs.writeFileSync(list, clips.map((c) => `file '${c}'`).join("\n"));
+const master = path.join(vdir, "exitplan-demo.draft.mp4");
+execFileSync("ffmpeg", ["-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", list, "-c", "copy", "-movflags", "+faststart", master]);
+fs.writeFileSync(path.join(vdir, "exitplan-demo.draft.srt"), srt.join("\n"));
+fs.writeFileSync(path.join(vdir, "timeline.json"), JSON.stringify({ draft: true, totalSeconds: Number(t.toFixed(3)), scenes: timeline }, null, 2));
+console.log("draft", master, t.toFixed(2), "s");

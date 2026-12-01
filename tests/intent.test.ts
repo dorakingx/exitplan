@@ -46,3 +46,13 @@ describe("intent resolution", () => {
     expect(isOpen(loadIntent(kv, G, "W"))).toBe(false);
   });
 });
+
+import { samePlanShape } from "../src/app/live";
+describe("plan shape comparison (re-check warning)", () => {
+  const p = (amt: bigint, minOut: bigint, leg = 0) => ({ id: "x", kind: "sell1" as const, pairs: [0n, 0n], sells: [{ leg, side: "yes" as const, amount: amt, minOut, expectedOut: minOut, feeEstimate: 0n }] });
+  it("ignores minOut drift and ≤1% amount drift", () => expect(samePlanShape(p(1000n, 5n), p(1009n, 3n))).toBe(true));
+  it("flags a different leg or >1% amount change", () => {
+    expect(samePlanShape(p(1000n, 5n), p(1000n, 5n, 1))).toBe(false);
+    expect(samePlanShape(p(1000n, 5n), p(1100n, 5n))).toBe(false);
+  });
+});

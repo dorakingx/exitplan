@@ -43,7 +43,7 @@ export function Comparison({ result, holdings, cash, legNames, synthetic }: Prop
   const ba = result.baselineBest;
   const before = valueByState(holdings, cash, legNames.length);
   const states = [...before.keys()];
-  const improved = ex && (!ba || ex.maxReduction < ba.maxReduction || ex.plan.id !== ba.plan.id);
+  const improved = !!ex && !!ba && ex.maxReduction < ba.maxReduction;
   // Closest rejected single sale: reaches the cash target with the smallest total excess over the limits.
   const excess = (e: Evaluation) => e.deltas.reduce((a, d) => a + (d.ok ? 0n : -d.minDelta - d.allowed), 0n);
   const rejectedSingles = result.baseline.filter((e) => e.plan.kind === "sell1" && e.valid && e.cashOk && !e.feasible);
@@ -55,9 +55,12 @@ export function Comparison({ result, holdings, cash, legNames, synthetic }: Prop
         {ex ? (
           <>
             <p className="eyebrow">{synthetic ? "Synthetic example" : "Best plan found"}</p>
-            <p className="hero-num"><span className="num">{usd(ex.gMin)}</span> <span className="unit">mUSDC guaranteed minimum, now</span></p>
+            <p className="hero-num"><span className="num">{usd(ex.gMin)}</span> <span className="unit">{synthetic ? "mUSDC minimum (synthetic prices)" : "mUSDC minimum if executed now — re-checked before you sign"}</span></p>
             <p className="muted">
-              {ba ? (improved ? "Single-sell baseline also works, but changes your outcomes more." : "Same as the best single-sell plan.") : "No single sale (with pair redemption) meets these limits. This combination does."}
+              {ex.plan.kind === "pairs" ? "Redeeming YES+NO pairs alone meets your conditions; nothing needs to be sold."
+                : !ba ? "No single sale (with pair redemption) meets these limits. This combination does."
+                : improved ? "A single-sale plan also works, but its worst outcome drops more."
+                : "Same worst-outcome change as the best single-sale plan."}
             </p>
           </>
         ) : (

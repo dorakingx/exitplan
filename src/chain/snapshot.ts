@@ -189,7 +189,8 @@ export async function readGroupSnapshot(connection: Connection, group: PublicKey
       },
     };
   });
-  const stateHash = await sha256Hex([gAi.data, ...mAis.map((a) => a!.data), ...v.map((a) => (a ? a.data : new Uint8Array([0])))]);
+  // Clock (index 3) is excluded: it changes every slot and is not market/wallet state.
+  const stateHash = await sha256Hex([gAi.data, ...mAis.map((a) => a!.data), ...v.filter((_, i) => i !== 3).map((a) => (a ? a.data : new Uint8Array([0])))]);
   return {
     group,
     groupName: decodeName(g.name),

@@ -1,0 +1,16 @@
+s1-problem-mid 9.00
+s1-problem-scroll_to_holdings 7.66
+s2-inputs-mid 29.00
+s2-inputs-type_cash_20 21.99
+s2-inputs-zoom_limits 23.20
+s3-compare-mid 62.50
+s3-compare-click_Compare_plans 43.22
+s3-compare-show_outcome_table 44.02
+s3-compare-zoom_cancel_row 49.03
+s3-compare-show_plans 59.04
+s4-fork-proof-mid 100.00
+s6-failure-mid 125.00
+s6-failure-compare_with_cash_1000 118.84
+s6-failure-show_no_plan_verdict 119.45
+s7-scope-mid 142.50
+s8-ask-mid 155.00

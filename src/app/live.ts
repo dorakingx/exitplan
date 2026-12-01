@@ -32,7 +32,17 @@ export function searchOn(snap: GroupSnapshot, c: Constraints): SearchResult {
   return runSearch(snap.holdings, c, pmAmmQuoter(markets, snap.clockUnix, SLIPPAGE_BPS));
 }
 
-export const planSignature = (p: Plan) => JSON.stringify({ pairs: p.pairs.map(String), sells: p.sells.map((s) => [s.leg, s.side, String(s.amount), String(s.minOut)]) });
+/** Structural identity of a plan: same pairs, same (leg, side) sells, amounts within 1%. minOut is excluded (it moves with time). */
+export const planSignature = (p: Plan) => JSON.stringify({ pairs: p.pairs.map(String), sells: p.sells.map((s) => [s.leg, s.side, String(s.amount)]) });
+export function samePlanShape(a: Plan, b: Plan): boolean {
+  if (a.pairs.length !== b.pairs.length || a.pairs.some((q, i) => q !== b.pairs[i]) || a.sells.length !== b.sells.length) return false;
+  return a.sells.every((s, i) => {
+    const t = b.sells[i];
+    if (s.leg !== t.leg || s.side !== t.side) return false;
+    const d = s.amount > t.amount ? s.amount - t.amount : t.amount - s.amount;
+    return d * 100n <= (s.amount > t.amount ? s.amount : t.amount);
+  });
+}
 
 export async function sha256Hex(s: string): Promise<string> {
   const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
@@ -41,6 +51,7 @@ export async function sha256Hex(s: string): Promise<string> {
 
 export interface Prepared {
   planId: string;
+  preparedAt: string;
   evaluation: Evaluation;
   snapshot: GroupSnapshot;
   tx: VersionedTransaction;
@@ -99,7 +110,7 @@ async function priorityFee(connection: Connection, accounts: PublicKey[]): Promi
 }
 
 export async function prepare(
-  connection: Connection, cl: PmAmmClient, group: PublicKey, wallet: PublicKey, c: Constraints, reviewedPlanSig: string | null,
+  connection: Connection, cl: PmAmmClient, group: PublicKey, wallet: PublicKey, c: Constraints, reviewedPlan: Plan | null,
 ): Promise<{ ok: true; p: Prepared } | { ok: false; f: PrepareFailure }> {
   await assertDevnet(connection);
   const snap = await readGroupSnapshot(connection, group, wallet);
@@ -107,7 +118,10 @@ export async function prepare(
   const ev = search.exitplanBest;
   if (!ev) return { ok: false, f: { kind: "no-plan", search, snapshot: snap } };
   if (ev.plan.kind === "none") return { ok: false, f: { kind: "no-plan", search, snapshot: snap } };
-  const changed = reviewedPlanSig !== null && planSignature(ev.plan) !== reviewedPlanSig;
+  const changed = reviewedPlan !== null && !samePlanShape(ev.plan, reviewedPlan);
+  // Cheap SOL pre-check before simulating (a 0-SOL payer would otherwise surface as a raw simulation error).
+  const minFee = BASE_FEE_LAMPORTS + 10_000n;
+  if (snap.solLamports < minFee) return { ok: false, f: { kind: "sol-insufficient", need: minFee, have: snap.solLamports } };
   const watch = [snap.userUsdc, ...snap.legs.flatMap((l) => [l.userYes, l.userNo])];
   const pre = new Map<string, bigint>([[snap.userUsdc.toBase58(), snap.cash], ...snap.legs.flatMap((l, i) => [[l.userYes.toBase58(), snap.holdings.yes[i]], [l.userNo.toBase58(), snap.holdings.no[i]]] as [string, bigint][])]);
   const writable = [...new Set(snap.legs.flatMap((l) => [l.market.toBase58(), l.vault.toBase58()]))].map((s) => new PublicKey(s));
@@ -137,6 +151,7 @@ export async function prepare(
     ok: true,
     p: {
       planId: `${mh.slice(0, 12)}`,
+      preparedAt: new Date().toISOString(),
       evaluation: ev, snapshot: snap, tx, messageHash: mh, blockhash: bh.blockhash, lastValidBlockHeight: bh.lastValidBlockHeight,
       cuLimit, cuUsed: sim.units, microLamports, sizeBytes: serializedSize(tx), ataCreates: built.ataCreates, solCostMaxLamports,
       solBalance: snap.solLamports, verify, simDeltaErrors, simCashDelta: sim.post.get(snap.userUsdc.toBase58())! - snap.cash, simLogs: sim.logs,

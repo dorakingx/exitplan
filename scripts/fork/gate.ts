@@ -10,6 +10,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
+import { execFileSync } from "node:child_process";
+const gitCommit = execFileSync("git", ["rev-parse", "HEAD"]).toString().trim();
+const gitDirty = execFileSync("git", ["status", "--porcelain", "src", "scripts"]).toString().trim().length > 0;
 import { ComputeBudgetProgram, Connection, Keypair, PublicKey, type TransactionInstruction } from "@solana/web3.js";
 import { AccountLayout, createAssociatedTokenAccountIdempotentInstruction, createTransferInstruction, getAssociatedTokenAddressSync, TOKEN_PROGRAM_ID } from "@solana/spl-token";
 import { createRequire } from "node:module";
@@ -231,7 +234,7 @@ if (kase.holder2) {
 }
 
 fs.writeFileSync(path.join(outDir, "result.json"), J({
-  runId, case: kase, group: groupArg, cloneSlot: base.slot, programDataSha256: base.programDataSha256,
+  runId, gitCommit, gitDirty, case: kase, group: groupArg, cloneSlot: base.slot, programDataSha256: base.programDataSha256,
   S0: { holdings: S0.holdings, cash: S0.cash, clockUnix: S0.clockUnix, stateHash: S0.stateHash },
   constraints, estimate: { report: est.report, baselineBest: summarize(est.baselineBest), exitplanBest: summarize(est.exitplanBest) },
   exact: { report: exact.report, baselineBest: summarize(exact.baselineBest), exitplanBest: summarize(exact.exitplanBest), sims: exactSims },

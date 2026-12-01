@@ -1,0 +1,293 @@
+{
+  "draft": true,
+  "totalSeconds": 160,
+  "scenes": [
+    {
+      "id": "s1-problem",
+      "source": "artifacts/video/raw/s1-problem.webm",
+      "in": 5.760000000000002,
+      "out": 23.76,
+      "editStart": 0,
+      "editEnd": 18,
+      "label": "App recording · Synthetic data · Deterministic demo",
+      "data": "synthetic",
+      "actions": [
+        {
+          "at": 6.159,
+          "what": "scroll to holdings"
+        }
+      ],
+      "captions": [
+        {
+          "start": 0.35,
+          "end": 11.080038022813687,
+          "text": "If you hold several outcomes of one event and need cash now, every sale quietly cuts some outcome's payout — and cancellation, where every NO pays, is easy to forget."
+        },
+        {
+          "start": 11.080038022813687,
+          "end": 17.349999999999998,
+          "text": "ExitPlan shows exactly what each plan does to every outcome, then executes it in one transaction."
+        }
+      ],
+      "zoom": [],
+      "speed": 1,
+      "fade": {
+        "in": 0.125,
+        "out": 0.125,
+        "color": "#0b1c2a"
+      },
+      "narration": null
+    },
+    {
+      "id": "s2-inputs",
+      "source": "artifacts/video/raw/s2-inputs.webm",
+      "in": 1.2800000000000011,
+      "out": 23.28,
+      "editStart": 18,
+      "editEnd": 40,
+      "label": "App recording · Synthetic data · Deterministic demo",
+      "data": "synthetic",
+      "actions": [
+        {
+          "at": 2.496,
+          "what": "type cash 20"
+        },
+        {
+          "at": 3.702,
+          "what": "zoom limits"
+        }
+      ],
+      "captions": [
+        {
+          "start": 18.35,
+          "end": 24.83876404494382,
+          "text": "Here is a position: YES on teams A and B, NO on team C."
+        },
+        {
+          "start": 24.83876404494382,
+          "end": 27.67022471910112,
+          "text": "I need twenty mUSDC now."
+        },
+        {
+          "start": 27.67022471910112,
+          "end": 39.35,
+          "text": "Team A or B winning may cost me up to twenty, team C winning nothing, and cancellation at most ten."
+        }
+      ],
+      "zoom": [
+        {
+          "at": 3.702,
+          "what": "zoom limits"
+        }
+      ],
+      "speed": 1,
+      "fade": {
+        "in": 0.125,
+        "out": 0.125,
+        "color": "#0b1c2a"
+      },
+      "narration": null
+    },
+    {
+      "id": "s3-compare",
+      "source": "artifacts/video/raw/s3-compare.webm",
+      "in": 5.439999999999998,
+      "out": 50.44,
+      "editStart": 40,
+      "editEnd": 85,
+      "label": "App recording · Synthetic data · Deterministic demo",
+      "data": "synthetic",
+      "actions": [
+        {
+          "at": 1.72,
+          "what": "click Compare plans"
+        },
+        {
+          "at": 2.524,
+          "what": "show outcome table"
+        },
+        {
+          "at": 7.529,
+          "what": "zoom cancel row"
+        },
+        {
+          "at": 17.54,
+          "what": "show plans"
+        }
+      ],
+      "captions": [
+        {
+          "start": 40.35,
+          "end": 42.28710691823899,
+          "text": "Compare plans."
+        },
+        {
+          "start": 42.28710691823899,
+          "end": 63.04182389937107,
+          "text": "The closest single sale — thirty-four NO C — reaches the cash, but if the group is cancelled I lose fourteen, over my limit of ten, so it is rejected."
+        },
+        {
+          "start": 63.04182389937107,
+          "end": 84.35,
+          "text": "Selling thirty-five YES A and thirty-five YES B together gives twenty point five eight, and every outcome, including cancellation, stays within its limit."
+        }
+      ],
+      "zoom": [
+        {
+          "at": 7.529,
+          "what": "zoom cancel row"
+        }
+      ],
+      "speed": 1,
+      "fade": {
+        "in": 0.125,
+        "out": 0.125,
+        "color": "#0b1c2a"
+      },
+      "narration": null
+    },
+    {
+      "id": "s4-fork-proof",
+      "source": "artifacts/video/raw/s4-fork-proof.webm",
+      "in": 10.520000000000003,
+      "out": 40.52,
+      "editStart": 85,
+      "editEnd": 115,
+      "label": "Recorded result · Local fork of Devnet state",
+      "data": "fork",
+      "actions": [],
+      "captions": [
+        {
+          "start": 85.35,
+          "end": 99.23624338624339,
+          "text": "On a local fork running the real pm-AMM program, redeeming every pair plus two sells fits in one transaction: about one point one million compute units and under nine hundred bytes."
+        },
+        {
+          "start": 99.23624338624339,
+          "end": 104.37645502645503,
+          "text": "If the second sale would fall short, the whole transaction reverts."
+        },
+        {
+          "start": 104.37645502645503,
+          "end": 114.35,
+          "text": "Across eight test cases fixed before running, ExitPlan was the only method meeting the limits in three and kept more value in two."
+        }
+      ],
+      "zoom": [],
+      "speed": 1,
+      "fade": {
+        "in": 0.125,
+        "out": 0.125,
+        "color": "#0b1c2a"
+      },
+      "narration": null
+    },
+    {
+      "id": "s5-devnet-exec",
+      "status": "pending",
+      "reason": "no real Devnet execution yet"
+    },
+    {
+      "id": "s6-failure",
+      "source": "artifacts/video/raw/s6-failure.webm",
+      "in": 3.280000000000001,
+      "out": 23.28,
+      "editStart": 115,
+      "editEnd": 135,
+      "label": "App recording · Synthetic data · Deterministic demo",
+      "data": "synthetic",
+      "actions": [
+        {
+          "at": 2.34,
+          "what": "compare with cash 1000"
+        },
+        {
+          "at": 2.947,
+          "what": "show no-plan verdict"
+        }
+      ],
+      "captions": [
+        {
+          "start": 115.35,
+          "end": 131.60433526011562,
+          "text": "If nothing in this candidate set meets your conditions, ExitPlan says so plainly, and it does not claim that no solution exists in the whole market."
+        },
+        {
+          "start": 131.60433526011562,
+          "end": 134.35,
+          "text": "There is nothing to sign."
+        }
+      ],
+      "zoom": [],
+      "speed": 1,
+      "fade": {
+        "in": 0.125,
+        "out": 0.125,
+        "color": "#0b1c2a"
+      },
+      "narration": null
+    },
+    {
+      "id": "s7-scope",
+      "source": "artifacts/video/raw/s7-scope.webm",
+      "in": 3.5199999999999996,
+      "out": 18.52,
+      "editStart": 135,
+      "editEnd": 150,
+      "label": "Explainer",
+      "data": "summary",
+      "actions": [],
+      "captions": [
+        {
+          "start": 135.35,
+          "end": 142.94036144578314,
+          "text": "What is proven: the plan fits and is atomic, and it beats single sales on fixed snapshots."
+        },
+        {
+          "start": 142.94036144578314,
+          "end": 146.39819277108433,
+          "text": "What is not yet proven: real user demand."
+        },
+        {
+          "start": 146.39819277108433,
+          "end": 149.35,
+          "text": "This runs on Devnet with mock USDC."
+        }
+      ],
+      "zoom": [],
+      "speed": 1,
+      "fade": {
+        "in": 0.125,
+        "out": 0.125,
+        "color": "#0b1c2a"
+      },
+      "narration": null
+    },
+    {
+      "id": "s8-ask",
+      "source": "artifacts/video/raw/s8-ask.webm",
+      "in": 0.2400000000000002,
+      "out": 10.24,
+      "editStart": 150,
+      "editEnd": 160,
+      "label": "End card (URL only once a public URL exists)",
+      "data": "none",
+      "actions": [],
+      "captions": [
+        {
+          "start": 150.35,
+          "end": 159.35,
+          "text": "If you hold multi-outcome positions on pm-AMM, try ExitPlan on Devnet and tell us what limits you would set."
+        }
+      ],
+      "zoom": [],
+      "speed": 1,
+      "fade": {
+        "in": 0.125,
+        "out": 0.125,
+        "color": "#0b1c2a"
+      },
+      "narration": null
+    }
+  ]
+}

@@ -11,7 +11,7 @@ Draft values: 180s target, en, 1080p MP4. Draft production values only; official
 | 3 | s3-compare | 40s | 45 | synthetic | App recording · Synthetic data · Deterministic demo | Single sale rejected on the cancel row; two-sale plan accepted. | Why pm-AMM, Product today |
 | 4 | s4-fork-proof | 85s | 30 | fork | Recorded result · Local fork of Devnet state | Atomic two-sale plan is within Solana limits and beats single sales on a fixed snapshot. | Depth of pm-AMM integration |
 | 5 | s5-devnet-exec | 115s | 30 | devnet | PENDING | Real Devnet execution with meta verification. | Traction, Product today |
-| 6 | s6-failure | 145s | 20 | synthetic | App recording · Synthetic data · Deterministic demo | Honest no-plan and unknown-result states. | Product today |
+| 6 | s6-failure | 145s | 20 | synthetic | App recording · Synthetic data · Deterministic demo | Honest no-plan state. | Product today |
 | 7 | s7-scope | 165s | 15 | summary | Explainer | Clear separation of verified vs unverified. | Standalone potential, Traction |
 | 8 | s8-ask | 180s | 10 | none | End card (URL only once a public URL exists) | Ask for trial users. | Narrative |
 
@@ -61,9 +61,9 @@ Minimum total: 190s. Real operation first appears at scene 2 (≤ 20 s).
 
 - **Source / operation:** app: Synthetic example with cash 1000
 - **Corner label:** App recording · Synthetic data · Deterministic demo
-- **Evidence:** tests/intent.test.ts
+- **Evidence:** tests/e2e/synthetic.spec.ts (no-plan state)
 
-> If nothing in the candidate set meets your conditions, ExitPlan says so — it does not claim no solution exists. And if a sent transaction's result is unclear, it keeps tracking the same signature instead of signing again.
+> If nothing in this candidate set meets your conditions, ExitPlan says so plainly, and it does not claim that no solution exists in the whole market. There is nothing to sign.
 
 ## s7-scope — explainer
 
@@ -71,7 +71,7 @@ Minimum total: 190s. Real operation first appears at scene 2 (≤ 20 s).
 - **Corner label:** Explainer
 - **Evidence:** README
 
-> What is proven: the plan fits and is atomic, and it beats single sales on fixed snapshots. What is not yet proven: real user demand. This runs on Devnet with mock USDC.
+> What is shown on a local fork: the plan fits in one transaction, it is atomic, and on fixed snapshots it did better than the best single sale in five of eight cases and the same in three. Not yet shown: execution on Devnet and real user demand. This runs on Devnet with mock USDC.
 
 ## s8-ask — explainer
 
