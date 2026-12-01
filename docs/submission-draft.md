@@ -18,7 +18,7 @@ Deadline: **Tue 8 Dec 2026, 4:00pm ET = Wed 9 Dec 06:00 JST**. Edits are allowed
 **Not yet met / open.**
 - Read-only preview (no wallet) added 2026-12-02; live demo at https://exitplan-phi.vercel.app.
 - Browser-wallet signing in the UI not yet exercised (Devnet runs used the same pipeline headlessly with a test key).
-- Public repository (sponsor requirement) — repo is private; making it public needs the owner's approval after a secrets/licence check. Checked so far: no keys/.env tracked (`.gitignore`), MIT licence added, third-party code only via npm dependencies.
+- Public repository (sponsor requirement) — made public on 2026-12-02 with the owner's approval after a secrets/licence check. Checked so far: no keys/.env tracked (`.gitignore`), MIT licence added, third-party code only via npm dependencies.
 - Demo video: script and scenes drafted; recording/narration not produced (AI-voice and publication rules unconfirmed).
 - Official deadline/timezone unconfirmed.
 

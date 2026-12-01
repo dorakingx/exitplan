@@ -52,7 +52,7 @@ Still not stated anywhere: AI-voice use, whether Devnet activity counts as "Trac
 | pm-AMM as core | Met: every executed operation is a pm-AMM `redeem_pair` / `swap` |
 | Working end-to-end demo | Live at https://exitplan-phi.vercel.app (Devnet; read-only preview without a wallet). Wallet signing verified headlessly on Devnet; browser-extension signing not yet exercised |
 | Built during the hackathon | All commits from 2026-12-01 (first at 21:22 JST = 07:22 ET on the start date). State "built from scratch during the hackathon" and list OSS components in the description |
-| **Public repo** | **Open**: still private. Secrets scan of all history is clean (no keys, .env, signed bytes; author is the GitHub noreply address). Older commits contain the local macOS home path in 3 shell scripts (removed from the working tree). Owner decides: publish as is, or rewrite history first |
+| **Public repo** | **Met (2026-12-02)**: made public with the owner's approval, history kept as is. Secrets scan of all history is clean (no keys, .env, signed bytes; author is the GitHub noreply address). Older commits contain the local macOS home path in 3 shell scripts (removed from the working tree). Owner decides: publish as is, or rewrite history first |
 | Short demo | 174.3 s silent draft + English SRT; not uploaded |
 | AI voice narration | Not generated: AI-voice use is not addressed in the rules |
 | Traction | Only developer self-tests exist. No user traction is claimed. Wallet counts ≠ people; no self-dealing volume is created. |
