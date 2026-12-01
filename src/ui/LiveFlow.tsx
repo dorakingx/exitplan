@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useConnection, useWallet } from "@solana/wallet-adapter-react";
 import { PublicKey, VersionedTransaction } from "@solana/web3.js";
 import bs58 from "bs58";
+import { PmAmmClient } from "@pm-amm/sdk";
 import { DEVNET } from "../chain/config";
 import { readGroupSnapshot, SnapshotError, type GroupSnapshot } from "../chain/snapshot";
 import { browserKV, isOpen, loadIntent, resolveIntent, saveIntent, transition, withWalletLock, type IntentRecord } from "../chain/intent";
@@ -114,7 +115,7 @@ export function LiveFlow() {
     const reviewedSig = phase.result.exitplanBest ? planSignature(phase.result.exitplanBest.plan) : null;
     setPhase({ k: "preparing" });
     try {
-      const r = await prepare(connection, new PublicKey(groupStr.trim()), wallet.publicKey, parsed.c, reviewedSig);
+      const r = await prepare(connection, PmAmmClient.readOnly(connection, DEVNET.programId, DEVNET.collateralMint), new PublicKey(groupStr.trim()), wallet.publicKey, parsed.c, reviewedSig);
       if (r.ok) { setSnap(r.p.snapshot); setPhase({ k: "review", p: r.p }); }
       else setPhase({ k: "prepare-failed", f: r.f });
     } catch (e) { setPhase({ k: "prepare-failed", f: { kind: "error", msg: (e as Error).message } }); }

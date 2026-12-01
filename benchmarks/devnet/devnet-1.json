@@ -1,0 +1,6 @@
+{
+  "id": "devnet-1",
+  "note": "First Devnet execution case, written before the test group existed. Positions per 03-holder-positions.ts defaults (YES Alpha 10, YES Beta 10, NO Gamma 20, NO Alpha 3 mUSDC).",
+  "requiredCash": 6,
+  "allowedLoss": { "win:0": 5, "win:1": 5, "win:2": 0, "cancel": 1 }
+}

@@ -4,7 +4,7 @@
  * verify from transaction meta.
  */
 import { type Connection, PublicKey, VersionedTransaction, type TransactionInstruction } from "@solana/web3.js";
-import { PmAmmClient } from "@pm-amm/sdk";
+import type { PmAmmClient } from "@pm-amm/sdk";
 import { CU_LIMIT_CAP, DEVNET, MAINNET_GENESIS, PRIORITY_MICROLAMPORTS_MAX } from "../chain/config";
 import { readGroupSnapshot, type GroupSnapshot } from "../chain/snapshot";
 import { buildPlanInstructions, compileV0, messageHash, serializedSize } from "../chain/builder";
@@ -24,10 +24,6 @@ export async function assertDevnet(connection: Connection) {
   const gh = await connection.getGenesisHash();
   if (gh === MAINNET_GENESIS) throw new ClusterError("This RPC is Solana mainnet. ExitPlan only runs on Devnet.");
   if (gh !== DEVNET.genesisHash) throw new ClusterError(`Unknown cluster (genesis ${gh.slice(0, 8)}…). ExitPlan only runs on Devnet.`);
-}
-
-export function client(connection: Connection) {
-  return PmAmmClient.readOnly(connection, DEVNET.programId, DEVNET.collateralMint);
 }
 
 export function searchOn(snap: GroupSnapshot, c: Constraints): SearchResult {
@@ -103,7 +99,7 @@ async function priorityFee(connection: Connection, accounts: PublicKey[]): Promi
 }
 
 export async function prepare(
-  connection: Connection, group: PublicKey, wallet: PublicKey, c: Constraints, reviewedPlanSig: string | null,
+  connection: Connection, cl: PmAmmClient, group: PublicKey, wallet: PublicKey, c: Constraints, reviewedPlanSig: string | null,
 ): Promise<{ ok: true; p: Prepared } | { ok: false; f: PrepareFailure }> {
   await assertDevnet(connection);
   const snap = await readGroupSnapshot(connection, group, wallet);
@@ -112,7 +108,6 @@ export async function prepare(
   if (!ev) return { ok: false, f: { kind: "no-plan", search, snapshot: snap } };
   if (ev.plan.kind === "none") return { ok: false, f: { kind: "no-plan", search, snapshot: snap } };
   const changed = reviewedPlanSig !== null && planSignature(ev.plan) !== reviewedPlanSig;
-  const cl = client(connection);
   const watch = [snap.userUsdc, ...snap.legs.flatMap((l) => [l.userYes, l.userNo])];
   const pre = new Map<string, bigint>([[snap.userUsdc.toBase58(), snap.cash], ...snap.legs.flatMap((l, i) => [[l.userYes.toBase58(), snap.holdings.yes[i]], [l.userNo.toBase58(), snap.holdings.no[i]]] as [string, bigint][])]);
   const writable = [...new Set(snap.legs.flatMap((l) => [l.market.toBase58(), l.vault.toBase58()]))].map((s) => new PublicKey(s));
