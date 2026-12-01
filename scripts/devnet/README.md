@@ -8,7 +8,7 @@ Send 1–5 Devnet SOL to that address at https://faucet.solana.com (sign in with
 The funder is shared across projects: key at `~/.config/solana-devnet-funder/keypair.json` (mode 600), ledger in `ledger.jsonl` next to it.
 It refuses any non-Devnet RPC, caps each transfer at 0.5 SOL and 3 SOL per 24 h.
 
-### Why this one step cannot be automated (checked 2026-12-01, ~23:10 JST)
+### Why this one step cannot be automated (checked 2026-12-01, ~22:25 JST)
 - `requestAirdrop` on the Devnet RPC returns HTTP 410 ("faucet is closed").
 - faucet.solana.com asks AI agents not to use its web UI and gates higher limits behind GitHub sign-in; it is never scripted here.
 - The proof-of-work faucet it recommends for agents (`devnet-pow`, program `PoWSNH2hEZogtCg1Zgm51FnkmJperzYDgPK4fvs8taL`): source of 0.1.4 reviewed (Devnet-only genesis check, no other network calls), but **all 24 faucet specs on Devnet had zero balance**, and a miner also needs a small starting balance for fees/receipt rent. Not installed.
