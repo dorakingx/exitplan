@@ -95,6 +95,8 @@ button.primary { background: var(--accent); color: var(--accent-ink); border: 1p
 button.primary:hover:not(:disabled) { background: #095b73; }
 button.secondary { background: #fff; color: var(--head); border: 1px solid #8796a5; display: inline-flex; gap: 8px; align-items: center; }
 button:disabled { opacity: 0.55; cursor: not-allowed; }
+button.linkish { background: none; border: 0; padding: 0; min-height: 24px; font: inherit; font-weight: 700; color: var(--accent); text-decoration: underline; cursor: pointer; }
+.step h3 { margin: 22px 0 6px; font-size: 1rem; color: var(--head); }
 .wallets { display: flex; flex-wrap: wrap; gap: 10px; }
 
 .status { margin: 10px 0 0; padding: 10px 12px; border-radius: 8px; background: #eef2f6; }

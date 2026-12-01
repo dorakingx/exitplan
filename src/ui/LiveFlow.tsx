@@ -34,28 +34,33 @@ export function LiveFlow() {
   const [intent, setIntent] = useState<IntentRecord | null>(null);
   const [meta, setMeta] = useState<MetaCheck | null>(null);
   const [stale, setStale] = useState(false);
+  // Read-only preview: any Devnet address can be inspected up to the simulated review; nothing can be signed.
+  const [previewKey, setPreviewKey] = useState<PublicKey | null>(null);
+  const owner = wallet.publicKey ?? previewKey;
+  const readOnly = !wallet.publicKey && !!previewKey;
   const walletKey = wallet.publicKey?.toBase58() ?? null;
-  const lastWallet = useRef<string | null>(null);
+  const ownerKey = owner?.toBase58() ?? null;
+  const lastOwner = useRef<string | null>(null);
 
-  // Wallet switch invalidates everything derived from the previous wallet.
+  // Wallet (or preview address) switch invalidates everything derived from the previous one.
   useEffect(() => {
-    if (lastWallet.current !== walletKey) {
-      lastWallet.current = walletKey;
+    if (lastOwner.current !== ownerKey) {
+      lastOwner.current = ownerKey;
       setSnap(null); setPhase({ k: "idle" }); setMeta(null);
       setIntent(walletKey ? loadIntent(browserKV, DEVNET.genesisHash, walletKey) : null);
     }
-  }, [walletKey]);
+  }, [ownerKey, walletKey]);
 
   const legNames = useMemo(() => snap?.legs.map((l) => l.name || `Leg ${l.index + 1}`) ?? [], [snap]);
 
   const load = useCallback(async (quiet = false) => {
-    if (!wallet.publicKey) return;
+    if (!owner) return;
     let group: PublicKey;
     try { group = new PublicKey(groupStr.trim()); } catch { setPhase({ k: "load-error", msg: "That is not a valid group address." }); return; }
     if (!quiet) setPhase({ k: "loading" });
     try {
       await assertDevnet(connection);
-      const s = await readGroupSnapshot(connection, group, wallet.publicKey);
+      const s = await readGroupSnapshot(connection, group, owner);
       setSnap((prev) => {
         if (prev && prev.stateHash !== s.stateHash) setStale(true);
         return s;
@@ -69,7 +74,10 @@ export function LiveFlow() {
       if (quiet) return; // keep the last good view during background refresh
       setPhase({ k: "load-error", msg: (e as Error).message, code: e instanceof SnapshotError ? e.code : undefined });
     }
-  }, [connection, groupStr, wallet.publicKey]);
+  }, [connection, groupStr, owner]);
+
+  // Preview starts loading right away so a visitor without a wallet lands on real holdings.
+  useEffect(() => { if (readOnly && !snap && phase.k === "idle") void load(); }, [readOnly]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Background refresh (≥15 s, paused in hidden tabs). A changed state marks comparisons stale.
   useEffect(() => {
@@ -144,11 +152,11 @@ export function LiveFlow() {
   };
 
   const review = async () => {
-    if (!wallet.publicKey || !parsed?.ok || phase.k !== "compared") return;
+    if (!owner || !parsed?.ok || phase.k !== "compared") return;
     const reviewed = phase.result.exitplanBest ? phase.result.exitplanBest.plan : null;
     setPhase({ k: "preparing" });
     try {
-      const r = await prepare(connection, PmAmmClient.readOnly(connection, DEVNET.programId, DEVNET.collateralMint), new PublicKey(groupStr.trim()), wallet.publicKey, parsed.c, reviewed);
+      const r = await prepare(connection, PmAmmClient.readOnly(connection, DEVNET.programId, DEVNET.collateralMint), new PublicKey(groupStr.trim()), owner, parsed.c, reviewed);
       if (r.ok) { setSnap(r.p.snapshot); setPhase({ k: "review", p: r.p }); }
       else setPhase({ k: "prepare-failed", f: r.f });
     } catch (e) { setPhase({ k: "prepare-failed", f: { kind: "error", msg: (e as Error).message } }); }
@@ -215,10 +223,16 @@ export function LiveFlow() {
   };
 
   // ---------- render ----------
-  if (!wallet.connected) return <ConnectPanel />;
+  if (!wallet.connected && !previewKey) return <ConnectPanel onPreview={setPreviewKey} />;
 
   return (
     <div className="flow">
+      {readOnly && previewKey && (
+        <p className="status warn" role="status">
+          Read-only preview of {short(previewKey.toBase58())}. You can compare plans and see the simulated transaction, but nothing can be signed or sent.{" "}
+          <button className="linkish" onClick={() => setPreviewKey(null)}>Exit preview</button>
+        </p>
+      )}
       {intent && <IntentPanel intent={intent} meta={meta} onDismiss={dismissIntent} legNames={legNames} />}
 
       <section className="step" aria-labelledby="live-1">
@@ -245,7 +259,14 @@ export function LiveFlow() {
         <section className="step" aria-labelledby="live-2">
           <h2 id="live-2"><span className="n">2</span> Conditions</h2>
           <Inputs value={inputs} onChange={(v) => { setInputs(v); if (phase.k === "compared" || phase.k === "review") setPhase({ k: "ready" }); }} legNames={legNames} errors={parsed && !parsed.ok ? parsed.errors : {}} disabled={blocked} />
-          <button className="primary" onClick={compare} disabled={!parsed?.ok || blocked || phase.k === "computing"}>Compare plans</button>
+          <div className="row">
+            <button className="primary" onClick={compare} disabled={!parsed?.ok || blocked || phase.k === "computing"}>Compare plans</button>
+            {readOnly && groupStr.trim() === DEFAULT_GROUP && snap.legs.length === 3 && (
+              <button className="secondary" onClick={() => { setInputs({ cash: "6", limits: { "win:0": "5", "win:1": "5", "win:2": "0", cancel: "1" } }); setPhase({ k: "ready" }); }} disabled={blocked}>
+                Use example conditions (6 now; −5 / −5 / 0 / −1)
+              </button>
+            )}
+          </div>
           {phase.k === "computing" && <p className="status" role="status">Computing candidates locally…</p>}
         </section>
       )}
@@ -265,13 +286,19 @@ export function LiveFlow() {
       {phase.k === "prepare-failed" && <PrepareFailed f={phase.f} legNames={legNames} />}
       {phase.k === "rejected" && <p className="status bad" role="alert">{phase.msg}</p>}
       {(phase.k === "review" || phase.k === "signing") && (
-        <ReviewPanel p={phase.p} legNames={legNames} busy={phase.k === "signing"} onSign={() => sign(phase.p)} onCancel={() => setPhase({ k: "ready" })} />
+        <ReviewPanel p={phase.p} legNames={legNames} readOnly={readOnly} busy={phase.k === "signing"} onSign={() => sign(phase.p)} onCancel={() => setPhase({ k: "ready" })} />
       )}
     </div>
   );
 }
 
-function ConnectPanel() {
+// ExitPlan's own Devnet test holder (dedicated test wallet; holds positions in the default test group).
+const DEMO_HOLDER = "8zr4ZBGRcazvPKQ4W9ag8wNnzCw1U188p17BQwFVbEKw";
+
+function ConnectPanel({ onPreview }: { onPreview: (k: PublicKey) => void }) {
+  const [addr, setAddr] = useState("");
+  const [err, setErr] = useState<string | null>(null);
+  const go = (a: string) => { try { onPreview(new PublicKey(a.trim())); } catch { setErr("That is not a valid Solana address."); } };
   const { wallets, select, connect, connecting, wallet } = useWallet();
   useEffect(() => { if (wallet && !connecting) connect().catch(() => undefined); }, [wallet]); // eslint-disable-line react-hooks/exhaustive-deps
   const installed = wallets.filter((w) => w.readyState === "Installed" || w.readyState === "Loadable");
@@ -285,12 +312,23 @@ function ConnectPanel() {
             {w.adapter.icon && <img src={w.adapter.icon} alt="" width={20} height={20} />} {w.adapter.name}
           </button>))}
         </div>
-      ) : <p className="status warn">No Solana wallet detected in this browser. You can still explore the synthetic example.</p>}
+      ) : <p className="status warn">No Solana wallet detected in this browser. You can still explore the synthetic example or preview an address below.</p>}
+      <h3>No wallet? Preview read-only</h3>
+      <p className="small">Load any Devnet address and run the full comparison and transaction simulation. Signing is disabled in preview.</p>
+      <div className="row">
+        <label className="field grow">
+          <span>Devnet address to preview</span>
+          <input value={addr} onChange={(e) => { setAddr(e.target.value); setErr(null); }} spellCheck={false} autoComplete="off" aria-invalid={!!err} />
+        </label>
+        <button className="secondary" onClick={() => go(addr)} disabled={!addr.trim()}>Preview</button>
+      </div>
+      {err && <p className="status bad" role="alert">{err}</p>}
+      <button className="secondary" onClick={() => go(DEMO_HOLDER)}>Preview ExitPlan&apos;s Devnet test holder</button>
     </section>
   );
 }
 
-function ReviewPanel({ p, legNames, busy, onSign, onCancel }: { p: Prepared; legNames: string[]; busy: boolean; onSign: () => void; onCancel: () => void }) {
+function ReviewPanel({ p, legNames, readOnly, busy, onSign, onCancel }: { p: Prepared; legNames: string[]; readOnly: boolean; busy: boolean; onSign: () => void; onCancel: () => void }) {
   const e = p.evaluation;
   return (
     <section className="step review" aria-labelledby="live-4">
@@ -316,8 +354,10 @@ function ReviewPanel({ p, legNames, busy, onSign, onCancel }: { p: Prepared; leg
       </dl>
       <p className="small muted">A successful simulation is not a promise of success: if the market moves, the minimums make the whole transaction fail instead of executing worse. Nothing here protects transfers you make elsewhere.</p>
       <div className="row">
-        <button className="primary" onClick={onSign} disabled={busy}>{busy ? "Waiting for wallet…" : "Sign in wallet and send"}</button>
-        <button className="secondary" onClick={onCancel} disabled={busy}>Cancel</button>
+        {readOnly
+          ? <p className="status" role="status">Read-only preview: connect the wallet that owns these tokens to sign this transaction.</p>
+          : <button className="primary" onClick={onSign} disabled={busy}>{busy ? "Waiting for wallet…" : "Sign in wallet and send"}</button>}
+        <button className="secondary" onClick={onCancel} disabled={busy}>{readOnly ? "Back" : "Cancel"}</button>
       </div>
     </section>
   );

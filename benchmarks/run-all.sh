@@ -1,7 +1,7 @@
 #!/bin/zsh
 # Runs every held-out case once on a fresh fork. Cases were frozen before the first run (see docs/benchmark.md).
 cd "$(dirname "$0")/.."
-export PATH=/Users/hatanakatomoya/.nvm/versions/node/v22.23.1/bin:$PATH
+[ -n "${NODE22_BIN:-}" ] && export PATH="$NODE22_BIN:$PATH"  # Node >= 22 required; set NODE22_BIN if your default node is older
 for f in benchmarks/cases/h*.json; do
   g=$(node -e 'console.log(require("./'$f'").group)')
   echo "=== $f"

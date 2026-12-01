@@ -3,7 +3,7 @@
   "production": {
     "status": "draft",
     "file": "artifacts/video/exitplan-demo.draft.mp4",
-    "seconds": 184.76,
+    "seconds": 174.29,
     "note": "silent, no burned-in captions; s5 shows recorded Devnet results (no browser-wallet UI recording yet)"
   },
   "qa": {
@@ -35,9 +35,9 @@
     "file": "artifacts/video/exitplan-demo.srt",
     "language": "en",
     "upload_steps": [
-      "YouTube Studio → Content → the video → Subtitles",
+      "YouTube Studio \u2192 Content \u2192 the video \u2192 Subtitles",
       "Add language: English",
-      "Add subtitles → Upload file → With timing → select exitplan-demo.srt",
+      "Add subtitles \u2192 Upload file \u2192 With timing \u2192 select exitplan-demo.srt",
       "Publish the track; after publishing confirm English appears in the player's CC menu"
     ],
     "status": "not-run"

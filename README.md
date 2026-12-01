@@ -11,6 +11,8 @@ ExitPlan searches plans built from your existing tokens — redeem every YES+NO 
 
 > Devnet only. mUSDC is mock USDC with no value. No forecasts, no auto-trading.
 
+**Live demo:** https://exitplan-phi.vercel.app — no wallet needed: open *Live Devnet* → *Preview ExitPlan's Devnet test holder* → *Use example conditions* → *Compare plans* → *Re-check with latest state* to see the real comparison and the simulated transaction (read-only; signing needs the owner's wallet).
+
 ## Why two sales in one transaction
 Selling one token to raise cash cuts the payout of every outcome where that token pays. Spreading the sale over two legs can keep every outcome (including cancellation) inside your limits when no single sale can. Pair redemption (1 YES + 1 NO = 1 mUSDC) is value-neutral and is never shown as profit.
 
@@ -37,6 +39,7 @@ npm test            # domain, verifier and send-state tests
 npm run build && npm run preview   # http://localhost:4173
 ```
 - **Synthetic example** works without a wallet and cannot sign anything.
+- **Live Devnet, no wallet**: *Preview* any Devnet address read-only — holdings, comparison and the exact simulated transaction; the sign button is replaced by a notice.
 - **Live Devnet**: connect a Wallet Standard wallet (Phantom/Solflare/Backpack) set to Devnet, paste a pm-AMM group address, load, enter conditions, *Compare plans*, *Re-check with latest state*, sign.
   Default group: the ExitPlan test group `C6NqWF6UaCkKCuVgCZUdYFWPDq8oU2TF9NtD4JQVJNaA` (override with `VITE_DEFAULT_GROUP=<group pubkey> npm run build`). Real browser-wallet signing has not been exercised yet; Devnet runs so far used the headless pipeline with a test key.
 

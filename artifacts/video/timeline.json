@@ -6,7 +6,7 @@
     "file": "artifacts/video/exitplan-demo.srt",
     "language": "en"
   },
-  "totalSeconds": 184.76,
+  "totalSeconds": 174.302,
   "scenes": [
     {
       "id": "s1-problem",
@@ -14,7 +14,7 @@
       "in": 5.920000000000002,
       "out": 23.92,
       "editStart": 0,
-      "editEnd": 18,
+      "editEnd": 16.9811320754717,
       "label": "App recording · Synthetic data · Deterministic demo",
       "data": "synthetic",
       "actions": [
@@ -25,18 +25,18 @@
       ],
       "captions": [
         {
-          "start": 0.35,
-          "end": 11.080038022813687,
+          "start": 0.330188679245283,
+          "end": 10.452866059258195,
           "text": "If you hold several outcomes of one event and need cash now, every sale quietly cuts some outcome's payout — and cancellation, where every NO pays, is easy to forget."
         },
         {
-          "start": 11.080038022813687,
-          "end": 17.349999999999998,
+          "start": 10.452866059258195,
+          "end": 16.367924528301884,
           "text": "ExitPlan shows exactly what each plan does to every outcome, then executes it in one transaction."
         }
       ],
       "zoom": [],
-      "speed": 1,
+      "speed": 1.06,
       "fade": {
         "in": 0.125,
         "out": 0.125,
@@ -49,8 +49,8 @@
       "source": "artifacts/video/raw/s2-inputs.webm",
       "in": 1.2800000000000011,
       "out": 23.28,
-      "editStart": 18,
-      "editEnd": 40,
+      "editStart": 16.9811320754717,
+      "editEnd": 37.73584905660377,
       "label": "App recording · Synthetic data · Deterministic demo",
       "data": "synthetic",
       "actions": [
@@ -65,18 +65,18 @@
       ],
       "captions": [
         {
-          "start": 18.35,
-          "end": 24.83876404494382,
+          "start": 17.31132075471698,
+          "end": 23.432796268814926,
           "text": "Here is a position: YES on teams A and B, NO on team C."
         },
         {
-          "start": 24.83876404494382,
-          "end": 27.67022471910112,
+          "start": 23.432796268814926,
+          "end": 26.10398558405766,
           "text": "I need twenty mUSDC now."
         },
         {
-          "start": 27.67022471910112,
-          "end": 39.35,
+          "start": 26.10398558405766,
+          "end": 37.12264150943396,
           "text": "Team A or B winning may cost me up to twenty, team C winning nothing, and cancellation at most ten."
         }
       ],
@@ -86,7 +86,7 @@
           "what": "zoom limits"
         }
       ],
-      "speed": 1,
+      "speed": 1.06,
       "fade": {
         "in": 0.125,
         "out": 0.125,
@@ -99,8 +99,8 @@
       "source": "artifacts/video/raw/s3-compare.webm",
       "in": 0,
       "out": 44.96,
-      "editStart": 40,
-      "editEnd": 84.96000000000001,
+      "editStart": 37.73584905660377,
+      "editEnd": 80.15094339622641,
       "label": "App recording · Synthetic data · Deterministic demo",
       "data": "synthetic",
       "actions": [
@@ -123,18 +123,18 @@
       ],
       "captions": [
         {
-          "start": 40.35,
-          "end": 42.28710691823899,
+          "start": 38.06603773584905,
+          "end": 39.89349709267829,
           "text": "Compare plans."
         },
         {
-          "start": 42.28710691823899,
-          "end": 63.04182389937107,
+          "start": 39.89349709267829,
+          "end": 59.47341877299157,
           "text": "The closest single sale — thirty-four NO C — reaches the cash, but if the group is cancelled I lose fourteen, over my limit of ten, so it is rejected."
         },
         {
-          "start": 63.04182389937107,
-          "end": 84.35,
+          "start": 59.47341877299157,
+          "end": 79.5754716981132,
           "text": "Selling thirty-five YES A and thirty-five YES B together gives twenty point five eight, and every outcome, including cancellation, stays within its limit."
         }
       ],
@@ -144,7 +144,7 @@
           "what": "zoom cancel row"
         }
       ],
-      "speed": 1,
+      "speed": 1.06,
       "fade": {
         "in": 0.125,
         "out": 0.125,
@@ -157,30 +157,30 @@
       "source": "artifacts/video/raw/s4-fork-proof.webm",
       "in": 0,
       "out": 29.96,
-      "editStart": 84.96000000000001,
-      "editEnd": 114.92000000000002,
+      "editStart": 80.15094339622641,
+      "editEnd": 108.41509433962264,
       "label": "Recorded result · Local fork of Devnet state",
       "data": "fork",
       "actions": [],
       "captions": [
         {
-          "start": 85.31,
-          "end": 99.1962433862434,
+          "start": 80.48113207547169,
+          "end": 93.58136168513526,
           "text": "On a local fork running the real pm-AMM program, redeeming every pair plus two sells fits in one transaction: about one point one million compute units and under nine hundred bytes."
         },
         {
-          "start": 99.1962433862434,
-          "end": 104.33645502645504,
+          "start": 93.58136168513526,
+          "end": 98.43061794948586,
           "text": "If the second sale would fall short, the whole transaction reverts."
         },
         {
-          "start": 104.33645502645504,
-          "end": 114.31,
+          "start": 98.43061794948586,
+          "end": 107.83962264150944,
           "text": "Across eight test cases fixed before running, ExitPlan was the only method meeting the limits in three and kept more value in two."
         }
       ],
       "zoom": [],
-      "speed": 1,
+      "speed": 1.06,
       "fade": {
         "in": 0.125,
         "out": 0.125,
@@ -193,30 +193,30 @@
       "source": "artifacts/video/raw/s5-devnet-exec.webm",
       "in": 0,
       "out": 24.92,
-      "editStart": 114.92000000000002,
-      "editEnd": 139.84000000000003,
+      "editStart": 108.41509433962264,
+      "editEnd": 131.9245283018868,
       "label": "Recorded result · Devnet execution · Test wallet (headless pipeline)",
       "data": "devnet",
       "actions": [],
       "captions": [
         {
-          "start": 115.27000000000001,
-          "end": 122.14058823529413,
+          "start": 108.74528301886792,
+          "end": 115.22697003329634,
           "text": "On Devnet, the same pipeline executed a two-sale plan in one transaction."
         },
         {
-          "start": 122.14058823529413,
-          "end": 131.08176470588236,
+          "start": 115.22697003329634,
+          "end": 123.66204217536071,
           "text": "The guaranteed minimum was six mUSDC; the transaction data shows six point zero three received."
         },
         {
-          "start": 131.08176470588236,
-          "end": 139.27,
+          "start": 123.66204217536071,
+          "end": 131.38679245283018,
           "text": "A deliberately failing second sale rolled back the first, and no token balance changed."
         }
       ],
       "zoom": [],
-      "speed": 1,
+      "speed": 1.06,
       "fade": {
         "in": 0.125,
         "out": 0.125,
@@ -229,8 +229,8 @@
       "source": "artifacts/video/raw/s6-failure.webm",
       "in": 0.5199999999999996,
       "out": 20.52,
-      "editStart": 139.84000000000003,
-      "editEnd": 159.84000000000003,
+      "editStart": 131.9245283018868,
+      "editEnd": 150.79245283018867,
       "label": "App recording · Synthetic data · Deterministic demo",
       "data": "synthetic",
       "actions": [
@@ -245,18 +245,18 @@
       ],
       "captions": [
         {
-          "start": 140.19000000000003,
-          "end": 156.44433526011565,
+          "start": 132.25471698113208,
+          "end": 147.58899552841095,
           "text": "If nothing in this candidate set meets your conditions, ExitPlan says so plainly, and it does not claim that no solution exists in the whole market."
         },
         {
-          "start": 156.44433526011565,
-          "end": 159.19000000000003,
+          "start": 147.58899552841095,
+          "end": 150.17924528301887,
           "text": "There is nothing to sign."
         }
       ],
       "zoom": [],
-      "speed": 1,
+      "speed": 1.06,
       "fade": {
         "in": 0.125,
         "out": 0.125,
@@ -269,30 +269,30 @@
       "source": "artifacts/video/raw/s7-scope.webm",
       "in": 0,
       "out": 14.96,
-      "editStart": 159.84000000000003,
-      "editEnd": 174.80000000000004,
+      "editStart": 150.79245283018867,
+      "editEnd": 164.9056603773585,
       "label": "Explainer",
       "data": "summary",
       "actions": [],
       "captions": [
         {
-          "start": 160.19000000000003,
-          "end": 170.91027972027976,
+          "start": 151.12264150943395,
+          "end": 161.2361129436601,
           "text": "Shown so far: on a local fork the plan fits in one transaction and did better than the best single sale in five of eight fixed cases; on Devnet a two-sale plan executed and a failing one rolled back, from a test wallet."
         },
         {
-          "start": 170.91027972027976,
-          "end": 172.4767132867133,
+          "start": 161.2361129436601,
+          "end": 162.71388045916348,
           "text": "Not yet shown: real user demand."
         },
         {
-          "start": 172.4767132867133,
-          "end": 174.19000000000003,
+          "start": 162.71388045916348,
+          "end": 164.33018867924528,
           "text": "This runs on Devnet with mock USDC."
         }
       ],
       "zoom": [],
-      "speed": 1,
+      "speed": 1.06,
       "fade": {
         "in": 0.125,
         "out": 0.125,
@@ -305,20 +305,20 @@
       "source": "artifacts/video/raw/s8-ask.webm",
       "in": 0,
       "out": 9.96,
-      "editStart": 174.80000000000004,
-      "editEnd": 184.76000000000005,
+      "editStart": 164.9056603773585,
+      "editEnd": 174.30188679245282,
       "label": "End card (URL only once a public URL exists)",
       "data": "none",
       "actions": [],
       "captions": [
         {
-          "start": 175.15000000000003,
-          "end": 184.15000000000003,
+          "start": 165.23584905660377,
+          "end": 173.72641509433961,
           "text": "If you hold multi-outcome positions on pm-AMM, try ExitPlan on Devnet and tell us what limits you would set."
         }
       ],
       "zoom": [],
-      "speed": 1,
+      "speed": 1.06,
       "fade": {
         "in": 0.125,
         "out": 0.125,

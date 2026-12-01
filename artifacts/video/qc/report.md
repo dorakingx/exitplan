@@ -7,7 +7,7 @@ Caption policy (owner's decision, 2026-12-01): captions are never burned into th
 | Check | Method | Observed | Status |
 |---|---|---|---|
 | Container / codec | ffprobe | MP4, H.264 High, yuv420p, 1920×1080, 30 fps, faststart; AAC-LC 48 kHz stereo (silent track) | pass |
-| Duration | ffprobe | 184.76 s (8 scenes; s5 is a recorded-result card built from the real Devnet run files) | pass (draft) — above the 180 s draft target; trim before any 3-min limit |
+| Duration | ffprobe | 174.29 s (8 scenes, uniform 1.06× speed-up in `assemble.ts`; SRT re-timed, 20 cues, max 21.7 chars/s) | pass — under the platform's 3-min pitch-video limit |
 | Recording size | Playwright | viewport and recordVideo 1920×1080, deviceScaleFactor 1; recording-only CSS zoom 1.4 for legibility | pass |
 | Frames: table, numbers, cancel row, labels, caption occlusion | `qc/contact-sheet-s3.jpg`, `qc/d-s3-nocaption.jpg`, opened and inspected | label never overlaps content; full outcome table + both plan cards visible in s3; during the cancel-row zoom the last line of the ExitPlan card is cut off | pass with minor note |
 | On-screen numbers vs domain | e2e `tests/e2e/synthetic.spec.ts` on the same build | 20.58 / 185.58 / 120.58 / −14.01 over limit match | pass |

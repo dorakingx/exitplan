@@ -4,7 +4,7 @@
 # Every 4 h it also asks the official pm-AMM devnet faucet to drip SOL to the funder (the faucet drips SOL
 # only while its reserve allows; limits 1/wallet/hour, 5/IP/day). The web faucet at faucet.solana.com is never automated.
 cd "$(dirname "$0")/../.."
-export PATH=/Users/hatanakatomoya/.nvm/versions/node/v22.23.1/bin:$PATH
+[ -n "${NODE22_BIN:-}" ] && export PATH="$NODE22_BIN:$PATH"  # Node >= 22 required; set NODE22_BIN if your default node is older
 LOG=artifacts/runs/devnet-autorun.log
 echo "[$(date '+%F %T')] waiting for funder SOL" >> $LOG
 for i in {1..720}; do

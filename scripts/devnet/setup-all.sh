@@ -3,7 +3,7 @@
 #   wallets + mUSDC → SOL from the shared funder → test group → holder positions
 set -e
 cd "$(dirname "$0")/../.."
-export PATH=/Users/hatanakatomoya/.nvm/versions/node/v22.23.1/bin:$PATH
+[ -n "${NODE22_BIN:-}" ] && export PATH="$NODE22_BIN:$PATH"  # Node >= 22 required; set NODE22_BIN if your default node is older
 node scripts/devnet/01-wallets.cjs --faucet
 node scripts/devnet/ensure-sol.cjs
 node scripts/devnet/02-create-group.cjs

@@ -1,79 +1,79 @@
 1
-00:00:00,350 --> 00:00:11,080
+00:00:00,330 --> 00:00:10,453
 If you hold several outcomes of one event and need cash now, every sale quietly cuts some outcome's payout — and cancellation, where every NO pays, is easy to forget.
 
 2
-00:00:11,080 --> 00:00:17,350
+00:00:10,453 --> 00:00:16,368
 ExitPlan shows exactly what each plan does to every outcome, then executes it in one transaction.
 
 3
-00:00:18,350 --> 00:00:24,839
+00:00:17,311 --> 00:00:23,433
 Here is a position: YES on teams A and B, NO on team C.
 
 4
-00:00:24,839 --> 00:00:27,670
+00:00:23,433 --> 00:00:26,104
 I need twenty mUSDC now.
 
 5
-00:00:27,670 --> 00:00:39,350
+00:00:26,104 --> 00:00:37,123
 Team A or B winning may cost me up to twenty, team C winning nothing, and cancellation at most ten.
 
 6
-00:00:40,350 --> 00:00:42,287
+00:00:38,066 --> 00:00:39,893
 Compare plans.
 
 7
-00:00:42,287 --> 00:01:03,042
+00:00:39,893 --> 00:00:59,473
 The closest single sale — thirty-four NO C — reaches the cash, but if the group is cancelled I lose fourteen, over my limit of ten, so it is rejected.
 
 8
-00:01:03,042 --> 00:01:24,350
+00:00:59,473 --> 00:01:19,575
 Selling thirty-five YES A and thirty-five YES B together gives twenty point five eight, and every outcome, including cancellation, stays within its limit.
 
 9
-00:01:25,310 --> 00:01:39,196
+00:01:20,481 --> 00:01:33,581
 On a local fork running the real pm-AMM program, redeeming every pair plus two sells fits in one transaction: about one point one million compute units and under nine hundred bytes.
 
 10
-00:01:39,196 --> 00:01:44,336
+00:01:33,581 --> 00:01:38,431
 If the second sale would fall short, the whole transaction reverts.
 
 11
-00:01:44,336 --> 00:01:54,310
+00:01:38,431 --> 00:01:47,840
 Across eight test cases fixed before running, ExitPlan was the only method meeting the limits in three and kept more value in two.
 
 12
-00:01:55,270 --> 00:02:02,141
+00:01:48,745 --> 00:01:55,227
 On Devnet, the same pipeline executed a two-sale plan in one transaction.
 
 13
-00:02:02,141 --> 00:02:11,082
+00:01:55,227 --> 00:02:03,662
 The guaranteed minimum was six mUSDC; the transaction data shows six point zero three received.
 
 14
-00:02:11,082 --> 00:02:19,270
+00:02:03,662 --> 00:02:11,387
 A deliberately failing second sale rolled back the first, and no token balance changed.
 
 15
-00:02:20,190 --> 00:02:36,444
+00:02:12,255 --> 00:02:27,589
 If nothing in this candidate set meets your conditions, ExitPlan says so plainly, and it does not claim that no solution exists in the whole market.
 
 16
-00:02:36,444 --> 00:02:39,190
+00:02:27,589 --> 00:02:30,179
 There is nothing to sign.
 
 17
-00:02:40,190 --> 00:02:50,910
+00:02:31,123 --> 00:02:41,236
 Shown so far: on a local fork the plan fits in one transaction and did better than the best single sale in five of eight fixed cases; on Devnet a two-sale plan executed and a failing one rolled back, from a test wallet.
 
 18
-00:02:50,910 --> 00:02:52,477
+00:02:41,236 --> 00:02:42,714
 Not yet shown: real user demand.
 
 19
-00:02:52,477 --> 00:02:54,190
+00:02:42,714 --> 00:02:44,330
 This runs on Devnet with mock USDC.
 
 20
-00:02:55,150 --> 00:03:04,150
+00:02:45,236 --> 00:02:53,726
 If you hold multi-outcome positions on pm-AMM, try ExitPlan on Devnet and tell us what limits you would set.
