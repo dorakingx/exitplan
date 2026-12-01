@@ -1,0 +1,1 @@
+{"id":"h3","group":"8FzNhmEa8A5AtdQii4hUV8zyLJRLwJgejv62HrxZeBLt","note":"held-out: YES A + NO B, uniform limits","buys":[{"leg":0,"side":"yes","usdc":15},{"leg":1,"side":"no","usdc":15}],"requiredCash":5,"allowedLoss":{"win:0":4,"win:1":4,"win:2":4,"cancel":4},"slippageBps":50}

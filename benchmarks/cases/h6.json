@@ -1,0 +1,1 @@
+{"id":"h6","group":"4s2XecwCSGWePmQR4QesHKMncXZccBo5ZqWx5t1n7N76","note":"held-out: skewed group (SOL leg ~0.77)","buys":[{"leg":2,"side":"yes","usdc":10},{"leg":0,"side":"yes","usdc":10},{"leg":1,"side":"no","usdc":10}],"requiredCash":5,"allowedLoss":{"win:0":5,"win:1":0,"win:2":5,"cancel":2},"slippageBps":50}

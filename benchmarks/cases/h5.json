@@ -1,0 +1,1 @@
+{"id":"h5","group":"8FzNhmEa8A5AtdQii4hUV8zyLJRLwJgejv62HrxZeBLt","note":"held-out: target unreachable","buys":[{"leg":0,"side":"yes","usdc":5},{"leg":1,"side":"yes","usdc":5}],"requiredCash":50,"allowedLoss":{"win:0":50,"win:1":50,"win:2":50,"cancel":50},"slippageBps":50}

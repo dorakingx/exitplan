@@ -1,0 +1,1 @@
+{"id":"h4","group":"8FzNhmEa8A5AtdQii4hUV8zyLJRLwJgejv62HrxZeBLt","note":"held-out: pairs on A cover the target","buys":[{"leg":0,"side":"yes","usdc":5},{"leg":0,"side":"no","usdc":5},{"leg":1,"side":"yes","usdc":3}],"requiredCash":2,"allowedLoss":{"win:0":0,"win:1":0,"win:2":0,"cancel":0},"slippageBps":50}

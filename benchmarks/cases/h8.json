@@ -1,0 +1,1 @@
+{"id":"h8","group":"8FzNhmEa8A5AtdQii4hUV8zyLJRLwJgejv62HrxZeBLt","note":"held-out: large trades vs 100-mUSDC pools (price impact)","buys":[{"leg":0,"side":"yes","usdc":40},{"leg":1,"side":"yes","usdc":40}],"requiredCash":25,"allowedLoss":{"win:0":25,"win:1":25,"win:2":0,"cancel":25},"slippageBps":50}
