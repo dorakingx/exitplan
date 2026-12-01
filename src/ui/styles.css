@@ -49,7 +49,8 @@ a { color: var(--accent); }
 main { max-width: 1080px; margin: 0 auto; padding: 20px 16px 40px; }
 .intro h1 { font-size: clamp(1.35rem, 2.6vw, 1.9rem); line-height: 1.25; margin: 8px 0 8px; max-width: 34em; }
 .intro p { color: var(--ink-2); max-width: 46em; margin: 0 0 20px; }
-.flow { display: grid; gap: 16px; }
+.flow { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+.flow > *, .step, .comparison { min-width: 0; }
 .step { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 18px 20px; }
 .step h2 { font-size: 1.1rem; margin: 0 0 12px; display: flex; align-items: center; gap: 10px; }
 .step h2 .n { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--head); color: var(--head-ink); font-size: 0.85rem; }
@@ -74,7 +75,7 @@ tfoot th, tfoot td { font-weight: 600; border-bottom: 0; }
 .field { display: grid; gap: 4px; }
 .field label, .field > span, .group-label { font-weight: 600; font-size: 0.95rem; }
 .group-label { margin: 0; }
-.with-unit { display: flex; align-items: center; border: 1px solid #8796a5; border-radius: 8px; background: #fff; max-width: 260px; }
+.with-unit { display: flex; min-width: 0; align-items: center; border: 1px solid #8796a5; border-radius: 8px; background: #fff; max-width: 260px; }
 .with-unit:focus-within { outline: var(--focus); outline-offset: 1px; }
 .with-unit input { border: 0; outline: 0; min-height: 44px; padding: 8px 10px; font: inherit; font-variant-numeric: tabular-nums; width: 100%; background: transparent; color: var(--ink); }
 .with-unit input[aria-invalid="true"] { color: var(--bad); }
@@ -82,7 +83,7 @@ tfoot th, tfoot td { font-weight: 600; border-bottom: 0; }
 .field input:not(.with-unit input) { min-height: 44px; padding: 8px 10px; border: 1px solid #8796a5; border-radius: 8px; font: inherit; }
 .field-cash .with-unit { max-width: 300px; }
 .field-cash input { font-size: 1.2rem; font-weight: 600; }
-.limits { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 8px; }
+.limits { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 12px; margin-top: 8px; }
 .hint { margin: 0; color: var(--ink-2); font-size: 0.85rem; }
 .err { margin: 0; color: var(--bad); font-size: 0.85rem; font-weight: 600; }
 .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
@@ -108,7 +109,7 @@ button:disabled { opacity: 0.55; cursor: not-allowed; }
 .hero-num .num { font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 800; letter-spacing: -0.01em; }
 .hero-num .unit, .plan-cash .unit { padding: 0; }
 .hero-none { font-size: 1.2rem; font-weight: 700; margin: 4px 0; }
-.plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-top: 14px; }
+.plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 12px; margin-top: 14px; }
 .plan { border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; }
 .plan h3 { margin: 0 0 6px; font-size: 0.95rem; }
 .plan-exitplan { border-color: #8cc2d3; background: #f4fafc; }
