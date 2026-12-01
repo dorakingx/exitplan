@@ -18,8 +18,10 @@ Status values: pass / fail / not-run / not-applicable. Version = git commit at t
 | Baseline vs ExitPlan, held-out h1–h8 | LiteSVM fork, exact outputs | see benchmark.md | pass (fork) | 2026-12-01 |
 | Production build main path (synthetic), no-plan, validation, keyboard, live-without-wallet, 320 px reflow | Playwright desktop + Pixel 7 | 10/10 | pass | 2026-12-01 |
 | Visual check desktop + 375 px | in-app browser screenshots | readable, no clipping | pass | 2026-12-01 |
-| Devnet execution + meta verification | Devnet | — | not-run (no Devnet SOL) | — |
-| Live flow states on a real wallet (sign reject, SOL insufficient, unknown, confirmed) | real wallet on Devnet | — | not-run (no Devnet SOL) | — |
+| Devnet execution + meta verification | Devnet, headless app pipeline, test key | 2-sell tx finalized; meta: received 6.030139 ≥ G_min 6.000000; token deltas exact | pass | 2026-12-01 |
+| Devnet atomic rollback | deliberate failing last sell, skipPreflight | finalized error at ix #3 after ix #2 ran; 0/5 holder token balances changed | pass | 2026-12-01 |
+| Simulation failure → next candidate | Devnet (dust sell rounded to 0) | first attempt refused before signing; rule v1.1 + fallback added | pass (after fix) | 2026-12-01 |
+| Live flow states on a real browser wallet (sign reject, SOL insufficient, unknown, confirmed) | browser wallet on Devnet | — | not-run (no browser wallet in this environment) | — |
 | Multi-tab / reload / double click on a real send | browser on Devnet | logic unit-tested only | not-run | — |
 | 200 % zoom, screen reader | — | — | not-run | — |
 | LCP/INP/CLS lab measurement | — | — | not-run | — |

@@ -1,0 +1,79 @@
+{
+  "intent": {
+    "version": 1,
+    "planId": "cac8308742c9",
+    "wallet": "8zr4ZBGRcazvPKQ4W9ag8wNnzCw1U188p17BQwFVbEKw",
+    "genesisHash": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
+    "group": "C6NqWF6UaCkKCuVgCZUdYFWPDq8oU2TF9NtD4JQVJNaA",
+    "messageHash": "cac8308742c96e64e3f6ab00d197271d9dbb69d6a057dfb12ea643cddddd0408",
+    "inputHash": "9465b3efb1cf83215bb5e72833a7363b0847ed7c5609f9b84e3e043448db77bf",
+    "stateHash": "a534fb98857defd82a4bc4e097ab6f002d411b220b03fe6c89ee6c55af3346a2",
+    "blockhash": "7wASXUG1SNXSiPGqDRCSzaDNBvBcpp41mj8FzSAERwMQ",
+    "lastValidBlockHeight": 515390094,
+    "status": "confirmed",
+    "createdAt": "2026-12-01T13:28:17.267Z",
+    "updatedAt": "2026-12-01T13:28:19.603Z",
+    "expect": {
+      "gMin": "6000001",
+      "usdcAta": "RrkyQCf3NYtm9XmZ9Ktm6p1thiaJdDBUNt6C6qvmY9A",
+      "tokenDeltas": [
+        {
+          "ata": "2wAk5zPWFf3vqnSYPkawKA7R68kvdb28xtFfVGaU9ZdX",
+          "delta": "-4841456"
+        },
+        {
+          "ata": "3D25iB5BToYMRPobvyMYKt6d9xFG41WR1Vi1eecusByR",
+          "delta": "-4841456"
+        },
+        {
+          "ata": "FSHczjnbPtYYuooMxFxN2M7BnGR6y32zUvw95dSDd13o",
+          "delta": "-1631132"
+        }
+      ]
+    },
+    "history": [
+      {
+        "at": "2026-12-01T13:28:17.267Z",
+        "status": "signed"
+      },
+      {
+        "at": "2026-12-01T13:28:17.354Z",
+        "status": "submitted"
+      },
+      {
+        "at": "2026-12-01T13:28:19.603Z",
+        "status": "confirmed",
+        "note": "finalized"
+      }
+    ],
+    "signature": "AJqAktGLw3GLNZJKvi9mwiaCetdu4FcaWb4FFxzE127bkutGjwtqQ7HXv1uAx64evtsejxY6aZ52ZqzmpegzCB8",
+    "signedTxB64": "[omitted: signed bytes are never written to shared artifacts]"
+  },
+  "meta": {
+    "ok": true,
+    "err": null,
+    "cashDelta": "6005832",
+    "tokenDeltas": [
+      {
+        "ata": "2wAk5zPWFf3vqnSYPkawKA7R68kvdb28xtFfVGaU9ZdX",
+        "want": "-4841456",
+        "got": "-4841456"
+      },
+      {
+        "ata": "3D25iB5BToYMRPobvyMYKt6d9xFG41WR1Vi1eecusByR",
+        "want": "-4841456",
+        "got": "-4841456"
+      },
+      {
+        "ata": "FSHczjnbPtYYuooMxFxN2M7BnGR6y32zUvw95dSDd13o",
+        "want": "-1631132",
+        "got": "-1631132"
+      }
+    ],
+    "problems": [],
+    "fee": 5682,
+    "cu": 592539,
+    "slot": 528320318
+  },
+  "explorer": "https://solscan.io/tx/AJqAktGLw3GLNZJKvi9mwiaCetdu4FcaWb4FFxzE127bkutGjwtqQ7HXv1uAx64evtsejxY6aZ52ZqzmpegzCB8?cluster=devnet"
+}

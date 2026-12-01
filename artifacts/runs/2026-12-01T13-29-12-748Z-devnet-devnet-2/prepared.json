@@ -1,0 +1,171 @@
+{
+  "case": {
+    "id": "devnet-2",
+    "note": "Constraint profile copied unchanged from the frozen held-out case h1 (target 6; limits A 5, B 5, C 0, cancel 1), chosen before running on the current Devnet holdings (YES Alpha, YES Beta, NO Gamma; no pairs left after devnet-1).",
+    "requiredCash": 6,
+    "allowedLoss": {
+      "win:0": 5,
+      "win:1": 5,
+      "win:2": 0,
+      "cancel": 1
+    }
+  },
+  "constraints": {
+    "requiredCash": "6000000",
+    "allowedLoss": {
+      "win:0": "5000000",
+      "win:1": "5000000",
+      "win:2": "0",
+      "cancel": "1000000"
+    }
+  },
+  "snapshot": {
+    "slot": 528320547,
+    "clock": "1796131752",
+    "holdings": {
+      "yes": [
+        "21954388",
+        "26795844",
+        "0"
+      ],
+      "no": [
+        "0",
+        "0",
+        "26411418"
+      ]
+    },
+    "cash": "1963005832",
+    "stateHash": "20100e602f3f6d4bc011ee3011dff13121bb7aa29b8cef759d122dc49c1841d0"
+  },
+  "plan": {
+    "id": "s2:yes0x8037595+yes1x8038753",
+    "kind": "sell2",
+    "pairs": [
+      "0",
+      "0",
+      "0"
+    ],
+    "sells": [
+      {
+        "leg": 0,
+        "side": "yes",
+        "amount": "8037595",
+        "expectedOut": "2967516",
+        "minOut": "2952678",
+        "feeEstimate": "60561"
+      },
+      {
+        "leg": 1,
+        "side": "yes",
+        "amount": "8038753",
+        "expectedOut": "3062636",
+        "minOut": "3047322",
+        "feeEstimate": "62502"
+      }
+    ]
+  },
+  "gMin": "6000000",
+  "gExpected": "6030152",
+  "deltas": [
+    {
+      "state": "win:0",
+      "minDelta": "-2037595",
+      "expectedDelta": "-2007443",
+      "allowed": "5000000",
+      "ok": true
+    },
+    {
+      "state": "win:1",
+      "minDelta": "-2038753",
+      "expectedDelta": "-2008601",
+      "allowed": "5000000",
+      "ok": true
+    },
+    {
+      "state": "win:2",
+      "minDelta": "6000000",
+      "expectedDelta": "6030152",
+      "allowed": "0",
+      "ok": true
+    },
+    {
+      "state": "cancel",
+      "minDelta": "6000000",
+      "expectedDelta": "6030152",
+      "allowed": "1000000",
+      "ok": true
+    }
+  ],
+  "messageHash": "88890300b0693941830dcd2d6472af05454b18040dfe43c7152f85e04a607a16",
+  "blockhash": "4iWLDmYYd4KjZ3ir5tqEaQXTGwjzGneCtapEWpK2qpLH",
+  "lastValidBlockHeight": 515390329,
+  "cuUsed": 1066583,
+  "cuLimit": 1226571,
+  "microLamports": 1000,
+  "sizeBytes": 844,
+  "ataCreates": [],
+  "solCostMaxLamports": "6227",
+  "verify": {
+    "ok": true,
+    "errors": [],
+    "swaps": [
+      {
+        "leg": 0,
+        "direction": 2,
+        "amountIn": "8037595",
+        "minOut": "2952678"
+      },
+      {
+        "leg": 1,
+        "direction": 2,
+        "amountIn": "8038753",
+        "minOut": "3047322"
+      }
+    ],
+    "redeems": [],
+    "cuLimit": 1226571,
+    "microLamports": "1000",
+    "decodedGMin": "6000000"
+  },
+  "simDeltaErrors": [],
+  "simCashDelta": "6030139",
+  "simLogs": [
+    "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+    "Program ComputeBudget111111111111111111111111111111 success",
+    "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+    "Program ComputeBudget111111111111111111111111111111 success",
+    "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y invoke [1]",
+    "Program log: Instruction: Swap",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 131 of 699993 compute units",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 76 of 698079 compute units",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 76 of 696232 compute units",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 76 of 694444 compute units",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+    "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y consumed 533795 of 1226271 compute units",
+    "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y success",
+    "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y invoke [1]",
+    "Program log: Instruction: Swap",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 131 of 167505 compute units",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 76 of 165591 compute units",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 76 of 163744 compute units",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 76 of 161956 compute units",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+    "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y consumed 532488 of 692476 compute units",
+    "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y success"
+  ],
+  "simFallbacks": []
+}

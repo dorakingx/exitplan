@@ -1,0 +1,70 @@
+{
+  "intent": {
+    "version": 1,
+    "planId": "88890300b069",
+    "wallet": "8zr4ZBGRcazvPKQ4W9ag8wNnzCw1U188p17BQwFVbEKw",
+    "genesisHash": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
+    "group": "C6NqWF6UaCkKCuVgCZUdYFWPDq8oU2TF9NtD4JQVJNaA",
+    "messageHash": "88890300b0693941830dcd2d6472af05454b18040dfe43c7152f85e04a607a16",
+    "inputHash": "9465b3efb1cf83215bb5e72833a7363b0847ed7c5609f9b84e3e043448db77bf",
+    "stateHash": "20100e602f3f6d4bc011ee3011dff13121bb7aa29b8cef759d122dc49c1841d0",
+    "blockhash": "4iWLDmYYd4KjZ3ir5tqEaQXTGwjzGneCtapEWpK2qpLH",
+    "lastValidBlockHeight": 515390329,
+    "status": "confirmed",
+    "createdAt": "2026-12-01T13:29:13.758Z",
+    "updatedAt": "2026-12-01T13:29:16.103Z",
+    "expect": {
+      "gMin": "6000000",
+      "usdcAta": "RrkyQCf3NYtm9XmZ9Ktm6p1thiaJdDBUNt6C6qvmY9A",
+      "tokenDeltas": [
+        {
+          "ata": "2wAk5zPWFf3vqnSYPkawKA7R68kvdb28xtFfVGaU9ZdX",
+          "delta": "-8037595"
+        },
+        {
+          "ata": "AJiH9ccVZQpFQKEnbtZnYHx8fvKeHF2tTjgiaHbFkDnM",
+          "delta": "-8038753"
+        }
+      ]
+    },
+    "history": [
+      {
+        "at": "2026-12-01T13:29:13.758Z",
+        "status": "signed"
+      },
+      {
+        "at": "2026-12-01T13:29:13.845Z",
+        "status": "submitted"
+      },
+      {
+        "at": "2026-12-01T13:29:16.103Z",
+        "status": "confirmed",
+        "note": "finalized"
+      }
+    ],
+    "signature": "sHLqxDQWQiaW9WrzK4d98KkSSZ59KwyNDXiT2NpEKejRcQZ2U8ERp5Sbdj2Vask2QL8F8htGu2mXjszd5Ltycrm",
+    "signedTxB64": "[omitted: signed bytes are never written to shared artifacts]"
+  },
+  "meta": {
+    "ok": true,
+    "err": null,
+    "cashDelta": "6030139",
+    "tokenDeltas": [
+      {
+        "ata": "2wAk5zPWFf3vqnSYPkawKA7R68kvdb28xtFfVGaU9ZdX",
+        "want": "-8037595",
+        "got": "-8037595"
+      },
+      {
+        "ata": "AJiH9ccVZQpFQKEnbtZnYHx8fvKeHF2tTjgiaHbFkDnM",
+        "want": "-8038753",
+        "got": "-8038753"
+      }
+    ],
+    "problems": [],
+    "fee": 6227,
+    "cu": 1066583,
+    "slot": 528320552
+  },
+  "explorer": "https://solscan.io/tx/sHLqxDQWQiaW9WrzK4d98KkSSZ59KwyNDXiT2NpEKejRcQZ2U8ERp5Sbdj2Vask2QL8F8htGu2mXjszd5Ltycrm?cluster=devnet"
+}

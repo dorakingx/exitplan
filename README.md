@@ -26,7 +26,7 @@ Synthetic explainer (fixed prices, 2% fee, no price impact — `src/fixtures/syn
 | Atomicity | 2nd sell forced to fail → whole tx reverts, tokens unchanged, SOL fee charged | ✅ fork |
 | Better than the best single sale | 8 held-out cases frozen before running: only-ExitPlan feasible in 3, smaller worst reduction in 2, equal in 3 (`docs/benchmark.md`) | ✅ fork |
 | Off-chain estimate accuracy | max 11 raw units (0.000011 mUSDC) vs program over 1,196 points | ✅ fork |
-| Devnet execution + meta check | dedicated test wallets funded with mUSDC; **no Devnet SOL yet** | ⏳ blocked (see below) |
+| Devnet execution + meta check | 2-sell atomic tx [sHLqxDQW…](https://solscan.io/tx/sHLqxDQWQiaW9WrzK4d98KkSSZ59KwyNDXiT2NpEKejRcQZ2U8ERp5Sbdj2Vask2QL8F8htGu2mXjszd5Ltycrm?cluster=devnet): guaranteed 6.000000, received 6.030139 mUSDC; failing 2nd sell [4LTcsXCX…](https://solscan.io/tx/4LTcsXCXPUH3BW3qT7bqE4zvBDVuXsWNYZBeBcKoe4VrzG6X5CN6jf9pFEQCDaJ5FCuwda3hJHn4ibmHWdnz3mBM?cluster=devnet) rolled back the 1st (0 token balances changed) | ✅ Devnet (test wallet) |
 | User demand / traction | none measured; only developer self-tests | ❌ not claimed |
 
 ## Run it
@@ -38,7 +38,7 @@ npm run build && npm run preview   # http://localhost:4173
 ```
 - **Synthetic example** works without a wallet and cannot sign anything.
 - **Live Devnet**: connect a Wallet Standard wallet (Phantom/Solflare/Backpack) set to Devnet, paste a pm-AMM group address, load, enter conditions, *Compare plans*, *Re-check with latest state*, sign.
-  Optional default group: `VITE_DEFAULT_GROUP=<group pubkey> npm run build`.
+  Default group: the ExitPlan test group `C6NqWF6UaCkKCuVgCZUdYFWPDq8oU2TF9NtD4JQVJNaA` (override with `VITE_DEFAULT_GROUP=<group pubkey> npm run build`). Real browser-wallet signing has not been exercised yet; Devnet runs so far used the headless pipeline with a test key.
 
 ## Reproduce the technical gate (no SOL needed)
 ```bash

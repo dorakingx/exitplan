@@ -8,6 +8,7 @@ for (const r of fs.readdirSync(dir).sort()) {
   const f = path.join(dir, r, "result.json");
   if (!fs.existsSync(f)) continue;
   const j = JSON.parse(fs.readFileSync(f, "utf8"));
+  if (!j.case || !j.exact) continue; // Devnet execution runs have a different schema
   latest[j.case.id] = j;
 }
 const m = (x) => (x === undefined ? "—" : (Number(x) / 1e6).toFixed(3));

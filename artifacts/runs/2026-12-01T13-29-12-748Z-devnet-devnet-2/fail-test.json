@@ -1,0 +1,29 @@
+{
+  "signature": "4LTcsXCXPUH3BW3qT7bqE4zvBDVuXsWNYZBeBcKoe4VrzG6X5CN6jf9pFEQCDaJ5FCuwda3hJHn4ibmHWdnz3mBM",
+  "explorer": "https://solscan.io/tx/4LTcsXCXPUH3BW3qT7bqE4zvBDVuXsWNYZBeBcKoe4VrzG6X5CN6jf9pFEQCDaJ5FCuwda3hJHn4ibmHWdnz3mBM?cluster=devnet",
+  "finality": "finalized",
+  "err": {
+    "InstructionError": [
+      3,
+      {
+        "Custom": 6007
+      }
+    ]
+  },
+  "fee": 6400,
+  "pmAmmInstructionIndexes": [
+    2,
+    3
+  ],
+  "failingInstructionIndex": 3,
+  "failedOnLastPmAmmInstruction": true,
+  "earlierPmAmmInstructionsInTx": 1,
+  "holderTokenAccountsChecked": 5,
+  "holderTokenBalancesChanged": 0,
+  "logsTail": [
+    "Program log: Instruction: Swap",
+    "Program log: AnchorError thrown in programs/pm_amm/src/instructions/swap.rs:171. Error Code: SlippageExceeded. Error Number: 6007. Error Message: Slippage tolerance exceeded.",
+    "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y consumed 538165 of 853649 compute units",
+    "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y failed: custom program error: 0x1777"
+  ]
+}

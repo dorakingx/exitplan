@@ -52,7 +52,7 @@ save("prepared.json", {
   plan: p.evaluation.plan, gMin: p.evaluation.gMin, gExpected: p.evaluation.gExpected, deltas: p.evaluation.deltas,
   messageHash: p.messageHash, blockhash: p.blockhash, lastValidBlockHeight: p.lastValidBlockHeight, cuUsed: p.cuUsed, cuLimit: p.cuLimit,
   microLamports: p.microLamports, sizeBytes: p.sizeBytes, ataCreates: p.ataCreates, solCostMaxLamports: p.solCostMaxLamports,
-  verify: p.verify, simDeltaErrors: p.simDeltaErrors, simCashDelta: p.simCashDelta, simLogs: p.simLogs, simFallbacks: p.simFallbacks,
+  verify: p.verify, simDeltaErrors: p.simDeltaErrors, simCashDelta: p.simCashDelta, simLogs: p.simLogs, simFallbacks: p.simFallbacks, search: p.searchSummary,
 });
 console.log("prepared", p.evaluation.plan.id, "G_min", String(p.evaluation.gMin), "CU", p.cuUsed, "/", p.cuLimit, "bytes", p.sizeBytes, "verify", p.verify.ok);
 
@@ -80,28 +80,43 @@ for (let i = 0; i < 60 && isOpen(rec); i++) {
   if (o.status !== rec.status) { rec = transition(rec, o.status, o.note); saveIntent(kv, rec); console.log(" ->", o.status, o.note); }
 }
 const meta = rec.status === "confirmed" ? await verifyFromMeta(conn, rec) : null;
-save("result.json", { intent: rec, meta, explorer: rec.signature ? DEVNET.explorerTx(rec.signature) : null });
+save("result.json", { intent: { ...rec, signedTxB64: rec.signedTxB64 ? "[omitted: signed bytes are never written to shared artifacts]" : undefined }, meta, explorer: rec.signature ? DEVNET.explorerTx(rec.signature) : null });
 console.log("final", rec.status, meta ? `meta ok=${meta.ok} cash=${meta.cashDelta} fee=${meta.fee} cu=${meta.cu}` : "");
 
 if (failTest && p.evaluation.plan.sells.length >= 1) {
-  // Deliberate on-chain failure: last sell's minOut far above any achievable output.
-  const bad = structuredClone(p.evaluation.plan);
-  bad.sells[bad.sells.length - 1].minOut += u(1000);
+  // Deliberate on-chain failure: same legs/sides as the executed plan at 1/10 size, the LAST sell's minOut set
+  // 1,000 mUSDC above anything achievable. Earlier instructions (pairs, first sell) run and must be rolled back.
   const after = await (await import("../../src/chain/snapshot")).readGroupSnapshot(conn, group, holder.publicKey);
-  bad.pairs = bad.pairs.map((q, i) => (q > 0n ? (after.holdings.yes[i] < after.holdings.no[i] ? after.holdings.yes[i] : after.holdings.no[i]) : 0n)).map((q) => (q > 1000n ? 1000n : q));
-  for (const s of bad.sells) { const h = s.side === "yes" ? after.holdings.yes[s.leg] : after.holdings.no[s.leg]; s.amount = h / 10n > 0n ? h / 10n : 1n; }
-  const b = await buildPlanInstructions(client, after, bad, { cuLimit: 1_300_000, microLamportsPerCu: 1000 });
+  const bad = structuredClone(p.evaluation.plan);
+  bad.pairs = bad.pairs.map((_, i) => { const q = after.holdings.yes[i] < after.holdings.no[i] ? after.holdings.yes[i] : after.holdings.no[i]; return q > 0n ? q / 10n : 0n; });
+  for (const s of bad.sells) { const h = s.side === "yes" ? after.holdings.yes[s.leg] : after.holdings.no[s.leg]; s.amount = h / 10n; s.minOut = 0n; }
+  bad.sells[bad.sells.length - 1].minOut = u(1000);
+  const b = await buildPlanInstructions(client, after, bad, { cuLimit: 1_400_000, microLamportsPerCu: 1000 });
   const bh = await conn.getLatestBlockhash("confirmed");
   const tx = compileV0(holder.publicKey, b.instructions, bh.blockhash);
   tx.sign([holder]);
+  const pmIdx = tx.message.compiledInstructions.map((ci, i) => (tx.message.staticAccountKeys[ci.programIdIndex].equals(DEVNET.programId) ? i : -1)).filter((i) => i >= 0);
   const sig = await conn.sendRawTransaction(tx.serialize(), { skipPreflight: true });
-  await conn.confirmTransaction({ signature: sig, ...bh }, "confirmed").catch(() => undefined);
+  let st = null as null | { confirmationStatus?: string; err: unknown };
+  for (let i = 0; i < 45; i++) {
+    await new Promise((r) => setTimeout(r, 2000));
+    st = (await conn.getSignatureStatuses([sig], { searchTransactionHistory: true })).value[0];
+    if (st?.confirmationStatus === "finalized") break;
+  }
   const t = await conn.getTransaction(sig, { commitment: "confirmed", maxSupportedTransactionVersion: 0 });
-  const changed = (t?.meta?.preTokenBalances ?? []).filter((pre) => {
+  const owned = (t?.meta?.preTokenBalances ?? []).filter((x) => x.owner === w);
+  const changed = owned.filter((pre) => {
     const post = t!.meta!.postTokenBalances!.find((x) => x.accountIndex === pre.accountIndex);
-    return pre.owner === w && post && post.uiTokenAmount.amount !== pre.uiTokenAmount.amount;
+    return !post || post.uiTokenAmount.amount !== pre.uiTokenAmount.amount;
   });
-  save("fail-test.json", { signature: sig, explorer: DEVNET.explorerTx(sig), err: t?.meta?.err, fee: t?.meta?.fee, holderTokenBalancesChanged: changed.length, logsTail: t?.meta?.logMessages?.slice(-6) });
-  console.log("fail-test", sig, "err", JSON.stringify(t?.meta?.err), "holder token balances changed:", changed.length, "fee", t?.meta?.fee);
+  const failingIx = (t?.meta?.err as { InstructionError?: [number, unknown] } | null)?.InstructionError?.[0];
+  const res = {
+    signature: sig, explorer: DEVNET.explorerTx(sig), finality: st?.confirmationStatus, err: t?.meta?.err, fee: t?.meta?.fee,
+    pmAmmInstructionIndexes: pmIdx, failingInstructionIndex: failingIx, failedOnLastPmAmmInstruction: failingIx === pmIdx[pmIdx.length - 1],
+    earlierPmAmmInstructionsInTx: pmIdx.filter((i) => failingIx !== undefined && i < failingIx).length,
+    holderTokenAccountsChecked: owned.length, holderTokenBalancesChanged: changed.length, logsTail: t?.meta?.logMessages?.slice(-4),
+  };
+  save("fail-test.json", res);
+  console.log("fail-test", sig, res.finality, "err", JSON.stringify(res.err), "failing ix", failingIx, "of pm-AMM ixs", JSON.stringify(pmIdx), "holder balances changed", changed.length, "/", owned.length, "fee", res.fee);
 }
 console.log("run", runId);

@@ -1,0 +1,6 @@
+{
+  "id": "devnet-2",
+  "note": "Constraint profile copied unchanged from the frozen held-out case h1 (target 6; limits A 5, B 5, C 0, cancel 1), chosen before running on the current Devnet holdings (YES Alpha, YES Beta, NO Gamma; no pairs left after devnet-1).",
+  "requiredCash": 6,
+  "allowedLoss": { "win:0": 5, "win:1": 5, "win:2": 0, "cancel": 1 }
+}

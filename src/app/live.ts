@@ -77,6 +77,8 @@ export interface Prepared {
   changedFromReviewed: boolean;
   /** higher-ranked candidates that failed simulation and were skipped (with reasons) */
   simFallbacks: SimFallback[];
+  /** baseline vs ExitPlan on THIS snapshot (estimate quoter), for the record */
+  searchSummary: { baselineBest: string | null; baselineMaxReduction: string | null; exitplanBest: string | null; exitplanMaxReduction: string | null; candidates: { baseline: number; exitplan: number }; feasible: { baseline: number; exitplan: number }; rule: string };
 }
 
 export type PrepareFailure =
@@ -176,6 +178,11 @@ export async function prepare(
       cuLimit, cuUsed: sim.units, microLamports, sizeBytes: serializedSize(tx), ataCreates: built.ataCreates, solCostMaxLamports,
       solBalance: snap.solLamports, verify, simDeltaErrors, simCashDelta: sim.post.get(snap.userUsdc.toBase58())! - snap.cash, simLogs: sim.logs,
       inputHash, changedFromReviewed: changed, simFallbacks,
+      searchSummary: {
+        baselineBest: search.baselineBest?.plan.id ?? null, baselineMaxReduction: search.baselineBest?.maxReduction.toString() ?? null,
+        exitplanBest: search.exitplanBest?.plan.id ?? null, exitplanMaxReduction: search.exitplanBest?.maxReduction.toString() ?? null,
+        candidates: { baseline: search.report.candidates.baseline, exitplan: search.report.candidates.exitplan }, feasible: search.report.feasible, rule: search.report.rule.version,
+      },
     },
   };
 }

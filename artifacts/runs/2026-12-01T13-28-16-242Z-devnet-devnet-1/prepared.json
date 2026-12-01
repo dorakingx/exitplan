@@ -1,0 +1,160 @@
+{
+  "case": {
+    "id": "devnet-1",
+    "note": "First Devnet execution case, written before the test group existed. Positions per 03-holder-positions.ts defaults (YES Alpha 10, YES Beta 10, NO Gamma 20, NO Alpha 3 mUSDC).",
+    "requiredCash": 6,
+    "allowedLoss": {
+      "win:0": 5,
+      "win:1": 5,
+      "win:2": 0,
+      "cancel": 1
+    }
+  },
+  "constraints": {
+    "requiredCash": "6000000",
+    "allowedLoss": {
+      "win:0": "5000000",
+      "win:1": "5000000",
+      "win:2": "0",
+      "cancel": "1000000"
+    }
+  },
+  "snapshot": {
+    "slot": 528320311,
+    "clock": "1796131695",
+    "holdings": {
+      "yes": [
+        "26795844",
+        "26795844",
+        "0"
+      ],
+      "no": [
+        "4841456",
+        "0",
+        "28042550"
+      ]
+    },
+    "cash": "1957000000",
+    "stateHash": "a534fb98857defd82a4bc4e097ab6f002d411b220b03fe6c89ee6c55af3346a2"
+  },
+  "plan": {
+    "id": "s1:no2x1631132",
+    "kind": "sell1",
+    "pairs": [
+      "4841456",
+      "0",
+      "0"
+    ],
+    "sells": [
+      {
+        "leg": 2,
+        "side": "no",
+        "amount": "1631132",
+        "expectedOut": "1164367",
+        "minOut": "1158545",
+        "feeEstimate": "23762"
+      }
+    ]
+  },
+  "gMin": "6000001",
+  "gExpected": "6005823",
+  "deltas": [
+    {
+      "state": "win:0",
+      "minDelta": "-472587",
+      "expectedDelta": "-466765",
+      "allowed": "5000000",
+      "ok": true
+    },
+    {
+      "state": "win:1",
+      "minDelta": "-472587",
+      "expectedDelta": "-466765",
+      "allowed": "5000000",
+      "ok": true
+    },
+    {
+      "state": "win:2",
+      "minDelta": "1158545",
+      "expectedDelta": "1164367",
+      "allowed": "0",
+      "ok": true
+    },
+    {
+      "state": "cancel",
+      "minDelta": "-472587",
+      "expectedDelta": "-466765",
+      "allowed": "1000000",
+      "ok": true
+    }
+  ],
+  "messageHash": "cac8308742c96e64e3f6ab00d197271d9dbb69d6a057dfb12ea643cddddd0408",
+  "blockhash": "7wASXUG1SNXSiPGqDRCSzaDNBvBcpp41mj8FzSAERwMQ",
+  "lastValidBlockHeight": 515390094,
+  "cuUsed": 592558,
+  "cuLimit": 681442,
+  "microLamports": 1000,
+  "sizeBytes": 833,
+  "ataCreates": [],
+  "solCostMaxLamports": "5682",
+  "verify": {
+    "ok": true,
+    "errors": [],
+    "swaps": [
+      {
+        "leg": 2,
+        "direction": 3,
+        "amountIn": "1631132",
+        "minOut": "1158545"
+      }
+    ],
+    "redeems": [
+      {
+        "leg": 0,
+        "amount": "4841456"
+      }
+    ],
+    "cuLimit": 681442,
+    "microLamports": "1000",
+    "decodedGMin": "6000001"
+  },
+  "simDeltaErrors": [],
+  "simCashDelta": "6005832",
+  "simLogs": [
+    "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+    "Program ComputeBudget111111111111111111111111111111 success",
+    "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+    "Program ComputeBudget111111111111111111111111111111 success",
+    "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y invoke [1]",
+    "Program log: Instruction: RedeemPair",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 131 of 668786 compute units",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 131 of 666932 compute units",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 76 of 665078 compute units",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+    "Program log: Redeemed 4841456 pairs for 4841456 USDC",
+    "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y consumed 17391 of 681142 compute units",
+    "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y success",
+    "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y invoke [1]",
+    "Program log: Instruction: Swap",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 131 of 96401 compute units",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 76 of 94487 compute units",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 76 of 92640 compute units",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 76 of 90852 compute units",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+    "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y consumed 574867 of 663751 compute units",
+    "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y success"
+  ],
+  "simFallbacks": []
+}

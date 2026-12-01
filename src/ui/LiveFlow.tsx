@@ -14,7 +14,8 @@ import { HoldingsTable } from "./Holdings";
 import { Inputs, parseInputs, type InputState } from "./Inputs";
 import { short, sol, stateLabel, tok, usd, usdSigned } from "./format";
 
-const DEFAULT_GROUP = (import.meta.env.VITE_DEFAULT_GROUP as string | undefined) ?? "";
+/** ExitPlan's own Devnet test group (3 legs, created 2026-12-01, ends 2026-12-22). */
+const DEFAULT_GROUP = (import.meta.env.VITE_DEFAULT_GROUP as string | undefined) ?? "C6NqWF6UaCkKCuVgCZUdYFWPDq8oU2TF9NtD4JQVJNaA";
 const POLL_MS = 20_000;
 
 type Phase =

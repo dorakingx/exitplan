@@ -7,21 +7,21 @@
 - **Selection** (`SELECTION_RULE`): feasible → smallest worst-outcome reduction of cash+payout → lower fee → fewer instructions → larger G_min → id.
 - **Outputs:** two passes on the same frozen state S0: (a) the app's off-chain estimate with a 50 bps minOutput buffer; (b) **exact** per-sell outputs from simulating each candidate on the LiteSVM fork (minOut = exact). The verdict column uses (b). The "finished tx" column is the full transaction of the plan chosen by (a), as the app would build it.
 - **Case split:** `dev-1` was used during development. `h1`–`h8` were written and committed (`50313e2`) **before their first run** and were not used for tuning.
-- **Freeze evidence (honest note):** commit `50313e2` contains only the case files. The search/selection code used by the first held-out runs (21:22–21:23 JST) was first committed later in `056b632`; file modification times (21:10–21:12) indicate it was unchanged, but git alone cannot prove it. All held-out cases were therefore **re-run with committed code `e361a14`** (recorded as `gitCommit` in each `result.json`, `gitDirty: false`); verdicts were identical to the first runs. The table shows these re-runs.
+- **Freeze evidence (honest note):** commit `50313e2` contains only the case files. The search/selection code used by the first held-out runs (21:22–21:23 JST) was first committed later in `056b632`; file modification times (21:10–21:12) indicate it was unchanged, but git alone cannot prove it. All held-out cases were therefore **re-run with committed code `e361a14`** (recorded as `gitCommit` in each `result.json`, `gitDirty: false`); verdicts were identical to the first runs. The table shows the latest re-runs: rule **v1.1** (dust sells < 0.01 token excluded, found on Devnet) at commit `65fb2ba`, verdicts again identical.
 
 ## Results (fork, latest run per case — `artifacts/runs/benchmark-summary.json`)
 
 | case | type | baseline (exact) worst reduction | ExitPlan (exact) worst reduction | ExitPlan plan | feasible base/ExitPlan | verdict | finished tx: sim · CU · bytes · checks |
 |---|---|---|---|---|---|---|---|
 | dev-1 | development | 1.618 (G 9.000) | 1.275 (G 9.000) | s2:yes0x5262406+yes1x5370557 | 5/490 | value: smaller worst reduction | ok · 1,079,047 · 873 · pass |
-| h1 | held-out | none | 1.775 (G 6.170) | s2:yes0x7944428+yes1x7944432 | 0/134 | feasibility: only ExitPlan | ok · 1,060,003 · 844 · pass |
-| h2 | held-out | 1.175 (G 3.000) | 0.843 (G 3.129) | s2:yes0x3972213+yes1x3972215 | 38/865 | value: smaller worst reduction | ok · 1,059,924 · 844 · pass |
-| h3 | held-out | 2.157 (G 5.000) | 2.157 (G 5.000) | s1:no1x7157319 | 8/26 | no difference | ok · 575,081 · 612 · pass |
+| h1 | held-out | none | 1.774 (G 6.170) | s2:yes0x7944112+yes1x7944117 | 0/134 | feasibility: only ExitPlan | ok · 1,060,215 · 844 · pass |
+| h2 | held-out | 1.174 (G 3.000) | 0.843 (G 3.129) | s2:yes0x3972055+yes1x3972058 | 38/873 | value: smaller worst reduction | ok · 1,059,988 · 844 · pass |
+| h3 | held-out | 2.157 (G 5.000) | 2.157 (G 5.000) | s1:no1x7157134 | 8/28 | no difference | ok · 575,105 · 612 · pass |
 | h4 | held-out | 0.000 (G 7.668) | 0.000 (G 7.668) | pairs | 1/1 | no difference | ok · 17,675 · 537 · pass |
 | h5 | held-out | none | none | — | 0/0 | no plan (both) | — |
-| h6 | held-out | 1.406 (G 5.000) | 0.000 (G 5.000) | s2:yes0x2556585+yes2x4985213 | 12/801 | value: smaller worst reduction | ok · 1,119,344 · 844 · pass |
-| h7 | held-out | none | 1.359 (G 4.321) | s2:yes0x5253712+yes1x5679775 | 0/70 | feasibility: only ExitPlan | ok · 1,049,114 · 844 · pass |
-| h8 | held-out | none | 0.000 (G 27.508) | s2:yes0x25759840+yes1x25759872 | 0/442 | feasibility: only ExitPlan | ok · 1,061,043 · 844 · pass |
+| h6 | held-out | 1.406 (G 5.000) | 0.000 (G 5.000) | s2:yes0x3790024+yes2x4315749 | 12/803 | value: smaller worst reduction | ok · 1,119,509 · 844 · pass |
+| h7 | held-out | none | 1.358 (G 4.321) | s2:yes0x5253541+yes1x5679200 | 0/70 | feasibility: only ExitPlan | ok · 1,049,410 · 844 · pass |
+| h8 | held-out | none | 0.000 (G 27.509) | s2:yes0x25757439+yes1x25757472 | 0/442 | feasibility: only ExitPlan | ok · 1,061,095 · 844 · pass |
 
 Amounts in mUSDC (worst reduction = max over outcomes of the guaranteed drop in cash+payout; G = guaranteed cash).
 
