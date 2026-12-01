@@ -13,6 +13,10 @@ const { PmAmmClient } = require("@pm-amm/sdk") as typeof import("@pm-amm/sdk");
 const { loadOrCreate, readState, writeState } = require("./common.cjs");
 
 const state = readState();
+if ((state.positionTxs ?? []).some((t: { err: unknown }) => !t.err) && !process.argv.includes("--again")) {
+  console.log("positions already bought (use --again to buy more)");
+  process.exit(0);
+}
 const conn = new Connection(DEVNET.rpc, "confirmed");
 if ((await conn.getGenesisHash()) !== DEVNET.genesisHash) throw new Error("not devnet");
 const holder: Keypair = loadOrCreate("holder");

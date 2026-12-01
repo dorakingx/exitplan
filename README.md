@@ -49,9 +49,10 @@ The fork clones the current Devnet group + the real pm-AMM program bytes into Li
 
 ## Devnet test setup
 ```bash
-node scripts/devnet/01-wallets.cjs --faucet   # creates ~/.config/exitplan/devnet/{creator,holder}.json (never committed), claims mUSDC
+npm run devnet:funder   # shared funder wallet address (one-time manual top-up at https://faucet.solana.com)
+npm run devnet:run      # everything else: test wallets, mUSDC, SOL distribution, test group, positions, execution
 ```
-Devnet SOL must be requested by a human at https://faucet.solana.com (the RPC airdrop is closed and the web faucet asks AI agents not to use it).
+The RPC airdrop is closed on Devnet and the web faucet asks AI agents not to use it, so a human funds the shared funder once; scripts distribute from it (caps: 0.5 SOL per transfer, 3 SOL per 24 h, Devnet genesis enforced). See `scripts/devnet/README.md`.
 
 ## Safety boundaries
 - Send boundary checks the RPC genesis hash (Devnet `EtWTRABZ…rkZBG`; mainnet refused even though the program id is the same), program id, mUSDC mint, fee payer and wallet.

@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "ExitPlan — compare and execute atomic cash-out plans for multi-outcome pm-AMM positions on Solana Devnet",
+  "description": "ExitPlan \u2014 compare and execute atomic cash-out plans for multi-outcome pm-AMM positions on Solana Devnet",
   "license": "MIT",
   "engines": {
     "node": ">=22"
@@ -13,7 +13,10 @@
     "build": "tsc -p tsconfig.json && vite build",
     "preview": "vite preview --port 4173 --strictPort",
     "test": "vitest run",
-    "typecheck": "tsc -p tsconfig.json"
+    "typecheck": "tsc -p tsconfig.json",
+    "devnet:funder": "node scripts/devnet/funder.cjs address",
+    "devnet:setup": "zsh scripts/devnet/setup-all.sh",
+    "devnet:run": "zsh scripts/devnet/setup-all.sh && npx tsx scripts/devnet/04-execute.ts benchmarks/devnet/devnet-1.json --fail-test"
   },
   "dependencies": {
     "@anchor-lang/core": "1.2.2",

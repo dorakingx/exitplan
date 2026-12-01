@@ -15,7 +15,7 @@ const { connect, loadOrCreate, USDC_MINT, readState, writeState } = require("./c
     let usdc = 0n;
     try { usdc = BigInt((await connection.getTokenAccountBalance(getAssociatedTokenAddressSync(USDC_MINT, kp.publicKey))).value.amount); } catch {}
     console.log(name, pk, "SOL", sol / LAMPORTS_PER_SOL, "mUSDC raw", usdc.toString());
-    if (process.argv.includes("--faucet")) {
+    if (process.argv.includes("--faucet") && usdc < 100_000_000n) {
       const r = await fetch("https://pm-amm-devnet.vercel.app/api/faucet", {
         method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ wallet: pk }),
       });
