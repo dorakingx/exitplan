@@ -1,1 +1,3 @@
 [2026-12-01 22:21:10] waiting for funder SOL
+[2026-12-01 22:24:40] waiting for funder SOL
+[2026-12-01 22:24:42] pm-AMM faucet → funder: {"ok":true,"signature":"23htZcoTas7yZkcLAAa1XEZtWRNFSHvRZTYsj4LAhHLRJ2pMgTgcTnTMf1CuCYvrxJ1rtP5k2gJ98CwkKaaZAfZk","amount":1000,"sol":0,"solSkipped":"reserve"}
