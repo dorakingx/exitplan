@@ -1,0 +1,7 @@
+cloned slot 528304093 clock 1796127795 programData sha256 72db63de2e5eb4f99f97f09a01cdf89be8f8e59fcbc27bfd1bfbd5eccdd80c09 deploySlot 511269300
+S0 holdings yes ["13905161","13905165","0"] no ["0","0","0"] cash "990000000" clock "1796127915" prices ["0.3717","0.3717","0.3333"]
+ESTIMATE search {"report":{"selectionRule":["feasible only","smallest maximum per-outcome reduction of cash+payout (ΔW_min)","smallest estimated swap fee","fewest pm-AMM instructions","largest guaranteed cash G_min","plan id (deterministic tie-break)"],"quoter":"pm-AMM estimate @ 1796127915 (slippage 50 bps)","R":"0","tokens":[{"leg":0,"side":"yes","residual":"13905161","gridSize":20,"monotonic":true,"monotonicNote":"grid quotes ok and minOut non-decreasing"},{"leg":1,"side":"yes","residual":"13905165","gridSize":20,"monotonic":true,"monotonicNote":"grid quotes ok and minOut non-decreasing"}],"quoteCalls":40,"quoteFailures":{},"candidates":{"baseline":41,"exitplan":441,"pairsOnly":0,"none":1},"truncated":false,"feasible":{"baseline":0,"exitplan":0},"rejectReasons":{"cash below target":441},"elapsedMs":4}}
+EXACT search {"candidates":{"baseline":41,"exitplan":441,"pairsOnly":0,"none":1},"feasible":{"baseline":0,"exitplan":0},"exactSims":40}
+estimate − exact net (raw units): n 40 median|err| 6 max|err| 7 estimate>exact count 40
+estimate-exitplan no feasible plan
+estimate-baseline no feasible plan

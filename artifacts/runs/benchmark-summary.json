@@ -1,0 +1,325 @@
+[
+  {
+    "id": "dev-1",
+    "kind": "development",
+    "run": "2026-12-01T12-22-10-757Z-dev-1",
+    "note": "DEVELOPMENT case (used while building). Mirrors the synthetic fixture's shape at ~1/3 scale on 100-mUSDC pools.",
+    "exactBaseline": {
+      "plan": "s1:no2x5713740",
+      "gMin": "9000000",
+      "maxReduction": "1618338"
+    },
+    "exactExitPlan": {
+      "plan": "s2:yes0x5262406+yes1x5370557",
+      "gMin": "9000000",
+      "maxReduction": "1275155"
+    },
+    "estimateBaseline": "s1:no2x5742746",
+    "estimateExitPlan": "s2:yes0x5317876+yes1x5370557",
+    "candidates": {
+      "baseline": 229,
+      "exitplan": 1976,
+      "pairsOnly": 1,
+      "none": 1
+    },
+    "feasible": {
+      "baseline": 5,
+      "exitplan": 490
+    },
+    "estimateErrorMaxRaw": 11,
+    "verdict": "value: smaller worst reduction",
+    "finished": {
+      "simOk": true,
+      "cu": "1079047",
+      "size": 873,
+      "verifyOk": true,
+      "deltaErrs": [],
+      "simCashDelta": "9020572",
+      "gMin": "9000000"
+    }
+  },
+  {
+    "id": "h1",
+    "kind": "held-out",
+    "run": "2026-12-01T12-22-56-730Z-h1",
+    "note": "held-out: YES A, YES B, NO C; tight cancel limit",
+    "exactBaseline": null,
+    "exactExitPlan": {
+      "plan": "s2:yes0x7944657+yes1x7944662",
+      "gMin": "6169506",
+      "maxReduction": "1775156"
+    },
+    "estimateBaseline": null,
+    "estimateExitPlan": "s2:yes0x7944657+yes1x7944662",
+    "candidates": {
+      "baseline": 228,
+      "exitplan": 1999,
+      "pairsOnly": 0,
+      "none": 1
+    },
+    "feasible": {
+      "baseline": 0,
+      "exitplan": 134
+    },
+    "estimateErrorMaxRaw": 11,
+    "verdict": "feasibility: only ExitPlan",
+    "finished": {
+      "simOk": true,
+      "cu": "1059917",
+      "size": 844,
+      "verifyOk": true,
+      "deltaErrs": [],
+      "simCashDelta": "6169506",
+      "gMin": "6138667"
+    }
+  },
+  {
+    "id": "h2",
+    "kind": "held-out",
+    "run": "2026-12-01T12-23-03-820Z-h2",
+    "note": "held-out: same holdings, small target, loose limits (single sell expected to suffice)",
+    "exactBaseline": {
+      "plan": "s1:no2x4174669",
+      "gMin": "3000001",
+      "maxReduction": "1174668"
+    },
+    "exactExitPlan": {
+      "plan": "s2:yes0x3972328+yes1x3972330",
+      "gMin": "3129119",
+      "maxReduction": "843211"
+    },
+    "estimateBaseline": "s1:no2x4195809",
+    "estimateExitPlan": "s2:yes0x3972328+yes1x3972330",
+    "candidates": {
+      "baseline": 134,
+      "exitplan": 1797,
+      "pairsOnly": 0,
+      "none": 1
+    },
+    "feasible": {
+      "baseline": 38,
+      "exitplan": 865
+    },
+    "estimateErrorMaxRaw": 11,
+    "verdict": "value: smaller worst reduction",
+    "finished": {
+      "simOk": true,
+      "cu": "1059937",
+      "size": 844,
+      "verifyOk": true,
+      "deltaErrs": [],
+      "simCashDelta": "3129119",
+      "gMin": "3113481"
+    }
+  },
+  {
+    "id": "h3",
+    "kind": "held-out",
+    "run": "2026-12-01T12-23-08-447Z-h3",
+    "note": "held-out: YES A + NO B, uniform limits",
+    "exactBaseline": {
+      "plan": "s1:no1x7157456",
+      "gMin": "5000001",
+      "maxReduction": "2157455"
+    },
+    "exactExitPlan": {
+      "plan": "s1:no1x7157456",
+      "gMin": "5000001",
+      "maxReduction": "2157455"
+    },
+    "estimateBaseline": "s1:no1x7193898",
+    "estimateExitPlan": "s1:no1x7193898",
+    "candidates": {
+      "baseline": 85,
+      "exitplan": 652,
+      "pairsOnly": 0,
+      "none": 1
+    },
+    "feasible": {
+      "baseline": 8,
+      "exitplan": 26
+    },
+    "estimateErrorMaxRaw": 7,
+    "verdict": "no difference",
+    "finished": {
+      "simOk": true,
+      "cu": "575104",
+      "size": 612,
+      "verifyOk": true,
+      "deltaErrs": [],
+      "simCashDelta": "5025130",
+      "gMin": "5000000"
+    }
+  },
+  {
+    "id": "h4",
+    "kind": "held-out",
+    "run": "2026-12-01T12-23-12-185Z-h4",
+    "note": "held-out: pairs on A cover the target",
+    "exactBaseline": {
+      "plan": "pairs",
+      "gMin": "7668235",
+      "maxReduction": "0"
+    },
+    "exactExitPlan": {
+      "plan": "pairs",
+      "gMin": "7668235",
+      "maxReduction": "0"
+    },
+    "estimateBaseline": "pairs",
+    "estimateExitPlan": "pairs",
+    "candidates": {
+      "baseline": 42,
+      "exitplan": 442,
+      "pairsOnly": 1,
+      "none": 1
+    },
+    "feasible": {
+      "baseline": 1,
+      "exitplan": 1
+    },
+    "estimateErrorMaxRaw": 6,
+    "verdict": "no difference",
+    "finished": {
+      "simOk": true,
+      "cu": "17675",
+      "size": 537,
+      "verifyOk": true,
+      "deltaErrs": [],
+      "simCashDelta": "7668235",
+      "gMin": "7668235"
+    }
+  },
+  {
+    "id": "h5",
+    "kind": "held-out",
+    "run": "2026-12-01T12-23-14-452Z-h5",
+    "note": "held-out: target unreachable",
+    "exactBaseline": null,
+    "exactExitPlan": null,
+    "estimateBaseline": null,
+    "estimateExitPlan": null,
+    "candidates": {
+      "baseline": 41,
+      "exitplan": 441,
+      "pairsOnly": 0,
+      "none": 1
+    },
+    "feasible": {
+      "baseline": 0,
+      "exitplan": 0
+    },
+    "estimateErrorMaxRaw": 7,
+    "verdict": "no plan (both)",
+    "finished": null
+  },
+  {
+    "id": "h6",
+    "kind": "held-out",
+    "run": "2026-12-01T12-23-16-970Z-h6",
+    "note": "held-out: skewed group (SOL leg ~0.77)",
+    "exactBaseline": {
+      "plan": "s1:yes2x6406178",
+      "gMin": "5000001",
+      "maxReduction": "1406177"
+    },
+    "exactExitPlan": {
+      "plan": "s2:yes0x3704805+yes2x4362096",
+      "gMin": "5000000",
+      "maxReduction": "0"
+    },
+    "estimateBaseline": "s1:yes2x6438812",
+    "estimateExitPlan": "s2:yes0x3790380+yes2x4348360",
+    "candidates": {
+      "baseline": 248,
+      "exitplan": 2017,
+      "pairsOnly": 0,
+      "none": 1
+    },
+    "feasible": {
+      "baseline": 12,
+      "exitplan": 801
+    },
+    "estimateErrorMaxRaw": 8,
+    "verdict": "value: smaller worst reduction",
+    "finished": {
+      "simOk": true,
+      "cu": "1119674",
+      "size": 844,
+      "verifyOk": true,
+      "deltaErrs": [],
+      "simCashDelta": "5025134",
+      "gMin": "5000001"
+    }
+  },
+  {
+    "id": "h7",
+    "kind": "held-out",
+    "run": "2026-12-01T12-23-25-118Z-h7",
+    "note": "held-out: off-grid odd amounts",
+    "exactBaseline": null,
+    "exactExitPlan": {
+      "plan": "s2:yes0x5253836+yes1x5680192",
+      "gMin": "4321000",
+      "maxReduction": "1359192"
+    },
+    "estimateBaseline": null,
+    "estimateExitPlan": "s2:yes0x5253836+yes1x5733912",
+    "candidates": {
+      "baseline": 222,
+      "exitplan": 1963,
+      "pairsOnly": 0,
+      "none": 1
+    },
+    "feasible": {
+      "baseline": 0,
+      "exitplan": 70
+    },
+    "estimateErrorMaxRaw": 7,
+    "verdict": "feasibility: only ExitPlan",
+    "finished": {
+      "simOk": true,
+      "cu": "1049126",
+      "size": 844,
+      "verifyOk": true,
+      "deltaErrs": [],
+      "simCashDelta": "4342707",
+      "gMin": "4321000"
+    }
+  },
+  {
+    "id": "h8",
+    "kind": "held-out",
+    "run": "2026-12-01T12-23-32-176Z-h8",
+    "note": "held-out: large trades vs 100-mUSDC pools (price impact)",
+    "exactBaseline": null,
+    "exactExitPlan": {
+      "plan": "s2:yes0x25761589+yes1x25761622",
+      "gMin": "27507098",
+      "maxReduction": "0"
+    },
+    "estimateBaseline": null,
+    "estimateExitPlan": "s2:yes0x25761589+yes1x25761622",
+    "candidates": {
+      "baseline": 113,
+      "exitplan": 708,
+      "pairsOnly": 0,
+      "none": 1
+    },
+    "feasible": {
+      "baseline": 0,
+      "exitplan": 442
+    },
+    "estimateErrorMaxRaw": 2,
+    "verdict": "feasibility: only ExitPlan",
+    "finished": {
+      "simOk": true,
+      "cu": "1060948",
+      "size": 844,
+      "verifyOk": true,
+      "deltaErrs": [],
+      "simCashDelta": "27507098",
+      "gMin": "27369562"
+    }
+  }
+]

@@ -1,0 +1,193 @@
+{
+  "runId": "2026-12-01T12-23-14-452Z-h5",
+  "case": {
+    "id": "h5",
+    "group": "8FzNhmEa8A5AtdQii4hUV8zyLJRLwJgejv62HrxZeBLt",
+    "note": "held-out: target unreachable",
+    "buys": [
+      {
+        "leg": 0,
+        "side": "yes",
+        "usdc": 5
+      },
+      {
+        "leg": 1,
+        "side": "yes",
+        "usdc": 5
+      }
+    ],
+    "requiredCash": 50,
+    "allowedLoss": {
+      "win:0": 50,
+      "win:1": 50,
+      "win:2": 50,
+      "cancel": 50
+    },
+    "slippageBps": 50
+  },
+  "group": "8FzNhmEa8A5AtdQii4hUV8zyLJRLwJgejv62HrxZeBLt",
+  "cloneSlot": 528304093,
+  "programDataSha256": "72db63de2e5eb4f99f97f09a01cdf89be8f8e59fcbc27bfd1bfbd5eccdd80c09",
+  "S0": {
+    "holdings": {
+      "yes": [
+        "13905161",
+        "13905165",
+        "0"
+      ],
+      "no": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    "cash": "990000000",
+    "clockUnix": "1796127915",
+    "stateHash": "4f67d25a3896f276773c46262d8e8caf3b028f53d59d6ae54d90f7a5199f7d35"
+  },
+  "constraints": {
+    "requiredCash": "50000000",
+    "allowedLoss": {
+      "win:0": "50000000",
+      "win:1": "50000000",
+      "win:2": "50000000",
+      "cancel": "50000000"
+    }
+  },
+  "estimate": {
+    "report": {
+      "rule": {
+        "gridSteps": 20,
+        "singleTargetBoundary": [
+          "-1",
+          "0",
+          "1"
+        ],
+        "pairFillBoundary": [
+          "-1",
+          "0",
+          "1"
+        ],
+        "maxSells": 2,
+        "maxCandidates": 50000
+      },
+      "selectionRule": [
+        "feasible only",
+        "smallest maximum per-outcome reduction of cash+payout (ΔW_min)",
+        "smallest estimated swap fee",
+        "fewest pm-AMM instructions",
+        "largest guaranteed cash G_min",
+        "plan id (deterministic tie-break)"
+      ],
+      "quoter": "pm-AMM estimate @ 1796127915 (slippage 50 bps)",
+      "R": "0",
+      "tokens": [
+        {
+          "leg": 0,
+          "side": "yes",
+          "residual": "13905161",
+          "gridSize": 20,
+          "monotonic": true,
+          "monotonicNote": "grid quotes ok and minOut non-decreasing"
+        },
+        {
+          "leg": 1,
+          "side": "yes",
+          "residual": "13905165",
+          "gridSize": 20,
+          "monotonic": true,
+          "monotonicNote": "grid quotes ok and minOut non-decreasing"
+        }
+      ],
+      "quoteCalls": 40,
+      "quoteFailures": {},
+      "candidates": {
+        "baseline": 41,
+        "exitplan": 441,
+        "pairsOnly": 0,
+        "none": 1
+      },
+      "truncated": false,
+      "feasible": {
+        "baseline": 0,
+        "exitplan": 0
+      },
+      "rejectReasons": {
+        "cash below target": 441
+      },
+      "elapsedMs": 4
+    }
+  },
+  "exact": {
+    "report": {
+      "rule": {
+        "gridSteps": 20,
+        "singleTargetBoundary": [
+          "-1",
+          "0",
+          "1"
+        ],
+        "pairFillBoundary": [
+          "-1",
+          "0",
+          "1"
+        ],
+        "maxSells": 2,
+        "maxCandidates": 50000
+      },
+      "selectionRule": [
+        "feasible only",
+        "smallest maximum per-outcome reduction of cash+payout (ΔW_min)",
+        "smallest estimated swap fee",
+        "fewest pm-AMM instructions",
+        "largest guaranteed cash G_min",
+        "plan id (deterministic tie-break)"
+      ],
+      "quoter": "exact LiteSVM simulation on S0 (minOut = exact net)",
+      "R": "0",
+      "tokens": [
+        {
+          "leg": 0,
+          "side": "yes",
+          "residual": "13905161",
+          "gridSize": 20,
+          "monotonic": true,
+          "monotonicNote": "grid quotes ok and minOut non-decreasing"
+        },
+        {
+          "leg": 1,
+          "side": "yes",
+          "residual": "13905165",
+          "gridSize": 20,
+          "monotonic": true,
+          "monotonicNote": "grid quotes ok and minOut non-decreasing"
+        }
+      ],
+      "quoteCalls": 40,
+      "quoteFailures": {},
+      "candidates": {
+        "baseline": 41,
+        "exitplan": 441,
+        "pairsOnly": 0,
+        "none": 1
+      },
+      "truncated": false,
+      "feasible": {
+        "baseline": 0,
+        "exitplan": 0
+      },
+      "rejectReasons": {
+        "cash below target": 441
+      },
+      "elapsedMs": 187
+    },
+    "sims": 40
+  },
+  "estimateError": {
+    "n": 40,
+    "medianAbs": 6,
+    "maxAbs": 7,
+    "estAboveExact": 40
+  },
+  "finished": {}
+}

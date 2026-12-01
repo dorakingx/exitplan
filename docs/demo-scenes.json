@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "title": "ExitPlan — cash out without guessing which outcome you give up",
+  "draft_values": { "target_seconds": 180, "language": "en", "format": "1080p MP4", "note": "Draft production values only; official length/format and AI-voice permission are unconfirmed." },
+  "scenes": [
+    {
+      "id": "s1-problem", "kind": "explainer", "source": "app: Synthetic example (header + holdings)", "min_seconds": 18,
+      "text": "If you hold several outcomes of one event and need cash now, every sale quietly cuts some outcome's payout — and cancellation, where every NO pays, is easy to forget. ExitPlan shows exactly what each plan does to every outcome, then executes it in one transaction.",
+      "one_point": "The problem is invisible trade-offs across outcomes, including cancel.",
+      "evidence": "README synthetic example", "data": "synthetic", "mode": "App recording · Synthetic data · Deterministic demo",
+      "judging": ["Narrative"]
+    },
+    {
+      "id": "s2-inputs", "kind": "app", "source": "app: Synthetic example → Conditions", "min_seconds": 22,
+      "text": "Here is a position: YES on teams A and B, NO on team C. I need twenty mUSDC now. Team A or B winning may cost me up to twenty, team C winning nothing, and cancellation at most ten.",
+      "one_point": "Two inputs: cash now, and a limit per outcome including cancel.",
+      "evidence": "src/fixtures/synthetic.ts", "data": "synthetic", "mode": "App recording · Synthetic data · Deterministic demo",
+      "judging": ["Product today"]
+    },
+    {
+      "id": "s3-compare", "kind": "app", "source": "app: Compare plans → table", "min_seconds": 45,
+      "text": "Compare plans. The closest single sale — thirty-four NO C — reaches the cash, but if the group is cancelled I lose fourteen, over my limit of ten, so it is rejected. Selling thirty-five YES A and thirty-five YES B together gives twenty point five eight, and every outcome, including cancellation, stays within its limit.",
+      "one_point": "Single sale rejected on the cancel row; two-sale plan accepted.",
+      "evidence": "tests/domain.test.ts synthetic fixture", "data": "synthetic", "mode": "App recording · Synthetic data · Deterministic demo",
+      "judging": ["Why pm-AMM", "Product today"]
+    },
+    {
+      "id": "s4-fork-proof", "kind": "evidence", "source": "docs/feasibility.md + artifacts/runs (fork)", "min_seconds": 30,
+      "text": "On a local fork running the real pm-AMM program, redeeming every pair plus two sells fits in one transaction: about one point one million compute units and under nine hundred bytes. If the second sale would fall short, the whole transaction reverts. Across eight test cases fixed before running, ExitPlan was the only method meeting the limits in three and kept more value in two.",
+      "one_point": "Atomic two-sale plan is within Solana limits and beats single sales on a fixed snapshot.",
+      "evidence": "docs/benchmark.md (runs 2026-12-01T12-22-56…h1 … h8)", "data": "fork", "mode": "Recorded result · Local fork of Devnet state",
+      "judging": ["Depth of pm-AMM integration"]
+    },
+    {
+      "id": "s5-devnet-exec", "kind": "app", "source": "app: Live Devnet → Re-check → Sign → Confirmed", "min_seconds": 30,
+      "text": "PENDING — record only after a real Devnet execution exists (needs Devnet SOL). Must show: latest-state re-check, exact operations, SOL cost, wallet signature, confirmation, and the result checked from transaction data.",
+      "one_point": "Real Devnet execution with meta verification.",
+      "evidence": "none yet", "data": "devnet", "mode": "PENDING",
+      "judging": ["Traction", "Product today"]
+    },
+    {
+      "id": "s6-failure", "kind": "app", "source": "app: Synthetic example with cash 1000", "min_seconds": 20,
+      "text": "If nothing in the candidate set meets your conditions, ExitPlan says so — it does not claim no solution exists. And if a sent transaction's result is unclear, it keeps tracking the same signature instead of signing again.",
+      "one_point": "Honest no-plan and unknown-result states.",
+      "evidence": "tests/intent.test.ts", "data": "synthetic", "mode": "App recording · Synthetic data · Deterministic demo",
+      "judging": ["Product today"]
+    },
+    {
+      "id": "s7-scope", "kind": "explainer", "source": "README 'What has been verified'", "min_seconds": 15,
+      "text": "What is proven: the plan fits and is atomic, and it beats single sales on fixed snapshots. What is not yet proven: real user demand. This runs on Devnet with mock USDC.",
+      "one_point": "Clear separation of verified vs unverified.",
+      "evidence": "README", "data": "summary", "mode": "Explainer",
+      "judging": ["Standalone potential", "Traction"]
+    },
+    {
+      "id": "s8-ask", "kind": "explainer", "source": "end card", "min_seconds": 10,
+      "text": "If you hold multi-outcome positions on pm-AMM, try ExitPlan on Devnet and tell us what limits you would set.",
+      "one_point": "Ask for trial users.",
+      "evidence": "—", "data": "none", "mode": "End card (URL only once a public URL exists)",
+      "judging": ["Narrative"]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+node_modules/
+dist/
+*.local
+.env
+.env.*
+*.key
+*-wallet.json
+secrets/
+artifacts/video/raw/
+artifacts/video/*.mp4
+artifacts/audio/*.wav
+artifacts/audio/raw/
+test-results/
+playwright-report/
+.DS_Store
+artifacts/cache/
+.claude/

@@ -1,0 +1,10 @@
+import { Connection, PublicKey } from "@solana/web3.js";
+import { readGroupSnapshot } from "../src/chain/snapshot";
+import { yesPrice } from "../src/domain/pmamm-quote";
+import { DEVNET } from "../src/chain/config";
+const conn = new Connection(DEVNET.rpc, "confirmed");
+const group = new PublicKey(process.argv[2]);
+const wallet = new PublicKey(process.argv[3] ?? "8zr4ZBGRcazvPKQ4W9ag8wNnzCw1U188p17BQwFVbEKw");
+const s = await readGroupSnapshot(conn, group, wallet);
+console.log(s.groupName, "end", new Date(Number(s.endTs) * 1000).toISOString(), "slot", s.contextSlot, "clock", s.clockUnix, "dao ATA", s.daoUsdcExists);
+for (const l of s.legs) console.log(l.index, l.name, "vault", l.amm.vaultAmount, "yesP", yesPrice(l.amm, s.clockUnix)?.toFixed(4), "lp", l.amm.totalLpShares > 0n, "creatorATA", l.creatorUsdcExists, "supply", l.amm.yesSupply, l.amm.noSupply);
