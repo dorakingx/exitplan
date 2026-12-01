@@ -7,7 +7,7 @@ Caption policy (owner's decision, 2026-12-01): captions are never burned into th
 | Check | Method | Observed | Status |
 |---|---|---|---|
 | Container / codec | ffprobe | MP4, H.264 High, yuv420p, 1920×1080, 30 fps, faststart; AAC-LC 48 kHz stereo (silent track) | pass |
-| Duration | ffprobe | 159.89 s (7 scenes; s5 Devnet execution omitted — no real execution yet) | pass (draft) |
+| Duration | ffprobe | 184.76 s (8 scenes; s5 is a recorded-result card built from the real Devnet run files) | pass (draft) — above the 180 s draft target; trim before any 3-min limit |
 | Recording size | Playwright | viewport and recordVideo 1920×1080, deviceScaleFactor 1; recording-only CSS zoom 1.4 for legibility | pass |
 | Frames: table, numbers, cancel row, labels, caption occlusion | `qc/contact-sheet-s3.jpg`, `qc/d-s3-nocaption.jpg`, opened and inspected | label never overlaps content; full outcome table + both plan cards visible in s3; during the cancel-row zoom the last line of the ExitPlan card is cut off | pass with minor note |
 | On-screen numbers vs domain | e2e `tests/e2e/synthetic.spec.ts` on the same build | 20.58 / 185.58 / 120.58 / −14.01 over limit match | pass |
@@ -21,3 +21,5 @@ Caption policy (owner's decision, 2026-12-01): captions are never burned into th
 | Full playback with audio | — | — | not-run |
 | Secrets on screen | frames | no keys, no wallet secrets; synthetic data only | pass |
 | Rule compliance (length/format/AI voice/publication) | docs/hackathon-rules.md | unconfirmed | not-run |
+
+| Devnet scene numbers vs run files | `qc/e-s5-devnet.jpg` vs `artifacts/runs/*devnet-devnet-2` | 8.037595 + 8.038753 YES, ≥ 6.000000, received 6.030139, 1,066,583 CU, 0/5 changed — generated from the files | pass |

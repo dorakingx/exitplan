@@ -1,9 +1,10 @@
 {
-  "updated": "2026-12-01T22:40:00+09:00",
+  "updated": "2026-12-01T22:45:00+09:00",
   "production": {
     "status": "draft",
     "file": "artifacts/video/exitplan-demo.draft.mp4",
-    "note": "silent, no burned-in captions; Devnet execution scene (s5) omitted until a real execution exists"
+    "seconds": 184.76,
+    "note": "silent, no burned-in captions; s5 shows recorded Devnet results (no browser-wallet UI recording yet)"
   },
   "qa": {
     "status": "not-run"

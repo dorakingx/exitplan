@@ -98,8 +98,20 @@ for (const sc of scenes) {
       `${held.length} test cases fixed before running: only ExitPlan feasible in ${only}, more value kept in ${value}, equal in ${same}`,
     ], "Recorded result · Local fork (LiteSVM) of Devnet state, 2026-12-01 · not a Devnet execution"));
     await overlay(page, sc.mode); startCaptions();
+  } else if (sc.id === "s5-devnet-exec") {
+    const runDir = fs.readdirSync(path.join(root, "artifacts", "runs")).filter((r) => r.endsWith("devnet-devnet-2")).sort().pop()!;
+    const rd = (f: string) => JSON.parse(fs.readFileSync(path.join(root, "artifacts", "runs", runDir, f), "utf8"));
+    const pr = rd("prepared.json"), rs = rd("result.json"), ft = rd("fail-test.json");
+    const m = (x: string) => (Number(x) / 1e6).toFixed(6);
+    await page.goto(card("Executed on Solana Devnet", [
+      `One transaction, two sales: ${pr.plan.sells.map((s: { amount: string; leg: number; side: string }) => `${m(s.amount)} ${["Alpha", "Beta", "Gamma"][s.leg]} ${s.side.toUpperCase()}`).join(" + ")}`,
+      `Guaranteed ≥ ${m(pr.gMin)} mUSDC · received ${m(rs.meta.cashDelta)} (from transaction data) · ${Number(rs.meta.cu).toLocaleString("en")} CU`,
+      `Deliberate failure of the 2nd sale → whole tx reverted, ${ft.holderTokenBalancesChanged}/${ft.holderTokenAccountsChecked} token balances changed`,
+      `Signatures ${rs.intent.signature.slice(0, 8)}… · ${ft.signature.slice(0, 8)}… (Solscan, devnet)`,
+    ], "Recorded result · Devnet · dedicated test wallet, headless run of the app pipeline · 2026-12-01"));
+    await overlay(page, sc.mode); startCaptions();
   } else if (sc.id === "s7-scope") {
-    await page.goto(card("Verified vs not yet verified", ["Verified on a local fork: fits, atomic, beats single sales on fixed snapshots", "Pending: execution on Devnet (needs Devnet SOL)", "Not measured: real user demand"], "Devnet only · mUSDC is mock USDC"));
+    await page.goto(card("Verified vs not yet verified", ["Local fork: fits in one tx; better than the best single sale in 5 of 8 fixed cases, equal in 3", "Devnet: 2-sale tx executed and verified; failing 2nd sale rolled back (test wallet)", "Not measured: real user demand"], "Devnet only · mUSDC is mock USDC"));
     await overlay(page, sc.mode); startCaptions();
   } else if (sc.id === "s8-ask") {
     await page.goto(card("Hold multi-outcome positions on pm-AMM?", ["Try ExitPlan on Devnet", "Tell us which limits you would set"], "Public URL: not yet published"));

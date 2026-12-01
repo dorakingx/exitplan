@@ -43,25 +43,37 @@ If the second sale would fall short, the whole transaction reverts.
 Across eight test cases fixed before running, ExitPlan was the only method meeting the limits in three and kept more value in two.
 
 12
-00:01:55,270 --> 00:02:11,524
-If nothing in this candidate set meets your conditions, ExitPlan says so plainly, and it does not claim that no solution exists in the whole market.
+00:01:55,270 --> 00:02:02,141
+On Devnet, the same pipeline executed a two-sale plan in one transaction.
 
 13
-00:02:11,524 --> 00:02:14,270
-There is nothing to sign.
+00:02:02,141 --> 00:02:11,082
+The guaranteed minimum was six mUSDC; the transaction data shows six point zero three received.
 
 14
-00:02:15,270 --> 00:02:24,687
-What is shown on a local fork: the plan fits in one transaction, it is atomic, and on fixed snapshots it did better than the best single sale in five of eight cases and the same in three.
+00:02:11,082 --> 00:02:19,270
+A deliberately failing second sale rolled back the first, and no token balance changed.
 
 15
-00:02:24,687 --> 00:02:27,507
-Not yet shown: execution on Devnet and real user demand.
+00:02:20,190 --> 00:02:36,444
+If nothing in this candidate set meets your conditions, ExitPlan says so plainly, and it does not claim that no solution exists in the whole market.
 
 16
-00:02:27,507 --> 00:02:29,270
-This runs on Devnet with mock USDC.
+00:02:36,444 --> 00:02:39,190
+There is nothing to sign.
 
 17
-00:02:30,230 --> 00:02:39,230
+00:02:40,190 --> 00:02:50,910
+Shown so far: on a local fork the plan fits in one transaction and did better than the best single sale in five of eight fixed cases; on Devnet a two-sale plan executed and a failing one rolled back, from a test wallet.
+
+18
+00:02:50,910 --> 00:02:52,477
+Not yet shown: real user demand.
+
+19
+00:02:52,477 --> 00:02:54,190
+This runs on Devnet with mock USDC.
+
+20
+00:02:55,150 --> 00:03:04,150
 If you hold multi-outcome positions on pm-AMM, try ExitPlan on Devnet and tell us what limits you would set.

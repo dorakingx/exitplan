@@ -68,16 +68,16 @@
     },
     {
       "id": "s5-devnet-exec",
-      "kind": "app",
-      "source": "app: Live Devnet → Re-check → Sign → Confirmed",
-      "min_seconds": 30,
-      "text": "PENDING — record only after a real Devnet execution exists (needs Devnet SOL). Must show: latest-state re-check, exact operations, SOL cost, wallet signature, confirmation, and the result checked from transaction data.",
-      "one_point": "Real Devnet execution with meta verification.",
-      "evidence": "none yet",
+      "kind": "evidence",
+      "source": "artifacts/runs/*devnet-devnet-2 (prepared.json, result.json, fail-test.json)",
+      "min_seconds": 25,
+      "text": "On Devnet, the same pipeline executed a two-sale plan in one transaction. The guaranteed minimum was six mUSDC; the transaction data shows six point zero three received. A deliberately failing second sale rolled back the first, and no token balance changed.",
+      "one_point": "Real Devnet execution with meta verification and on-chain rollback.",
+      "evidence": "sHLqxDQW… (success), 4LTcsXCX… (deliberate failure), docs/feasibility.md",
       "data": "devnet",
-      "mode": "PENDING",
+      "mode": "Recorded result · Devnet execution · Test wallet (headless pipeline)",
       "judging": [
-        "Traction",
+        "Depth of pm-AMM integration",
         "Product today"
       ]
     },
@@ -100,7 +100,7 @@
       "kind": "explainer",
       "source": "README 'What has been verified'",
       "min_seconds": 15,
-      "text": "What is shown on a local fork: the plan fits in one transaction, it is atomic, and on fixed snapshots it did better than the best single sale in five of eight cases and the same in three. Not yet shown: execution on Devnet and real user demand. This runs on Devnet with mock USDC.",
+      "text": "Shown so far: on a local fork the plan fits in one transaction and did better than the best single sale in five of eight fixed cases; on Devnet a two-sale plan executed and a failing one rolled back, from a test wallet. Not yet shown: real user demand. This runs on Devnet with mock USDC.",
       "one_point": "Clear separation of verified vs unverified.",
       "evidence": "README",
       "data": "summary",

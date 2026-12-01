@@ -10,12 +10,12 @@ Draft values: 180s target, en, 1080p MP4. Captions: external English SRT uploade
 | 2 | s2-inputs | 18s | 22 | synthetic | App recording · Synthetic data · Deterministic demo | Two inputs: cash now, and a limit per outcome including cancel. | Product today |
 | 3 | s3-compare | 40s | 45 | synthetic | App recording · Synthetic data · Deterministic demo | Single sale rejected on the cancel row; two-sale plan accepted. | Why pm-AMM, Product today |
 | 4 | s4-fork-proof | 85s | 30 | fork | Recorded result · Local fork of Devnet state | Atomic two-sale plan is within Solana limits and beats single sales on a fixed snapshot. | Depth of pm-AMM integration |
-| 5 | s5-devnet-exec | 115s | 30 | devnet | PENDING | Real Devnet execution with meta verification. | Traction, Product today |
-| 6 | s6-failure | 145s | 20 | synthetic | App recording · Synthetic data · Deterministic demo | Honest no-plan state. | Product today |
-| 7 | s7-scope | 165s | 15 | summary | Explainer | Clear separation of verified vs unverified. | Standalone potential, Traction |
-| 8 | s8-ask | 180s | 10 | none | End card (URL only once a public URL exists) | Ask for trial users. | Narrative |
+| 5 | s5-devnet-exec | 115s | 25 | devnet | Recorded result · Devnet execution · Test wallet (headless pipeline) | Real Devnet execution with meta verification and on-chain rollback. | Depth of pm-AMM integration, Product today |
+| 6 | s6-failure | 140s | 20 | synthetic | App recording · Synthetic data · Deterministic demo | Honest no-plan state. | Product today |
+| 7 | s7-scope | 160s | 15 | summary | Explainer | Clear separation of verified vs unverified. | Standalone potential, Traction |
+| 8 | s8-ask | 175s | 10 | none | End card (URL only once a public URL exists) | Ask for trial users. | Narrative |
 
-Minimum total: 190s. Real operation first appears at scene 2 (≤ 20 s).
+Minimum total: 185s. Real operation first appears at scene 2 (≤ 20 s).
 
 ## s1-problem — explainer
 
@@ -49,13 +49,13 @@ Minimum total: 190s. Real operation first appears at scene 2 (≤ 20 s).
 
 > On a local fork running the real pm-AMM program, redeeming every pair plus two sells fits in one transaction: about one point one million compute units and under nine hundred bytes. If the second sale would fall short, the whole transaction reverts. Across eight test cases fixed before running, ExitPlan was the only method meeting the limits in three and kept more value in two.
 
-## s5-devnet-exec — app
+## s5-devnet-exec — evidence
 
-- **Source / operation:** app: Live Devnet → Re-check → Sign → Confirmed
-- **Corner label:** PENDING
-- **Evidence:** none yet
+- **Source / operation:** artifacts/runs/*devnet-devnet-2 (prepared.json, result.json, fail-test.json)
+- **Corner label:** Recorded result · Devnet execution · Test wallet (headless pipeline)
+- **Evidence:** sHLqxDQW… (success), 4LTcsXCX… (deliberate failure), docs/feasibility.md
 
-> PENDING — record only after a real Devnet execution exists (needs Devnet SOL). Must show: latest-state re-check, exact operations, SOL cost, wallet signature, confirmation, and the result checked from transaction data.
+> On Devnet, the same pipeline executed a two-sale plan in one transaction. The guaranteed minimum was six mUSDC; the transaction data shows six point zero three received. A deliberately failing second sale rolled back the first, and no token balance changed.
 
 ## s6-failure — app
 
@@ -71,7 +71,7 @@ Minimum total: 190s. Real operation first appears at scene 2 (≤ 20 s).
 - **Corner label:** Explainer
 - **Evidence:** README
 
-> What is shown on a local fork: the plan fits in one transaction, it is atomic, and on fixed snapshots it did better than the best single sale in five of eight cases and the same in three. Not yet shown: execution on Devnet and real user demand. This runs on Devnet with mock USDC.
+> Shown so far: on a local fork the plan fits in one transaction and did better than the best single sale in five of eight fixed cases; on Devnet a two-sale plan executed and a failing one rolled back, from a test wallet. Not yet shown: real user demand. This runs on Devnet with mock USDC.
 
 ## s8-ask — explainer
 

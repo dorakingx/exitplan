@@ -22,7 +22,7 @@
       ],
       "actions": [
         {
-          "at": 6.199,
+          "at": 6.207,
           "what": "scroll to holdings"
         }
       ],
@@ -54,11 +54,11 @@
       ],
       "actions": [
         {
-          "at": 2.543,
+          "at": 2.503,
           "what": "type cash 20"
         },
         {
-          "at": 3.749,
+          "at": 3.709,
           "what": "zoom limits"
         }
       ],
@@ -90,19 +90,19 @@
       ],
       "actions": [
         {
-          "at": 1.721,
+          "at": 1.748,
           "what": "click Compare plans"
         },
         {
-          "at": 2.525,
+          "at": 2.555,
           "what": "show result and outcome table"
         },
         {
-          "at": 7.528,
+          "at": 7.564,
           "what": "zoom cancel row"
         },
         {
-          "at": 17.535,
+          "at": 17.571,
           "what": "show table and plans"
         }
       ],
@@ -137,8 +137,30 @@
     },
     {
       "id": "s5-devnet-exec",
-      "status": "pending",
-      "reason": "no real Devnet execution yet"
+      "file": "artifacts/video/raw/s5-devnet-exec.webm",
+      "plannedSeconds": 25,
+      "recordedSeconds": 25,
+      "label": "Recorded result · Devnet execution · Test wallet (headless pipeline)",
+      "data": "devnet",
+      "captions": [
+        {
+          "start": 0.35,
+          "end": 7.220588235294117,
+          "text": "On Devnet, the same pipeline executed a two-sale plan in one transaction."
+        },
+        {
+          "start": 7.220588235294117,
+          "end": 16.16176470588235,
+          "text": "The guaranteed minimum was six mUSDC; the transaction data shows six point zero three received."
+        },
+        {
+          "start": 16.16176470588235,
+          "end": 24.349999999999998,
+          "text": "A deliberately failing second sale rolled back the first, and no token balance changed."
+        }
+      ],
+      "actions": [],
+      "narration": null
     },
     {
       "id": "s6-failure",
@@ -161,11 +183,11 @@
       ],
       "actions": [
         {
-          "at": 2.362,
+          "at": 2.478,
           "what": "compare with cash 1000"
         },
         {
-          "at": 2.966,
+          "at": 3.081,
           "what": "show no-plan verdict"
         }
       ],
@@ -181,16 +203,16 @@
       "captions": [
         {
           "start": 0.35,
-          "end": 9.767266187050359,
-          "text": "What is shown on a local fork: the plan fits in one transaction, it is atomic, and on fixed snapshots it did better than the best single sale in five of eight cases and the same in three."
+          "end": 11.07027972027972,
+          "text": "Shown so far: on a local fork the plan fits in one transaction and did better than the best single sale in five of eight fixed cases; on Devnet a two-sale plan executed and a failing one rolled back, from a test wallet."
         },
         {
-          "start": 9.767266187050359,
-          "end": 12.587410071942445,
-          "text": "Not yet shown: execution on Devnet and real user demand."
+          "start": 11.07027972027972,
+          "end": 12.636713286713286,
+          "text": "Not yet shown: real user demand."
         },
         {
-          "start": 12.587410071942445,
+          "start": 12.636713286713286,
           "end": 14.35,
           "text": "This runs on Devnet with mock USDC."
         }

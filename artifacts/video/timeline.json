@@ -6,20 +6,20 @@
     "file": "artifacts/video/exitplan-demo.srt",
     "language": "en"
   },
-  "totalSeconds": 159.84,
+  "totalSeconds": 184.76,
   "scenes": [
     {
       "id": "s1-problem",
       "source": "artifacts/video/raw/s1-problem.webm",
-      "in": 5.960000000000001,
-      "out": 23.96,
+      "in": 5.920000000000002,
+      "out": 23.92,
       "editStart": 0,
       "editEnd": 18,
       "label": "App recording · Synthetic data · Deterministic demo",
       "data": "synthetic",
       "actions": [
         {
-          "at": 6.199,
+          "at": 6.207,
           "what": "scroll to holdings"
         }
       ],
@@ -47,19 +47,19 @@
     {
       "id": "s2-inputs",
       "source": "artifacts/video/raw/s2-inputs.webm",
-      "in": 1.3200000000000003,
-      "out": 23.32,
+      "in": 1.2800000000000011,
+      "out": 23.28,
       "editStart": 18,
       "editEnd": 40,
       "label": "App recording · Synthetic data · Deterministic demo",
       "data": "synthetic",
       "actions": [
         {
-          "at": 2.543,
+          "at": 2.503,
           "what": "type cash 20"
         },
         {
-          "at": 3.749,
+          "at": 3.709,
           "what": "zoom limits"
         }
       ],
@@ -82,7 +82,7 @@
       ],
       "zoom": [
         {
-          "at": 3.749,
+          "at": 3.709,
           "what": "zoom limits"
         }
       ],
@@ -105,19 +105,19 @@
       "data": "synthetic",
       "actions": [
         {
-          "at": 1.721,
+          "at": 1.748,
           "what": "click Compare plans"
         },
         {
-          "at": 2.525,
+          "at": 2.555,
           "what": "show result and outcome table"
         },
         {
-          "at": 7.528,
+          "at": 7.564,
           "what": "zoom cancel row"
         },
         {
-          "at": 17.535,
+          "at": 17.571,
           "what": "show table and plans"
         }
       ],
@@ -140,7 +140,7 @@
       ],
       "zoom": [
         {
-          "at": 7.528,
+          "at": 7.564,
           "what": "zoom cancel row"
         }
       ],
@@ -190,37 +190,68 @@
     },
     {
       "id": "s5-devnet-exec",
-      "status": "pending",
-      "reason": "no real Devnet execution yet"
+      "source": "artifacts/video/raw/s5-devnet-exec.webm",
+      "in": 0,
+      "out": 24.92,
+      "editStart": 114.92000000000002,
+      "editEnd": 139.84000000000003,
+      "label": "Recorded result · Devnet execution · Test wallet (headless pipeline)",
+      "data": "devnet",
+      "actions": [],
+      "captions": [
+        {
+          "start": 115.27000000000001,
+          "end": 122.14058823529413,
+          "text": "On Devnet, the same pipeline executed a two-sale plan in one transaction."
+        },
+        {
+          "start": 122.14058823529413,
+          "end": 131.08176470588236,
+          "text": "The guaranteed minimum was six mUSDC; the transaction data shows six point zero three received."
+        },
+        {
+          "start": 131.08176470588236,
+          "end": 139.27,
+          "text": "A deliberately failing second sale rolled back the first, and no token balance changed."
+        }
+      ],
+      "zoom": [],
+      "speed": 1,
+      "fade": {
+        "in": 0.125,
+        "out": 0.125,
+        "color": "#0b1c2a"
+      },
+      "narration": null
     },
     {
       "id": "s6-failure",
       "source": "artifacts/video/raw/s6-failure.webm",
-      "in": 0.5599999999999987,
-      "out": 20.56,
-      "editStart": 114.92000000000002,
-      "editEnd": 134.92000000000002,
+      "in": 0.5199999999999996,
+      "out": 20.52,
+      "editStart": 139.84000000000003,
+      "editEnd": 159.84000000000003,
       "label": "App recording · Synthetic data · Deterministic demo",
       "data": "synthetic",
       "actions": [
         {
-          "at": 2.362,
+          "at": 2.478,
           "what": "compare with cash 1000"
         },
         {
-          "at": 2.966,
+          "at": 3.081,
           "what": "show no-plan verdict"
         }
       ],
       "captions": [
         {
-          "start": 115.27000000000001,
-          "end": 131.52433526011563,
+          "start": 140.19000000000003,
+          "end": 156.44433526011565,
           "text": "If nothing in this candidate set meets your conditions, ExitPlan says so plainly, and it does not claim that no solution exists in the whole market."
         },
         {
-          "start": 131.52433526011563,
-          "end": 134.27,
+          "start": 156.44433526011565,
+          "end": 159.19000000000003,
           "text": "There is nothing to sign."
         }
       ],
@@ -238,25 +269,25 @@
       "source": "artifacts/video/raw/s7-scope.webm",
       "in": 0,
       "out": 14.96,
-      "editStart": 134.92000000000002,
-      "editEnd": 149.88000000000002,
+      "editStart": 159.84000000000003,
+      "editEnd": 174.80000000000004,
       "label": "Explainer",
       "data": "summary",
       "actions": [],
       "captions": [
         {
-          "start": 135.27,
-          "end": 144.68726618705037,
-          "text": "What is shown on a local fork: the plan fits in one transaction, it is atomic, and on fixed snapshots it did better than the best single sale in five of eight cases and the same in three."
+          "start": 160.19000000000003,
+          "end": 170.91027972027976,
+          "text": "Shown so far: on a local fork the plan fits in one transaction and did better than the best single sale in five of eight fixed cases; on Devnet a two-sale plan executed and a failing one rolled back, from a test wallet."
         },
         {
-          "start": 144.68726618705037,
-          "end": 147.50741007194247,
-          "text": "Not yet shown: execution on Devnet and real user demand."
+          "start": 170.91027972027976,
+          "end": 172.4767132867133,
+          "text": "Not yet shown: real user demand."
         },
         {
-          "start": 147.50741007194247,
-          "end": 149.27,
+          "start": 172.4767132867133,
+          "end": 174.19000000000003,
           "text": "This runs on Devnet with mock USDC."
         }
       ],
@@ -274,15 +305,15 @@
       "source": "artifacts/video/raw/s8-ask.webm",
       "in": 0,
       "out": 9.96,
-      "editStart": 149.88000000000002,
-      "editEnd": 159.84000000000003,
+      "editStart": 174.80000000000004,
+      "editEnd": 184.76000000000005,
       "label": "End card (URL only once a public URL exists)",
       "data": "none",
       "actions": [],
       "captions": [
         {
-          "start": 150.23000000000002,
-          "end": 159.23000000000002,
+          "start": 175.15000000000003,
+          "end": 184.15000000000003,
           "text": "If you hold multi-outcome positions on pm-AMM, try ExitPlan on Devnet and tell us what limits you would set."
         }
       ],
