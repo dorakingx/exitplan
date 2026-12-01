@@ -2,5 +2,47 @@
   "wallets": {
     "creator": "2CHjDqaBqUr6BhdAq3wjCTsU4scFWZApKXMppV5DjGBM",
     "holder": "8zr4ZBGRcazvPKQ4W9ag8wNnzCw1U188p17BQwFVbEKw"
-  }
+  },
+  "group": "C6NqWF6UaCkKCuVgCZUdYFWPDq8oU2TF9NtD4JQVJNaA",
+  "groupId": 180211671215535,
+  "legMarketIds": [
+    548813618616,
+    266653491090093,
+    267100520856074
+  ],
+  "groupCreatedAt": "2026-12-01T13:25:54.741Z",
+  "positionTxs": [
+    {
+      "leg": 0,
+      "side": "yes",
+      "usdc": 10,
+      "signature": "2rxERLaUoA4h681uc8K54F4BFE9p5nwy95Ncc7cFdUgs8X12cBQ7sbwQdY6YJ3eHJcobpQj4UnirYGCsGQTe9tSf",
+      "err": null,
+      "at": "2026-12-01T13:25:58.651Z"
+    },
+    {
+      "leg": 1,
+      "side": "yes",
+      "usdc": 10,
+      "signature": "2cCt3jQYgLQQL7Ra9iVkWM7qUGAKY96DTeY5GcNQfYiB2tQnt5y2yDGUQ5aDo2XgL798E9jcFxnEA4ts2Yi1pgdm",
+      "err": null,
+      "at": "2026-12-01T13:25:59.573Z"
+    },
+    {
+      "leg": 2,
+      "side": "no",
+      "usdc": 20,
+      "signature": "4WroPXnMy4zkuMa31SDiSLrHp5zaE397riLuCVSasLZ4TNhkkm2fwxkqKH5TtWZDYXP4fScwv7Wrw3yQMuNfEt6v",
+      "err": null,
+      "at": "2026-12-01T13:26:00.523Z"
+    },
+    {
+      "leg": 0,
+      "side": "no",
+      "usdc": 3,
+      "signature": "fXgP8escqoTCT4pTqj4b5qDYFgzaa3KoGR1MBCG7CWYaKdQwzeLDQaV7igbzyGz2BcG6AVfeszZwRX2opaPYBJr",
+      "err": null,
+      "at": "2026-12-01T13:26:01.419Z"
+    }
+  ]
 }

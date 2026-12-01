@@ -12,9 +12,12 @@ import { checkSimulatedDeltas, verifyMessage, type VerifyResult } from "../chain
 import { type IntentRecord, type StatusRpc } from "../chain/intent";
 import { applyRedeemToSnapshot, pmAmmQuoter } from "../domain/pmamm-quote";
 import { fullPairs, runSearch, type SearchResult } from "../domain/search";
-import type { Constraints, Evaluation, Plan } from "../domain/plan";
+import { comparePlans, type Constraints, type Evaluation, type Plan } from "../domain/plan";
 
 export const SLIPPAGE_BPS = 50n;
+/** How many ranked candidates may be simulated before giving up (public RPC friendly). */
+export const MAX_SIM_CANDIDATES = 5;
+export interface SimFallback { planId: string; err: string; logsTail: string[] }
 export const ATA_RENT_LAMPORTS = 2_039_280n;
 export const BASE_FEE_LAMPORTS = 5_000n;
 
@@ -72,11 +75,13 @@ export interface Prepared {
   inputHash: string;
   /** set when the fresh re-search picked a different plan than the one reviewed */
   changedFromReviewed: boolean;
+  /** higher-ranked candidates that failed simulation and were skipped (with reasons) */
+  simFallbacks: SimFallback[];
 }
 
 export type PrepareFailure =
   | { kind: "no-plan"; search: SearchResult; snapshot: GroupSnapshot }
-  | { kind: "simulation-failed"; err: string; logs: string[]; snapshot: GroupSnapshot; evaluation: Evaluation }
+  | { kind: "simulation-failed"; err: string; logs: string[]; snapshot: GroupSnapshot; evaluation: Evaluation; attempts: SimFallback[] }
   | { kind: "verify-failed"; errors: string[] }
   | { kind: "sol-insufficient"; need: bigint; have: bigint };
 
@@ -115,10 +120,9 @@ export async function prepare(
   await assertDevnet(connection);
   const snap = await readGroupSnapshot(connection, group, wallet);
   const search = searchOn(snap, c);
-  const ev = search.exitplanBest;
-  if (!ev) return { ok: false, f: { kind: "no-plan", search, snapshot: snap } };
-  if (ev.plan.kind === "none") return { ok: false, f: { kind: "no-plan", search, snapshot: snap } };
-  const changed = reviewedPlan !== null && !samePlanShape(ev.plan, reviewedPlan);
+  // Ranked feasible candidates (same selection rule); a candidate that fails simulation is recorded and skipped.
+  const ranked = search.exitplan.filter((e) => e.feasible && e.plan.kind !== "none").sort(comparePlans).slice(0, MAX_SIM_CANDIDATES);
+  if (ranked.length === 0) return { ok: false, f: { kind: "no-plan", search, snapshot: snap } };
   // Cheap SOL pre-check before simulating (a 0-SOL payer would otherwise surface as a raw simulation error).
   const minFee = BASE_FEE_LAMPORTS + 10_000n;
   if (snap.solLamports < minFee) return { ok: false, f: { kind: "sol-insufficient", need: minFee, have: snap.solLamports } };
@@ -127,19 +131,35 @@ export async function prepare(
   const writable = [...new Set(snap.legs.flatMap((l) => [l.market.toBase58(), l.vault.toBase58()]))].map((s) => new PublicKey(s));
   const microLamports = await priorityFee(connection, writable);
 
-  // Pass 1: generous CU limit to measure.
-  let built = await buildPlanInstructions(cl, snap, ev.plan, { cuLimit: CU_LIMIT_CAP, microLamportsPerCu: microLamports });
-  let bh = await connection.getLatestBlockhash("confirmed");
-  let tx = compileV0(wallet, built.instructions, bh.blockhash);
-  let sim = await simulateExact(connection, tx, watch, snap.contextSlot);
-  if (sim.err) return { ok: false, f: { kind: "simulation-failed", err: JSON.stringify(sim.err), logs: sim.logs, snapshot: snap, evaluation: ev } };
-  // Pass 2: tuned CU limit → message changed → re-simulate the exact message to be signed.
-  const cuLimit = Math.min(CU_LIMIT_CAP, Math.ceil(sim.units * 1.15));
-  built = await buildPlanInstructions(cl, snap, ev.plan, { cuLimit, microLamportsPerCu: microLamports });
-  bh = await connection.getLatestBlockhash("confirmed");
-  tx = compileV0(wallet, built.instructions as TransactionInstruction[], bh.blockhash);
-  sim = await simulateExact(connection, tx, watch, snap.contextSlot);
-  if (sim.err) return { ok: false, f: { kind: "simulation-failed", err: JSON.stringify(sim.err), logs: sim.logs, snapshot: snap, evaluation: ev } };
+  const simFallbacks: SimFallback[] = [];
+  let ev: Evaluation | undefined;
+  let built: Awaited<ReturnType<typeof buildPlanInstructions>> | undefined;
+  let bh: { blockhash: string; lastValidBlockHeight: number } | undefined;
+  let tx: VersionedTransaction | undefined;
+  let sim: Awaited<ReturnType<typeof simulateExact>> | undefined;
+  let cuLimit = CU_LIMIT_CAP;
+  for (const cand of ranked) {
+    // Pass 1: generous CU limit to measure.
+    let b = await buildPlanInstructions(cl, snap, cand.plan, { cuLimit: CU_LIMIT_CAP, microLamportsPerCu: microLamports });
+    let h = await connection.getLatestBlockhash("confirmed");
+    let t = compileV0(wallet, b.instructions, h.blockhash);
+    let r = await simulateExact(connection, t, watch, snap.contextSlot);
+    if (r.err) { simFallbacks.push({ planId: cand.plan.id, err: JSON.stringify(r.err), logsTail: r.logs.slice(-3) }); continue; }
+    // Pass 2: tuned CU limit → message changed → re-simulate the exact message to be signed.
+    const lim = Math.min(CU_LIMIT_CAP, Math.ceil(r.units * 1.15));
+    b = await buildPlanInstructions(cl, snap, cand.plan, { cuLimit: lim, microLamportsPerCu: microLamports });
+    h = await connection.getLatestBlockhash("confirmed");
+    t = compileV0(wallet, b.instructions as TransactionInstruction[], h.blockhash);
+    r = await simulateExact(connection, t, watch, snap.contextSlot);
+    if (r.err) { simFallbacks.push({ planId: cand.plan.id, err: JSON.stringify(r.err), logsTail: r.logs.slice(-3) }); continue; }
+    ev = cand; built = b; bh = h; tx = t; sim = r; cuLimit = lim;
+    break;
+  }
+  if (!ev || !built || !bh || !tx || !sim) {
+    const last = simFallbacks[simFallbacks.length - 1];
+    return { ok: false, f: { kind: "simulation-failed", err: last?.err ?? "unknown", logs: last?.logsTail ?? [], snapshot: snap, evaluation: ranked[0], attempts: simFallbacks } };
+  }
+  const changed = reviewedPlan !== null && !samePlanShape(ev.plan, reviewedPlan);
   const verify = verifyMessage(tx, snap, ev.plan, c);
   const simDeltaErrors = checkSimulatedDeltas(pre, sim.post, snap, ev.plan, ev.gMin);
   if (!verify.ok || simDeltaErrors.length) return { ok: false, f: { kind: "verify-failed", errors: [...verify.errors, ...simDeltaErrors] } };
@@ -155,7 +175,7 @@ export async function prepare(
       evaluation: ev, snapshot: snap, tx, messageHash: mh, blockhash: bh.blockhash, lastValidBlockHeight: bh.lastValidBlockHeight,
       cuLimit, cuUsed: sim.units, microLamports, sizeBytes: serializedSize(tx), ataCreates: built.ataCreates, solCostMaxLamports,
       solBalance: snap.solLamports, verify, simDeltaErrors, simCashDelta: sim.post.get(snap.userUsdc.toBase58())! - snap.cash, simLogs: sim.logs,
-      inputHash, changedFromReviewed: changed,
+      inputHash, changedFromReviewed: changed, simFallbacks,
     },
   };
 }

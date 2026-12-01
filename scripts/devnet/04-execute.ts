@@ -52,7 +52,7 @@ save("prepared.json", {
   plan: p.evaluation.plan, gMin: p.evaluation.gMin, gExpected: p.evaluation.gExpected, deltas: p.evaluation.deltas,
   messageHash: p.messageHash, blockhash: p.blockhash, lastValidBlockHeight: p.lastValidBlockHeight, cuUsed: p.cuUsed, cuLimit: p.cuLimit,
   microLamports: p.microLamports, sizeBytes: p.sizeBytes, ataCreates: p.ataCreates, solCostMaxLamports: p.solCostMaxLamports,
-  verify: p.verify, simDeltaErrors: p.simDeltaErrors, simCashDelta: p.simCashDelta, simLogs: p.simLogs,
+  verify: p.verify, simDeltaErrors: p.simDeltaErrors, simCashDelta: p.simCashDelta, simLogs: p.simLogs, simFallbacks: p.simFallbacks,
 });
 console.log("prepared", p.evaluation.plan.id, "G_min", String(p.evaluation.gMin), "CU", p.cuUsed, "/", p.cuLimit, "bytes", p.sizeBytes, "verify", p.verify.ok);
 

@@ -1,0 +1,228 @@
+{
+  "kind": "simulation-failed",
+  "err": "{\"InstructionError\":[3,{\"Custom\":6005}]}",
+  "logs": [
+    "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+    "Program ComputeBudget111111111111111111111111111111 success",
+    "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+    "Program ComputeBudget111111111111111111111111111111 success",
+    "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y invoke [1]",
+    "Program log: Instruction: RedeemPair",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 131 of 1387345 compute units",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 131 of 1385491 compute units",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 76 of 1383637 compute units",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+    "Program log: Redeemed 4841456 pairs for 4841456 USDC",
+    "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y consumed 17390 of 1399700 compute units",
+    "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y success",
+    "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y invoke [1]",
+    "Program log: Instruction: Swap",
+    "Program log: AnchorError thrown in programs/pm_amm/src/instructions/swap.rs:162. Error Code: InsufficientOutput. Error Number: 6005. Error Message: Swap output below minimum.",
+    "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y consumed 525711 of 1382310 compute units",
+    "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y failed: custom program error: 0x1775"
+  ],
+  "snapshot": {
+    "group": "C6NqWF6UaCkKCuVgCZUdYFWPDq8oU2TF9NtD4JQVJNaA",
+    "groupName": "ExitPlan test: who wins? (Devnet)",
+    "authority": "2CHjDqaBqUr6BhdAq3wjCTsU4scFWZApKXMppV5DjGBM",
+    "endTs": "1797945950",
+    "legs": [
+      {
+        "index": 0,
+        "market": "8fKgusL1M6Z6KLkUuM41sZ6EZTACnCYzFkpgC6FgAkAP",
+        "name": "Alpha",
+        "authority": "2CHjDqaBqUr6BhdAq3wjCTsU4scFWZApKXMppV5DjGBM",
+        "yesMint": "AHTnRVwn8LARZ9bPHrzY26AYXVFb4tj6yKjZsjgp9gu9",
+        "noMint": "D85N8drZk61syCmxYU2DHWGmKJ2fd9esrDwWwUTpKbad",
+        "vault": "9EhjVy3i69tMWYtdmJsZjGzRWYmLKDrUn538f1D7QY5S",
+        "creatorUsdc": "3BowuLNcd8ch4ciuxqjbPNxsJ7JNftL279jr8bb2bi78",
+        "creatorUsdcExists": true,
+        "userYes": "2wAk5zPWFf3vqnSYPkawKA7R68kvdb28xtFfVGaU9ZdX",
+        "userNo": "3D25iB5BToYMRPobvyMYKt6d9xFG41WR1Vi1eecusByR",
+        "userYesExists": true,
+        "userNoExists": true,
+        "amm": {
+          "lZero": "32108315565337672464",
+          "reserveYes": "24191062772002741427854",
+          "reserveNo": "11737882593755530866990",
+          "totalLpShares": "28147497671065600000000",
+          "lastAccrualTs": "1796131560",
+          "endTs": "1797945950",
+          "resolved": false,
+          "vaultAmount": "112740000",
+          "yesSupply": "26795844",
+          "noSupply": "4841456",
+          "unclaimedExcessYes": "0",
+          "unclaimedExcessNo": "66197113"
+        }
+      },
+      {
+        "index": 1,
+        "market": "5RH91HxJT7V8C46ToEYbX1NSjyVSHLyGUtxqBFQRgVLz",
+        "name": "Beta",
+        "authority": "2CHjDqaBqUr6BhdAq3wjCTsU4scFWZApKXMppV5DjGBM",
+        "yesMint": "EfkSKZkSjHow1n3S6S2qNEtVwY2Adw4X9fwRFUQzySnd",
+        "noMint": "HQTNknZyWVCrBSGAEKyrtF4kdKt91xCxYCDEQQsvxW2e",
+        "vault": "Ptq2NKgasrb3c3TpXSiYTiZSw3jcuhMChpG9BCm25qf",
+        "creatorUsdc": "3BowuLNcd8ch4ciuxqjbPNxsJ7JNftL279jr8bb2bi78",
+        "creatorUsdcExists": true,
+        "userYes": "AJiH9ccVZQpFQKEnbtZnYHx8fvKeHF2tTjgiaHbFkDnM",
+        "userNo": "HofPGYBULBP72jU4ztayAkoFLNENzd5KU7C9RHBi2H1z",
+        "userYesExists": true,
+        "userNoExists": true,
+        "amm": {
+          "lZero": "32108324413537224374",
+          "reserveYes": "23363546295299505971760",
+          "reserveNo": "12273105740950569969649",
+          "totalLpShares": "28147497671065600000000",
+          "lastAccrualTs": "1796131558",
+          "endTs": "1797945950",
+          "resolved": false,
+          "vaultAmount": "109800000",
+          "yesSupply": "26795844",
+          "noSupply": "0",
+          "unclaimedExcessYes": "0",
+          "unclaimedExcessNo": "66197113"
+        }
+      },
+      {
+        "index": 2,
+        "market": "FE6LUKyH27Vbchocpccmtxx9Gii9d9dH57qo4FmhCAPN",
+        "name": "Gamma",
+        "authority": "2CHjDqaBqUr6BhdAq3wjCTsU4scFWZApKXMppV5DjGBM",
+        "yesMint": "6nAN7rzRJin5dzn3yGKXeQErACcACjwFUaK6KiLeBZg4",
+        "noMint": "7fdRoVjsY6qp6hHmxaNCM2angY75qz13EzXnexNdHhAr",
+        "vault": "47GvHmf8e5fHhz5SEgAFAnxQi9kAx9guiztAwuzPxJ3S",
+        "creatorUsdc": "3BowuLNcd8ch4ciuxqjbPNxsJ7JNftL279jr8bb2bi78",
+        "creatorUsdcExists": true,
+        "userYes": "4n3FgPNSzo3jxjgQSn93XDAVdxfEGSQNA713JuwRANG6",
+        "userNo": "FSHczjnbPtYYuooMxFxN2M7BnGR6y32zUvw95dSDd13o",
+        "userYesExists": true,
+        "userNoExists": true,
+        "amm": {
+          "lZero": "32108333261744091329",
+          "reserveYes": "33664360674304309640151",
+          "reserveNo": "7138284186832567426119",
+          "totalLpShares": "28147497671065600000000",
+          "lastAccrualTs": "1796131559",
+          "endTs": "1797945950",
+          "resolved": false,
+          "vaultAmount": "119600000",
+          "yesSupply": "0",
+          "noSupply": "28042550",
+          "unclaimedExcessYes": "0",
+          "unclaimedExcessNo": "66197113"
+        }
+      }
+    ],
+    "wallet": "8zr4ZBGRcazvPKQ4W9ag8wNnzCw1U188p17BQwFVbEKw",
+    "holdings": {
+      "yes": [
+        "26795844",
+        "26795844",
+        "0"
+      ],
+      "no": [
+        "4841456",
+        "0",
+        "28042550"
+      ]
+    },
+    "cash": "1957000000",
+    "userUsdc": "RrkyQCf3NYtm9XmZ9Ktm6p1thiaJdDBUNt6C6qvmY9A",
+    "userUsdcExists": true,
+    "daoUsdc": "8b3zL2mXyVC33xuobCRcDhSGxzFHm61HJvZWDEyYm7Dp",
+    "daoUsdcExists": true,
+    "solLamports": "95449950",
+    "clockUnix": "1796131563",
+    "contextSlot": 528319757,
+    "tokenDecimals": 6,
+    "stateHash": "9d55726af9d7bbcfb67a9a4f1250fff5c096a5dcbcf214089f3c0f183e0d12eb"
+  },
+  "evaluation": {
+    "plan": {
+      "id": "s2:yes0x1+no2x1631130",
+      "kind": "sell2",
+      "pairs": [
+        "4841456",
+        "0",
+        "0"
+      ],
+      "sells": [
+        {
+          "leg": 0,
+          "side": "yes",
+          "amount": "1",
+          "expectedOut": "3",
+          "minOut": "2",
+          "feeEstimate": "0"
+        },
+        {
+          "leg": 2,
+          "side": "no",
+          "amount": "1631130",
+          "expectedOut": "1164365",
+          "minOut": "1158543",
+          "feeEstimate": "23762"
+        }
+      ]
+    },
+    "valid": true,
+    "R": "4841456",
+    "gMin": "6000001",
+    "gExpected": "6005824",
+    "burned": {
+      "yes": [
+        "4841457",
+        "0",
+        "0"
+      ],
+      "no": [
+        "4841456",
+        "0",
+        "1631130"
+      ]
+    },
+    "deltas": [
+      {
+        "state": "win:0",
+        "minDelta": "-472586",
+        "expectedDelta": "-466763",
+        "allowed": "5000000",
+        "ok": true
+      },
+      {
+        "state": "win:1",
+        "minDelta": "-472585",
+        "expectedDelta": "-466762",
+        "allowed": "5000000",
+        "ok": true
+      },
+      {
+        "state": "win:2",
+        "minDelta": "1158545",
+        "expectedDelta": "1164368",
+        "allowed": "0",
+        "ok": true
+      },
+      {
+        "state": "cancel",
+        "minDelta": "-472585",
+        "expectedDelta": "-466762",
+        "allowed": "1000000",
+        "ok": true
+      }
+    ],
+    "cashOk": true,
+    "feasible": true,
+    "maxReduction": "472586",
+    "feeEstimate": "23762",
+    "instructionCount": 3,
+    "rejectReasons": []
+  }
+}

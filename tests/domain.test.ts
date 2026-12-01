@@ -143,3 +143,14 @@ describe("boundaries", () => {
     expect(r.baselineBest).toBeUndefined();
   });
 });
+
+describe("rule v1.1: no dust sells", () => {
+  it("never proposes a sell below minSellRaw, even when a tiny sale would just fill the cash deficit", async () => {
+    const { SEARCH_RULE } = await import("../src/domain/search");
+    const q = synQuoter();
+    // Target set so that a 1–3 raw-unit second sale would close the gap after a single-target sale.
+    const r = runSearch(synHoldings, { ...synConstraints, requiredCash: 20_000_003n }, q);
+    for (const e of r.exitplan) for (const s of e.plan.sells) expect(s.amount >= SEARCH_RULE.minSellRaw).toBe(true);
+    expect(r.report.rule.version).toBe("1.1");
+  });
+});

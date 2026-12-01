@@ -295,6 +295,7 @@ function ReviewPanel({ p, legNames, busy, onSign, onCancel }: { p: Prepared; leg
     <section className="step review" aria-labelledby="live-4">
       <h2 id="live-4"><span className="n">4</span> Review and sign</h2>
       {p.changedFromReviewed && <p className="status warn" role="alert">The latest state picked a different plan than the comparison you saw. Check the operations below.</p>}
+      {p.simFallbacks.length > 0 && <p className="status warn" role="status">{p.simFallbacks.length} higher-ranked plan{p.simFallbacks.length > 1 ? "s" : ""} failed simulation and {p.simFallbacks.length > 1 ? "were" : "was"} skipped ({p.simFallbacks.map((f) => f.err).join("; ")}). This is the best plan that passed.</p>}
       <p className="hero-num"><span className="num">{usd(e.gMin)}</span> <span className="unit">mUSDC minimum (expected {usd(e.gExpected)})</span></p>
       <ol className="ops">
         {p.ataCreates.map((a) => <li key={a.ata}>Create token account {short(a.ata)} (rent ≈ 0.00204 SOL{a.owner !== p.snapshot.wallet.toBase58() ? ", for a fee recipient" : ""})</li>)}

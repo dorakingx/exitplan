@@ -1,3 +1,54 @@
 [2026-12-01 22:21:10] waiting for funder SOL
 [2026-12-01 22:24:40] waiting for funder SOL
 [2026-12-01 22:24:42] pm-AMM faucet → funder: {"ok":true,"signature":"23htZcoTas7yZkcLAAa1XEZtWRNFSHvRZTYsj4LAhHLRJ2pMgTgcTnTMf1CuCYvrxJ1rtP5k2gJ98CwkKaaZAfZk","amount":1000,"sol":0,"solSkipped":"reserve"}
+[2026-12-01 22:25:43] funder has 5 SOL — starting devnet:run
+creator 2CHjDqaBqUr6BhdAq3wjCTsU4scFWZApKXMppV5DjGBM SOL 0 mUSDC raw 2000000000
+holder 8zr4ZBGRcazvPKQ4W9ag8wNnzCw1U188p17BQwFVbEKw SOL 0 mUSDC raw 2000000000
+exitplan creator (group creation) {"funded":true,"lamports":400000000,"have":0,"signature":"3NgFsdKscZumfr45mvr2FHA7qM47sMT4yKGnQFwLv6JFu3gRp2Ta6vFAbyFNHU86xtYYDxH3vgPEKCUZ2Di52VaT"}
+exitplan holder {"funded":true,"lamports":100000000,"have":0,"signature":"5GrFMyNBY5qdfqA1v9k2yBkfFKp7DLFjwSFZgfs5TQparC1yGsLpDj8vztkar1FXFDjgJ7AZj4e8K9CWfDwWU25q"}
+1 Create group
+2 Setup leg 0
+3 Setup leg 1
+4 Setup leg 2
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+group C6NqWF6UaCkKCuVgCZUdYFWPDq8oU2TF9NtD4JQVJNaA
+exitplan creator {"funded":false,"lamports":0,"have":313207725,"reason":"already funded"}
+exitplan holder {"funded":false,"lamports":0,"have":100000000,"reason":"already funded"}
+{ leg: 0, side: 'yes', usdc: 10 } 2rxERLaUoA4h681uc8K54F4BFE9p5nwy95Ncc7cFdUgs8X12cBQ7sbwQdY6YJ3eHJcobpQj4UnirYGCsGQTe9tSf ok
+{ leg: 1, side: 'yes', usdc: 10 } 2cCt3jQYgLQQL7Ra9iVkWM7qUGAKY96DTeY5GcNQfYiB2tQnt5y2yDGUQ5aDo2XgL798E9jcFxnEA4ts2Yi1pgdm ok
+{ leg: 2, side: 'no', usdc: 20 } 4WroPXnMy4zkuMa31SDiSLrHp5zaE397riLuCVSasLZ4TNhkkm2fwxkqKH5TtWZDYXP4fScwv7Wrw3yQMuNfEt6v ok
+{ leg: 0, side: 'no', usdc: 3 } fXgP8escqoTCT4pTqj4b5qDYFgzaa3KoGR1MBCG7CWYaKdQwzeLDQaV7igbzyGz2BcG6AVfeszZwRX2opaPYBJr ok
+holdings yes [ '26795844', '26795844', '0' ] no [ '4841456', '0', '28042550' ] cash 1957000000
+SETUP_DONE
+prepare failed {
+  "kind": "simulation-failed",
+  "err": "{\"InstructionError\":[3,{\"Custom\":6005}]}",
+  "logs": [
+    "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+    "Program ComputeBudget111111111111111111111111111111 success",
+    "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+    "Program ComputeBudget111111111111111111111111111111 success",
+    "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y invoke [1]",
+    "Program log: Instruction: RedeemPair",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 131 of 1387345 compute units",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 131 of 1385491 compute units",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 76 of 1383637 compute units",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+    "Program log: Redeemed 4841456 pairs for 4841456 USDC",
+    "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y consumed 17390 of 1399700 compute units",
+    "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y success",
+    "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y invoke [1]",
+    "Program log: Instruction: Swap",
+    "Program log: AnchorError thrown in programs/pm_amm/src/instructions/swap.rs:162. Error Code: InsufficientOutput. Error Number: 6005. Error Message: Swap output below minimum.",
+    "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y consumed 525711 of 1382310 compute units",
+    "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y failed: custom program error: 0x1775"
+  ],
+  "snapshot": {
+    "group": "C6NqWF6UaCkKCuVgCZUdYFWPDq8oU2TF9NtD4JQVJNaA",
+    "group
+[2026-12-01 22:26:03] devnet:run exit 2

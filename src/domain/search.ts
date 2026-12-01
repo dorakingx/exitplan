@@ -14,6 +14,7 @@
  *  - pair-added quantities are NOT fed back as first sells (no recursion); every sell appearing in a
  *    frozen pair is also passed to the baseline as a single-sell candidate
  *  Baseline = none + pairs-only + (pairs + 0..1 sell).  ExitPlan = baseline ∪ (pairs + 2 sells on different legs).
+ *  v1.1: every sell must be ≥ SEARCH_RULE.minSellRaw (applies identically to both methods).
  */
 import type { Holdings, Side } from "./payoff";
 import { type Constraints, type Evaluation, type Plan, type SellStep, evaluatePlan, selectBest, SELECTION_RULE } from "./plan";
@@ -27,6 +28,10 @@ export interface Token {
 }
 
 export const SEARCH_RULE = {
+  version: "1.1",
+  /** Sells below 0.01 token (10,000 raw units) are excluded: economically dust, and the program's
+   *  fixed-point output can round to 0 there (observed on Devnet: a 1-unit sell → InsufficientOutput). */
+  minSellRaw: 10_000n,
   gridSteps: 20,
   singleTargetBoundary: [-1n, 0n, 1n],
   pairFillBoundary: [-1n, 0n, 1n],
@@ -106,6 +111,7 @@ export function runSearch(holdings: Holdings, c: Constraints, quoter: Quoter): S
   const sellOf = (t: Token, q: bigint): SellStep | null => {
     const key = `${tk(t)}:${q}`;
     if (cache.has(key)) return cache.get(key)!;
+    if (q < SEARCH_RULE.minSellRaw) { failures["below minimum sell size"] = (failures["below minimum sell size"] ?? 0) + 1; cache.set(key, null); return null; }
     quoteCalls++;
     const r = quoter.quoteSell(t.leg, t.side, q);
     let step: SellStep | null = null;
@@ -120,7 +126,7 @@ export function runSearch(holdings: Holdings, c: Constraints, quoter: Quoter): S
   const grids = new Map<string, bigint[]>();
   const monotonic = new Map<string, boolean>();
   for (const t of tokens) {
-    const g = gridQuantities(t.residual);
+    const g = gridQuantities(t.residual).filter((q) => q >= SEARCH_RULE.minSellRaw);
     grids.set(tk(t), g);
     let ok = true;
     let note = "grid quotes ok and minOut non-decreasing";
@@ -141,7 +147,8 @@ export function runSearch(holdings: Holdings, c: Constraints, quoter: Quoter): S
     if (need <= 0n) return undefined;
     const top = sellOf(t, t.residual);
     if (!top || top.minOut < need) return undefined;
-    let lo = 1n, hi = t.residual;
+    let lo = SEARCH_RULE.minSellRaw, hi = t.residual;
+    if (lo > hi) return undefined;
     while (lo < hi) {
       const mid = (lo + hi) / 2n;
       const s = sellOf(t, mid);
@@ -151,11 +158,11 @@ export function runSearch(holdings: Holdings, c: Constraints, quoter: Quoter): S
     // Boundary verification: lo satisfies, lo−1 does not.
     const s = sellOf(t, lo);
     if (!s || s.minOut < need) return undefined;
-    if (lo > 1n) { const b = sellOf(t, lo - 1n); if (b && b.minOut >= need) return undefined; }
+    if (lo > SEARCH_RULE.minSellRaw) { const b = sellOf(t, lo - 1n); if (b && b.minOut >= need) return undefined; }
     return lo;
   };
 
-  const inRange = (t: Token, q: bigint) => q >= 1n && q <= t.residual;
+  const inRange = (t: Token, q: bigint) => q >= SEARCH_RULE.minSellRaw && q <= t.residual;
   const need = c.requiredCash - R;
   const initial = new Map<string, bigint[]>();
   for (const t of tokens) {
