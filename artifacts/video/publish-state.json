@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-02T09:20:00+09:00",
+  "updated": "2026-12-02T17:35:00+09:00",
   "production": {
     "status": "published",
-    "file": "artifacts/video/exitplan-demo.draft.mp4",
-    "seconds": 174.29,
-    "note": "silent, no burned-in captions; s5 shows recorded Devnet results (no browser-wallet UI recording yet)"
+    "file": "artifacts/video/exitplan-demo.narrated.mp4",
+    "seconds": 178.73,
+    "note": "Gemini TTS narration (gemini-3.8-flash-tts, voice Kore), no burned-in captions; end card shows the live demo URL; QC in artifacts/video/qc/narrated-report.md"
   },
   "qa": {
     "status": "not-run"
@@ -12,8 +12,8 @@
   "rule_compliance": {
     "status": "checked 2026-12-02",
     "notes": [
-      "platform pitch video: 3 min max (174.29 s)",
-      "AI voice not used (silent video)",
+      "platform pitch video: 3 min max (178.73 s)",
+      "AI voice used; the rules do not address AI voice; disclosed in the YouTube description",
       "owner approved public visibility in chat"
     ]
   },
@@ -21,22 +21,22 @@
     "status": "done",
     "platform": "YouTube",
     "channel": "Doraking (@dorakingxyz)",
-    "url": "https://youtu.be/XXdJ5N_ais0",
+    "url": "https://youtu.be/bqCHjFk_FC4",
     "visibility": "public",
     "title": "ExitPlan — Multi-outcome cash-out in one atomic pm-AMM transaction | Solana Devnet demo",
     "made_for_kids": false,
-    "ai_disclosure": "No (screen recording of the real app)",
+    "ai_disclosure": "No (none of YouTube's four cases apply: no real person, real event, realistic scene or music synthesized); AI narration stated in the description",
     "language": "English"
   },
   "post_publish_check": {
     "status": "done",
-    "oembed": "200, title and channel match",
-    "watch_page": "200",
-    "hackathon_submission": "Pitch Video link saved and shown on the project page"
+    "oembed": "200, title and channel (Doraking) match",
+    "old_video_oembed": "403 (private)",
+    "hackathon_submission": "Pitch Video replaced with the narrated link and saved; project page shows https://youtu.be/bqCHjFk_FC4"
   },
   "captions": {
     "delivery": "external SRT uploaded as a YouTube caption track (not burned in, not embedded as mov_text)",
-    "file": "artifacts/video/exitplan-demo.srt",
+    "file": "artifacts/video/exitplan-demo.narrated.srt",
     "language": "en",
     "upload_steps": [
       "YouTube Studio → Content → the video → Subtitles",
@@ -44,6 +44,11 @@
       "Add subtitles → Upload file → With timing → select exitplan-demo.srt",
       "Publish the track; after publishing confirm English appears in the player's CC menu"
     ],
-    "status": "uploaded: English (United States) track from exitplan-demo.srt, with timing"
+    "status": "uploaded: English (United States) track from exitplan-demo.narrated.srt, with timing; Studio showed \"subtitles published\""
+  },
+  "previous_upload": {
+    "url": "https://youtu.be/XXdJ5N_ais0",
+    "file": "artifacts/video/exitplan-demo.draft.mp4",
+    "status": "set to Private 2026-12-02 (not deleted); oEmbed 403"
   }
 }

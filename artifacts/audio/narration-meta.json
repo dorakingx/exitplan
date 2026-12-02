@@ -10,8 +10,241 @@
       "http": 429,
       "ms": 483,
       "error": "{\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 10 requests per day on Free Tier). Please retry in 6h41m7s or upgrade your tier at https://ai.dev/rate-limit.\",\"code\":\"too_many_requests\"}}"
+    },
+    {
+      "scene": "s8-ask",
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Kore",
+      "textHash": "19fbd95f6e5cc4f5",
+      "attempt": 1,
+      "at": "2026-12-02T08:03:00.274Z",
+      "http": 200,
+      "ms": 4269,
+      "status": "completed",
+      "audioBlocks": [
+        {
+          "mime": "audio/wav",
+          "bytes": 470000
+        }
+      ]
+    },
+    {
+      "scene": "s1-problem",
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Kore",
+      "textHash": "d5bbceaf4665a007",
+      "attempt": 1,
+      "at": "2026-12-02T08:03:25.675Z",
+      "http": 200,
+      "ms": 5641,
+      "status": "completed",
+      "audioBlocks": [
+        {
+          "mime": "audio/wav",
+          "bytes": 816080
+        }
+      ]
+    },
+    {
+      "scene": "s2-inputs",
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Kore",
+      "textHash": "e1b60665c664f5a9",
+      "attempt": 1,
+      "at": "2026-12-02T08:03:52.490Z",
+      "http": 200,
+      "ms": 4987,
+      "status": "completed",
+      "audioBlocks": [
+        {
+          "mime": "audio/wav",
+          "bytes": 719600
+        }
+      ]
+    },
+    {
+      "scene": "s3-compare",
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Kore",
+      "textHash": "7c1ac73779523a3a",
+      "attempt": 1,
+      "at": "2026-12-02T08:04:18.637Z",
+      "http": 200,
+      "ms": 6656,
+      "status": "completed",
+      "audioBlocks": [
+        {
+          "mime": "audio/wav",
+          "bytes": 1088720
+        }
+      ]
+    },
+    {
+      "scene": "s4-fork-proof",
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Kore",
+      "textHash": "4e7bbd70f7195c3c",
+      "attempt": 1,
+      "at": "2026-12-02T08:04:46.491Z",
+      "http": 200,
+      "ms": 6587,
+      "status": "completed",
+      "audioBlocks": [
+        {
+          "mime": "audio/wav",
+          "bytes": 1075280
+        }
+      ]
+    },
+    {
+      "scene": "s5-devnet-exec",
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Kore",
+      "textHash": "0d5087afe6cd3287",
+      "attempt": 1,
+      "at": "2026-12-02T08:05:14.298Z",
+      "http": 200,
+      "ms": 6400,
+      "status": "completed",
+      "audioBlocks": [
+        {
+          "mime": "audio/wav",
+          "bytes": 896240
+        }
+      ]
+    },
+    {
+      "scene": "s6-failure",
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Kore",
+      "textHash": "4dcbe806466ec21e",
+      "attempt": 1,
+      "at": "2026-12-02T08:05:41.940Z",
+      "http": 200,
+      "ms": 4515,
+      "status": "completed",
+      "audioBlocks": [
+        {
+          "mime": "audio/wav",
+          "bytes": 525200
+        }
+      ]
+    },
+    {
+      "scene": "s7-scope",
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Kore",
+      "textHash": "63b87034f40585f9",
+      "attempt": 1,
+      "at": "2026-12-02T08:06:07.607Z",
+      "http": 200,
+      "ms": 5724,
+      "status": "completed",
+      "audioBlocks": [
+        {
+          "mime": "audio/wav",
+          "bytes": 750800
+        }
+      ]
     }
   ],
-  "scenes": {},
-  "updated": "2026-12-02T01:18:52.948Z"
+  "scenes": {
+    "s8-ask": {
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Kore",
+      "textHash": "19fbd95f6e5cc4f5",
+      "container": "wav",
+      "format": 1,
+      "channels": 1,
+      "rate": 24000,
+      "bits": 16,
+      "seconds": 9.63,
+      "generatedAt": "2026-12-02T08:03:00.274Z"
+    },
+    "s1-problem": {
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Kore",
+      "textHash": "d5bbceaf4665a007",
+      "container": "wav",
+      "format": 1,
+      "channels": 1,
+      "rate": 24000,
+      "bits": 16,
+      "seconds": 16.84,
+      "generatedAt": "2026-12-02T08:03:25.675Z"
+    },
+    "s2-inputs": {
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Kore",
+      "textHash": "e1b60665c664f5a9",
+      "container": "wav",
+      "format": 1,
+      "channels": 1,
+      "rate": 24000,
+      "bits": 16,
+      "seconds": 14.83,
+      "generatedAt": "2026-12-02T08:03:52.490Z"
+    },
+    "s3-compare": {
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Kore",
+      "textHash": "7c1ac73779523a3a",
+      "container": "wav",
+      "format": 1,
+      "channels": 1,
+      "rate": 24000,
+      "bits": 16,
+      "seconds": 22.52,
+      "generatedAt": "2026-12-02T08:04:18.637Z"
+    },
+    "s4-fork-proof": {
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Kore",
+      "textHash": "4e7bbd70f7195c3c",
+      "container": "wav",
+      "format": 1,
+      "channels": 1,
+      "rate": 24000,
+      "bits": 16,
+      "seconds": 22.24,
+      "generatedAt": "2026-12-02T08:04:46.491Z"
+    },
+    "s5-devnet-exec": {
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Kore",
+      "textHash": "0d5087afe6cd3287",
+      "container": "wav",
+      "format": 1,
+      "channels": 1,
+      "rate": 24000,
+      "bits": 16,
+      "seconds": 18.51,
+      "generatedAt": "2026-12-02T08:05:14.298Z"
+    },
+    "s6-failure": {
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Kore",
+      "textHash": "4dcbe806466ec21e",
+      "container": "wav",
+      "format": 1,
+      "channels": 1,
+      "rate": 24000,
+      "bits": 16,
+      "seconds": 10.78,
+      "generatedAt": "2026-12-02T08:05:41.940Z"
+    },
+    "s7-scope": {
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Kore",
+      "textHash": "63b87034f40585f9",
+      "container": "wav",
+      "format": 1,
+      "channels": 1,
+      "rate": 24000,
+      "bits": 16,
+      "seconds": 15.48,
+      "generatedAt": "2026-12-02T08:06:07.607Z"
+    }
+  },
+  "updated": "2026-12-02T08:06:13.627Z"
 }

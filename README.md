@@ -11,7 +11,7 @@ ExitPlan searches plans built from your existing tokens — redeem every YES+NO 
 
 > Devnet only. mUSDC is mock USDC with no value. No forecasts, no auto-trading.
 
-**Demo video (2:55, English captions):** https://youtu.be/XXdJ5N_ais0
+**Demo video (2:59, AI-voice narration, English captions):** https://youtu.be/bqCHjFk_FC4
 
 **Live demo:** https://exitplan-phi.vercel.app — no wallet needed: open *Live Devnet* → *Preview ExitPlan's Devnet test holder* → *Use example conditions* → *Compare plans* → *Re-check with latest state* to see the real comparison and the simulated transaction (read-only; signing needs the owner's wallet).
 

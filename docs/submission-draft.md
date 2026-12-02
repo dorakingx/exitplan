@@ -1,6 +1,6 @@
 # Submission (submitted 2026-12-02 09:01 JST)
 
-Submitted to Perps and Prediction Markets with the pm-AMM bounty track: https://hackathons.solana.com/hackathons/perps-and-prediction-markets/projects/95062fa9-31d9-42e6-be73-097f3b488b4f (visible to judges; projects stay private until after judging). The exact text entered is in `submission-form.md`. Pitch video added: https://youtu.be/XXdJ5N_ais0 (public, English caption track).
+Submitted to Perps and Prediction Markets with the pm-AMM bounty track: https://hackathons.solana.com/hackathons/perps-and-prediction-markets/projects/95062fa9-31d9-42e6-be73-097f3b488b4f (visible to judges; projects stay private until after judging). The exact text entered is in `submission-form.md`. Pitch video: https://youtu.be/bqCHjFk_FC4 (narrated with an AI voice, public, English caption track; link replaced 2026-12-02 ~17:30 JST — the earlier silent cut https://youtu.be/XXdJ5N_ais0 is now private).
 
 Deadline: **Tue 8 Dec 2026, 4:00pm ET = Wed 9 Dec 06:00 JST**. Edits are allowed until then.
 
@@ -21,8 +21,8 @@ Deadline: **Tue 8 Dec 2026, 4:00pm ET = Wed 9 Dec 06:00 JST**. Edits are allowed
 - Read-only preview (no wallet) added 2026-12-02; live demo at https://exitplan-phi.vercel.app.
 - Browser-wallet signing in the UI not yet exercised (Devnet runs used the same pipeline headlessly with a test key).
 - Public repository (sponsor requirement) — made public on 2026-12-02 with the owner's approval after a secrets/licence check. Checked so far: no keys/.env tracked (`.gitignore`), MIT licence added, third-party code only via npm dependencies.
-- Demo video: script and scenes drafted; recording/narration not produced (AI-voice and publication rules unconfirmed).
-- Official deadline/timezone unconfirmed.
+- Demo video: published (178.7 s, Gemini TTS narration disclosed in the description; AI-voice use is not addressed in the rules).
+- Official deadline: Tue 8 Dec 2026, 4:00pm ET (confirmed 2026-12-02).
 
 **Sustainability hypothesis.** A position-level "cash-out under outcome limits" module that other pm-AMM front-ends could embed; to be tested with real holders before claiming demand.
 
@@ -54,6 +54,6 @@ Try it without a wallet: https://exitplan-phi.vercel.app → Live Devnet → "Pr
 
 Honest status: Devnet only; developer self-tests only — no user traction is claimed. Built from scratch during the hackathon (first commit 1 Dec 2026). Open-source components used via npm: @pm-amm/sdk, @solana/web3.js, @anchor-lang/core, @solana/spl-token, wallet-adapter, React, Vite, LiteSVM (tests).
 
-**Links:** GitHub https://github.com/dorakingx/exitplan · Live demo https://exitplan-phi.vercel.app · Video https://youtu.be/XXdJ5N_ais0
+**Links:** GitHub https://github.com/dorakingx/exitplan · Live demo https://exitplan-phi.vercel.app · Video https://youtu.be/bqCHjFk_FC4
 
 **Sponsor track:** Best use of the pm-AMM by PREDICT

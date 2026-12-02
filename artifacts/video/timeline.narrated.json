@@ -1,0 +1,375 @@
+{
+  "narrated": true,
+  "burnedCaptions": false,
+  "speed": 1.06,
+  "loudnormPass1": {
+    "input_i": "-16.95",
+    "input_tp": "-3.76",
+    "input_lra": "4.70",
+    "input_thresh": "-27.42",
+    "output_i": "-15.96",
+    "output_tp": "-2.86",
+    "output_lra": "4.50",
+    "output_thresh": "-26.43",
+    "normalization_type": "dynamic",
+    "target_offset": "-0.04"
+  },
+  "totalSeconds": 178.761,
+  "captions": {
+    "delivery": "external SRT (YouTube caption track)",
+    "file": "artifacts/video/exitplan-demo.narrated.srt",
+    "language": "en"
+  },
+  "scenes": [
+    {
+      "id": "s1-problem",
+      "source": "artifacts/video/raw/s1-problem.webm",
+      "in": 5.920000000000002,
+      "out": 23.92,
+      "speed": 1.06,
+      "editStart": 0,
+      "editEnd": 17.84,
+      "heldLastFrame": 0.859,
+      "label": "App recording · Synthetic data · Deterministic demo",
+      "data": "synthetic",
+      "actions": [
+        {
+          "at": 6.207,
+          "what": "scroll to holdings"
+        }
+      ],
+      "narration": {
+        "file": "artifacts/audio/scenes/s1-problem.wav",
+        "seconds": 16.84,
+        "placedAt": 0.35
+      },
+      "captions": [
+        {
+          "start": 0.35,
+          "end": 3.8698360655737707,
+          "text": "Need cash from several outcome tokens in one event?"
+        },
+        {
+          "start": 3.8698360655737707,
+          "end": 11.047540983606556,
+          "text": "Every sale quietly cuts some outcome's payout, and cancellation, where every NO pays, is easy to forget."
+        },
+        {
+          "start": 11.047540983606556,
+          "end": 17.189999999999998,
+          "text": "ExitPlan shows what each plan does to every outcome, then executes it in one transaction."
+        }
+      ],
+      "fade": {
+        "in": 0.125,
+        "out": 0.125,
+        "color": "#0b1c2a"
+      }
+    },
+    {
+      "id": "s2-inputs",
+      "source": "artifacts/video/raw/s2-inputs.webm",
+      "in": 1.2800000000000011,
+      "out": 23.28,
+      "speed": 1.06,
+      "editStart": 17.84,
+      "editEnd": 38.59471698113207,
+      "heldLastFrame": 0,
+      "label": "App recording · Synthetic data · Deterministic demo",
+      "data": "synthetic",
+      "actions": [
+        {
+          "at": 2.503,
+          "what": "type cash 20"
+        },
+        {
+          "at": 3.709,
+          "what": "zoom limits"
+        }
+      ],
+      "narration": {
+        "file": "artifacts/audio/scenes/s2-inputs.wav",
+        "seconds": 14.83,
+        "placedAt": 18.19
+      },
+      "captions": [
+        {
+          "start": 18.19,
+          "end": 22.772303370786517,
+          "text": "Here is a position: YES on teams A and B, NO on team C."
+        },
+        {
+          "start": 22.772303370786517,
+          "end": 24.77185393258427,
+          "text": "I need twenty mUSDC now."
+        },
+        {
+          "start": 24.77185393258427,
+          "end": 33.019999999999996,
+          "text": "Team A or B winning may cost me up to twenty, team C winning nothing, and cancellation at most ten."
+        }
+      ],
+      "fade": {
+        "in": 0.125,
+        "out": 0.125,
+        "color": "#0b1c2a"
+      }
+    },
+    {
+      "id": "s3-compare",
+      "source": "artifacts/video/raw/s3-compare.webm",
+      "in": 0,
+      "out": 44.96,
+      "speed": 1.06,
+      "editStart": 38.59471698113207,
+      "editEnd": 81.00981132075472,
+      "heldLastFrame": 0,
+      "label": "App recording · Synthetic data · Deterministic demo",
+      "data": "synthetic",
+      "actions": [
+        {
+          "at": 1.748,
+          "what": "click Compare plans"
+        },
+        {
+          "at": 2.555,
+          "what": "show result and outcome table"
+        },
+        {
+          "at": 7.564,
+          "what": "zoom cancel row"
+        },
+        {
+          "at": 17.571,
+          "what": "show table and plans"
+        }
+      ],
+      "narration": {
+        "file": "artifacts/audio/scenes/s3-compare.wav",
+        "seconds": 22.52,
+        "placedAt": 38.944716981132075
+      },
+      "captions": [
+        {
+          "start": 38.944716981132075,
+          "end": 39.942438500119415,
+          "text": "Compare plans."
+        },
+        {
+          "start": 39.942438500119415,
+          "end": 50.48978027227132,
+          "text": "The closest single sale, thirty-four NO C, reaches the cash, but if the group is cancelled I lose fourteen, over my limit of ten, so it is rejected."
+        },
+        {
+          "start": 50.48978027227132,
+          "end": 61.46471698113207,
+          "text": "Selling thirty-five YES A and thirty-five YES B together gives twenty point five eight, and every outcome, including cancellation, stays within its limit."
+        }
+      ],
+      "fade": {
+        "in": 0.125,
+        "out": 0.125,
+        "color": "#0b1c2a"
+      }
+    },
+    {
+      "id": "s4-fork-proof",
+      "source": "artifacts/video/raw/s4-fork-proof.webm",
+      "in": 0,
+      "out": 29.96,
+      "speed": 1.06,
+      "editStart": 81.00981132075472,
+      "editEnd": 109.27396226415095,
+      "heldLastFrame": 0,
+      "label": "Recorded result · Local fork of Devnet state",
+      "data": "fork",
+      "actions": [],
+      "narration": {
+        "file": "artifacts/audio/scenes/s4-fork-proof.wav",
+        "seconds": 22.24,
+        "placedAt": 81.35981132075472
+      },
+      "captions": [
+        {
+          "start": 81.35981132075472,
+          "end": 93.18107258201599,
+          "text": "On a local fork running the real pm-AMM program, redeeming pairs plus two sales fits in one transaction: about one point one million compute units, and under nine hundred bytes."
+        },
+        {
+          "start": 93.18107258201599,
+          "end": 96.58719870814211,
+          "text": "If the second sale falls short, everything reverts."
+        },
+        {
+          "start": 96.58719870814211,
+          "end": 103.59981132075472,
+          "text": "In eight test cases fixed in advance, ExitPlan alone met the limits in three, and kept more value in two."
+        }
+      ],
+      "fade": {
+        "in": 0.125,
+        "out": 0.125,
+        "color": "#0b1c2a"
+      }
+    },
+    {
+      "id": "s5-devnet-exec",
+      "source": "artifacts/video/raw/s5-devnet-exec.webm",
+      "in": 0,
+      "out": 24.92,
+      "speed": 1.06,
+      "editStart": 109.27396226415095,
+      "editEnd": 132.7833962264151,
+      "heldLastFrame": 0,
+      "label": "Recorded result · Devnet execution · Test wallet (headless pipeline)",
+      "data": "devnet",
+      "actions": [],
+      "narration": {
+        "file": "artifacts/audio/scenes/s5-devnet-exec.wav",
+        "seconds": 18.51,
+        "placedAt": 109.62396226415095
+      },
+      "captions": [
+        {
+          "start": 109.62396226415095,
+          "end": 114.92290344062154,
+          "text": "On Devnet, the same pipeline executed a two-sale plan in one transaction."
+        },
+        {
+          "start": 114.92290344062154,
+          "end": 121.81878579356271,
+          "text": "The guaranteed minimum was six mUSDC; the transaction data shows six point zero three received."
+        },
+        {
+          "start": 121.81878579356271,
+          "end": 128.13396226415097,
+          "text": "A deliberately failing second sale rolled back the first, and no token balance changed."
+        }
+      ],
+      "fade": {
+        "in": 0.125,
+        "out": 0.125,
+        "color": "#0b1c2a"
+      }
+    },
+    {
+      "id": "s6-failure",
+      "source": "artifacts/video/raw/s6-failure.webm",
+      "in": 0.5199999999999996,
+      "out": 20.52,
+      "speed": 1.06,
+      "editStart": 132.7833962264151,
+      "editEnd": 151.651320754717,
+      "heldLastFrame": 0,
+      "label": "App recording · Synthetic data · Deterministic demo",
+      "data": "synthetic",
+      "actions": [
+        {
+          "at": 2.478,
+          "what": "compare with cash 1000"
+        },
+        {
+          "at": 3.081,
+          "what": "show no-plan verdict"
+        }
+      ],
+      "narration": {
+        "file": "artifacts/audio/scenes/s6-failure.wav",
+        "seconds": 10.78,
+        "placedAt": 133.1333962264151
+      },
+      "captions": [
+        {
+          "start": 133.1333962264151,
+          "end": 138.18067946340932,
+          "text": "If nothing in this candidate set meets your conditions, ExitPlan says so plainly."
+        },
+        {
+          "start": 138.18067946340932,
+          "end": 143.9133962264151,
+          "text": "It does not claim that no solution exists in the whole market, and there is nothing to sign."
+        }
+      ],
+      "fade": {
+        "in": 0.125,
+        "out": 0.125,
+        "color": "#0b1c2a"
+      }
+    },
+    {
+      "id": "s7-scope",
+      "source": "artifacts/video/raw/s7-scope.webm",
+      "in": 0,
+      "out": 14.96,
+      "speed": 1.06,
+      "editStart": 151.651320754717,
+      "editEnd": 168.131320754717,
+      "heldLastFrame": 2.367,
+      "label": "Explainer",
+      "data": "summary",
+      "actions": [],
+      "narration": {
+        "file": "artifacts/audio/scenes/s7-scope.wav",
+        "seconds": 15.48,
+        "placedAt": 152.001320754717
+      },
+      "captions": [
+        {
+          "start": 152.001320754717,
+          "end": 158.33058183846086,
+          "text": "So far: on a fork, ExitPlan beat the best single sale in five of eight fixed cases."
+        },
+        {
+          "start": 158.33058183846086,
+          "end": 164.8886113951111,
+          "text": "On Devnet, a two-sale plan executed and a failing one rolled back, from a test wallet."
+        },
+        {
+          "start": 164.8886113951111,
+          "end": 167.48132075471702,
+          "text": "Real user demand is not shown yet."
+        }
+      ],
+      "fade": {
+        "in": 0.125,
+        "out": 0.125,
+        "color": "#0b1c2a"
+      }
+    },
+    {
+      "id": "s8-ask",
+      "source": "artifacts/video/raw/s8-ask.webm",
+      "in": 0,
+      "out": 10,
+      "speed": 1.06,
+      "editStart": 168.131320754717,
+      "editEnd": 178.761320754717,
+      "heldLastFrame": 1.196,
+      "label": "End card",
+      "data": "none",
+      "actions": [],
+      "narration": {
+        "file": "artifacts/audio/scenes/s8-ask.wav",
+        "seconds": 9.63,
+        "placedAt": 168.481320754717
+      },
+      "captions": [
+        {
+          "start": 168.481320754717,
+          "end": 171.485880754717,
+          "text": "Hold multi-outcome positions on pm-AMM?"
+        },
+        {
+          "start": 171.485880754717,
+          "end": 178.11132075471698,
+          "text": "Try ExitPlan on Devnet, even without a wallet, and tell us which limits you would set."
+        }
+      ],
+      "fade": {
+        "in": 0.125,
+        "out": 0.125,
+        "color": "#0b1c2a"
+      }
+    }
+  ]
+}

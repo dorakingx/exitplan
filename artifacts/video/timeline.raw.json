@@ -225,7 +225,7 @@
       "file": "artifacts/video/raw/s8-ask.webm",
       "plannedSeconds": 10,
       "recordedSeconds": 10,
-      "label": "End card (URL only once a public URL exists)",
+      "label": "End card",
       "data": "none",
       "captions": [
         {

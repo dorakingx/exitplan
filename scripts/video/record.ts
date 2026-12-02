@@ -1,4 +1,4 @@
-// Records the DRAFT demo scenes from the production build at 1920×1080 (silent; narration on hold).
+// Records the DRAFT demo scenes from the production build at 1920×1080 (silent; narration is added by assemble-narrated.ts).
 // Captions and corner labels are injected into the recording context only — never into product code.
 // Numbers on screen come from the real app; evidence cards are generated from artifacts/runs/benchmark-summary.json.
 import fs from "node:fs";
@@ -17,6 +17,8 @@ const BURN = process.env.BURN === "1";
 const TOP = 64, BAND = 200;
 const rawDir = path.join(root, "artifacts", "video", BURN ? "raw-burn" : "raw");
 
+/** ONLY=s8-ask,s7-scope re-records just those scenes and merges them into the existing timeline. */
+const ONLY = process.env.ONLY ? new Set(process.env.ONLY.split(",")) : null;
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 function cues(text: string, dur: number) {
@@ -73,6 +75,7 @@ function card(title: string, lines: string[], foot: string) {
 const timeline: unknown[] = [];
 const browser = await chromium.launch();
 for (const sc of scenes) {
+  if (ONLY && !ONLY.has(sc.id)) continue;
   if (sc.mode === "PENDING") { timeline.push({ id: sc.id, status: "pending", reason: "no real Devnet execution yet" }); continue; }
   const ctx = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1, recordVideo: { dir: rawDir, size: { width: W, height: H } } });
   const page = await ctx.newPage();
@@ -114,7 +117,7 @@ for (const sc of scenes) {
     await page.goto(card("Verified vs not yet verified", ["Local fork: fits in one tx; better than the best single sale in 5 of 8 fixed cases, equal in 3", "Devnet: 2-sale tx executed and verified; failing 2nd sale rolled back (test wallet)", "Not measured: real user demand"], "Devnet only · mUSDC is mock USDC"));
     await overlay(page, sc.mode); startCaptions();
   } else if (sc.id === "s8-ask") {
-    await page.goto(card("Hold multi-outcome positions on pm-AMM?", ["Try ExitPlan on Devnet", "Tell us which limits you would set"], "Public URL: not yet published"));
+    await page.goto(card("Hold multi-outcome positions on pm-AMM?", ["Try ExitPlan on Devnet: exitplan-phi.vercel.app", "No wallet needed for the read-only preview", "Tell us which limits you would set"], "Devnet only · mUSDC is mock USDC · github.com/dorakingx/exitplan"));
     await overlay(page, sc.mode); startCaptions();
   } else {
     await page.goto(BASE);
@@ -155,4 +158,11 @@ for (const sc of scenes) {
   console.log("recorded", sc.id, recorded.toFixed(1), "s");
 }
 await browser.close();
-fs.writeFileSync(path.join(root, "artifacts", "video", BURN ? "timeline.raw.burn.json" : "timeline.raw.json"), JSON.stringify({ burnedCaptions: BURN, scenes: timeline }, null, 2));
+const tlPath = path.join(root, "artifacts", "video", BURN ? "timeline.raw.burn.json" : "timeline.raw.json");
+let out = timeline as { id: string }[];
+if (ONLY) {
+  const prev = JSON.parse(fs.readFileSync(tlPath, "utf8"));
+  const fresh = new Map(out.map((t) => [t.id, t]));
+  out = (Array.isArray(prev) ? prev : prev.scenes).map((t: { id: string }) => fresh.get(t.id) ?? t);
+}
+fs.writeFileSync(tlPath, JSON.stringify({ burnedCaptions: BURN, scenes: out }, null, 2));
