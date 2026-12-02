@@ -1,4 +1,6 @@
-# Submission draft (not submitted)
+# Submission (submitted 2026-12-02 09:01 JST)
+
+Submitted to Perps and Prediction Markets with the pm-AMM bounty track: https://hackathons.solana.com/hackathons/perps-and-prediction-markets/projects/95062fa9-31d9-42e6-be73-097f3b488b4f (visible to judges; projects stay private until after judging). The exact text entered is in `submission-form.md`. Video link not added yet.
 
 Deadline: **Tue 8 Dec 2026, 4:00pm ET = Wed 9 Dec 06:00 JST**. Edits are allowed until then.
 
