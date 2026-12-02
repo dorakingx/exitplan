@@ -1,0 +1,14 @@
+{
+  "voice": "Kore",
+  "style": "Read in a calm, clear, warm tone for a product demo. Moderate pace with natural pauses.",
+  "scenes": [
+    { "id": "s1-problem", "text": "Need cash from several outcome tokens in one event? Every sale quietly cuts some outcome's payout, and cancellation, where every NO pays, is easy to forget. ExitPlan shows what each plan does to every outcome, then executes it in one transaction." },
+    { "id": "s2-inputs", "text": "Here is a position: YES on teams A and B, NO on team C. I need twenty mUSDC now. Team A or B winning may cost me up to twenty, team C winning nothing, and cancellation at most ten." },
+    { "id": "s3-compare", "text": "Compare plans. The closest single sale, thirty-four NO C, reaches the cash, but if the group is cancelled I lose fourteen, over my limit of ten, so it is rejected. Selling thirty-five YES A and thirty-five YES B together gives twenty point five eight, and every outcome, including cancellation, stays within its limit." },
+    { "id": "s4-fork-proof", "text": "On a local fork running the real pm-AMM program, redeeming pairs plus two sales fits in one transaction: about one point one million compute units, and under nine hundred bytes. If the second sale falls short, everything reverts. In eight test cases fixed in advance, ExitPlan alone met the limits in three, and kept more value in two." },
+    { "id": "s5-devnet-exec", "text": "On Devnet, the same pipeline executed a two-sale plan in one transaction. The guaranteed minimum was six mUSDC; the transaction data shows six point zero three received. A deliberately failing second sale rolled back the first, and no token balance changed." },
+    { "id": "s6-failure", "text": "If nothing in this candidate set meets your conditions, ExitPlan says so plainly. It does not claim that no solution exists in the whole market, and there is nothing to sign." },
+    { "id": "s7-scope", "text": "So far: on a fork, ExitPlan beat the best single sale in five of eight fixed cases. On Devnet, a two-sale plan executed and a failing one rolled back, from a test wallet. Real user demand is not shown yet." },
+    { "id": "s8-ask", "text": "Hold multi-outcome positions on pm-AMM? Try ExitPlan on Devnet, even without a wallet, and tell us which limits you would set." }
+  ]
+}

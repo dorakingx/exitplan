@@ -10,6 +10,7 @@ artifacts/video/raw/
 artifacts/video/*.mp4
 artifacts/audio/*.wav
 artifacts/audio/raw/
+artifacts/audio/scenes/
 test-results/
 playwright-report/
 .DS_Store

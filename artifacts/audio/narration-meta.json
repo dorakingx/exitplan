@@ -1,6 +1,17 @@
 {
-  "updated": "2026-12-01T21:55:00+09:00",
-  "status": "not-run",
-  "reason": "AI-voice use is not confirmed by the official hackathon pages (docs/hackathon-rules.md). Per instructions, Gemini TTS is on hold; no Keychain access, no API calls, no fallback TTS.",
-  "planned": { "api": "Gemini Interactions API", "candidate_model": "gemini-3.8-flash-tts", "candidate_voice": "Kore", "verified": false }
+  "attempts": [
+    {
+      "scene": "s8-ask",
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Kore",
+      "textHash": "19fbd95f6e5cc4f5",
+      "attempt": 1,
+      "at": "2026-12-02T01:18:52.454Z",
+      "http": 429,
+      "ms": 483,
+      "error": "{\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 10 requests per day on Free Tier). Please retry in 6h41m7s or upgrade your tier at https://ai.dev/rate-limit.\",\"code\":\"too_many_requests\"}}"
+    }
+  ],
+  "scenes": {},
+  "updated": "2026-12-02T01:18:52.948Z"
 }
