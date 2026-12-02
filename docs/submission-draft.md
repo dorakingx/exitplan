@@ -1,6 +1,6 @@
 # Submission (submitted 2026-12-02 09:01 JST)
 
-Submitted to Perps and Prediction Markets with the pm-AMM bounty track: https://hackathons.solana.com/hackathons/perps-and-prediction-markets/projects/95062fa9-31d9-42e6-be73-097f3b488b4f (visible to judges; projects stay private until after judging). The exact text entered is in `submission-form.md`. Video link not added yet.
+Submitted to Perps and Prediction Markets with the pm-AMM bounty track: https://hackathons.solana.com/hackathons/perps-and-prediction-markets/projects/95062fa9-31d9-42e6-be73-097f3b488b4f (visible to judges; projects stay private until after judging). The exact text entered is in `submission-form.md`. Pitch video added: https://youtu.be/XXdJ5N_ais0 (public, English caption track).
 
 Deadline: **Tue 8 Dec 2026, 4:00pm ET = Wed 9 Dec 06:00 JST**. Edits are allowed until then.
 
@@ -54,6 +54,6 @@ Try it without a wallet: https://exitplan-phi.vercel.app → Live Devnet → "Pr
 
 Honest status: Devnet only; developer self-tests only — no user traction is claimed. Built from scratch during the hackathon (first commit 1 Dec 2026). Open-source components used via npm: @pm-amm/sdk, @solana/web3.js, @anchor-lang/core, @solana/spl-token, wallet-adapter, React, Vite, LiteSVM (tests).
 
-**Links:** GitHub https://github.com/dorakingx/exitplan · Live demo https://exitplan-phi.vercel.app · Video: (add the YouTube link after upload)
+**Links:** GitHub https://github.com/dorakingx/exitplan · Live demo https://exitplan-phi.vercel.app · Video https://youtu.be/XXdJ5N_ais0
 
 **Sponsor track:** Best use of the pm-AMM by PREDICT

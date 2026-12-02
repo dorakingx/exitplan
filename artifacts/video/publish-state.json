@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-01T22:45:00+09:00",
+  "updated": "2026-12-02T09:20:00+09:00",
   "production": {
-    "status": "draft",
+    "status": "published",
     "file": "artifacts/video/exitplan-demo.draft.mp4",
     "seconds": 174.29,
     "note": "silent, no burned-in captions; s5 shows recorded Devnet results (no browser-wallet UI recording yet)"
@@ -10,36 +10,40 @@
     "status": "not-run"
   },
   "rule_compliance": {
-    "status": "unconfirmed",
-    "open": [
-      "sponsor 'short demo' length/format",
-      "AI voice permission",
-      "prior publication / public timing",
-      "platform 'private until judging' vs external video"
+    "status": "checked 2026-12-02",
+    "notes": [
+      "platform pitch video: 3 min max (174.29 s)",
+      "AI voice not used (silent video)",
+      "owner approved public visibility in chat"
     ]
   },
   "upload": {
-    "status": "not-run",
-    "reason": "publication conditions unconfirmed; no external upload of any visibility"
+    "status": "done",
+    "platform": "YouTube",
+    "channel": "Doraking (@dorakingxyz)",
+    "url": "https://youtu.be/XXdJ5N_ais0",
+    "visibility": "public",
+    "title": "ExitPlan — Multi-outcome cash-out in one atomic pm-AMM transaction | Solana Devnet demo",
+    "made_for_kids": false,
+    "ai_disclosure": "No (screen recording of the real app)",
+    "language": "English"
   },
   "post_publish_check": {
-    "status": "not-applicable"
+    "status": "done",
+    "oembed": "200, title and channel match",
+    "watch_page": "200",
+    "hackathon_submission": "Pitch Video link saved and shown on the project page"
   },
-  "resume_when": [
-    "Devnet execution recorded with signature + meta check",
-    "official rules confirm demo format and AI-voice use",
-    "owner approves publication"
-  ],
   "captions": {
     "delivery": "external SRT uploaded as a YouTube caption track (not burned in, not embedded as mov_text)",
     "file": "artifacts/video/exitplan-demo.srt",
     "language": "en",
     "upload_steps": [
-      "YouTube Studio \u2192 Content \u2192 the video \u2192 Subtitles",
+      "YouTube Studio → Content → the video → Subtitles",
       "Add language: English",
-      "Add subtitles \u2192 Upload file \u2192 With timing \u2192 select exitplan-demo.srt",
+      "Add subtitles → Upload file → With timing → select exitplan-demo.srt",
       "Publish the track; after publishing confirm English appears in the player's CC menu"
     ],
-    "status": "not-run"
+    "status": "uploaded: English (United States) track from exitplan-demo.srt, with timing"
   }
 }
