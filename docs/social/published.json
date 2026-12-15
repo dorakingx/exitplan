@@ -1,0 +1,41 @@
+{
+  "project": "exitplan",
+  "approved": "2026-12-15 by Tomoya in chat (\"Publish all\")",
+  "published": [
+    {
+      "platform": "devto",
+      "account": "doraking",
+      "url": "https://dev.to/doraking/exitplan-cashing-out-of-several-prediction-market-outcomes-in-one-transaction-solana-devnet-33bm",
+      "time": "2026-12-15T04:47Z",
+      "text_hash": "a22f10b913426bc7",
+      "verified": "logged-out 200; title in page; og:image = DEV-generated cover (uploads/articles/tghejdifpy3s8hhlmn7q.jpg); no Liquid error; AI disclosure: Fully Autonomous",
+      "note": "DEV's editor has no description field: og:description is the article's opening excerpt, not the description in the front matter"
+    },
+    {
+      "platform": "bluesky",
+      "account": "doraking.bsky.social",
+      "url": "https://bsky.app/profile/doraking.bsky.social/post/3n4onjigkus25",
+      "time": "2026-12-15T04:48:34Z",
+      "text_hash": "6af9e514e30f9296",
+      "verified": "public API getAuthorFeed: text identical; external embed = article URL with thumbnail; page 200 logged-out",
+      "method": "browser (no app password in Keychain)"
+    },
+    {
+      "platform": "x",
+      "account": "dorakingxyz",
+      "url": "https://x.com/dorakingxyz/status/2132699490750722346",
+      "time": "2026-12-15T04:49:16Z",
+      "text_hash": "90b25c89e0c37969",
+      "verified": "post page: text matches, link card shows the article title; URL 200 logged-out; syndication API returns the text"
+    },
+    {
+      "platform": "substack_note",
+      "account": "doraking",
+      "url": "https://substack.com/@doraking/note/c-413052175",
+      "time": "2026-12-15T04:50Z",
+      "text_hash": "f3f1801ddbd5a6bf",
+      "verified": "note page shows the text and the article card; URL 200 logged-out",
+      "note": "506 characters with the real URL, over the 500 house limit (not a Substack limit); posted unchanged as approved"
+    }
+  ]
+}

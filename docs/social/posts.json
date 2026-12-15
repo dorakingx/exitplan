@@ -1,0 +1,12 @@
+{
+  "article_url": "https://dev.to/doraking/exitplan-cashing-out-of-several-prediction-market-outcomes-in-one-transaction-solana-devnet-33bm",
+  "posts": {
+    "x": "Selling one outcome token for cash can quietly break the cancel case, where every NO pays.\n\nI wrote up ExitPlan: two sales in one atomic pm-AMM transaction, with a loss limit for every outcome. Devnet only, with the honest numbers and gaps.\n\nhttps://dev.to/doraking/exitplan-cashing-out-of-several-prediction-market-outcomes-in-one-transaction-solana-devnet-33bm\n\n#Solana",
+    "bluesky": "Selling one outcome token for cash can quietly break the cancel case, where every NO pays.\n\nI wrote up ExitPlan: two sales in one atomic Solana transaction, with a loss limit for every outcome. Devnet only; the limits and untested parts are in the post.",
+    "substack_note": "New write-up: ExitPlan, a Devnet app I built for a Solana hackathon.\n\nIt cashes out part of a multi-outcome prediction position in one atomic transaction, with a loss limit for every outcome, cancellation included. In 8 test cases fixed in advance and run on a local fork, it was the only plan that met the limits in 3 and kept more value in 2. No users yet; the gaps are in the post.\n\nhttps://dev.to/doraking/exitplan-cashing-out-of-several-prediction-market-outcomes-in-one-transaction-solana-devnet-33bm"
+  },
+  "card": {
+    "title": "ExitPlan: cashing out of several prediction-market outcomes in one transaction (Solana Devnet)",
+    "description": "A Devnet app that sells part of a multi-outcome pm-AMM position in one atomic Solana transaction, with a loss limit for every outcome, cancellation included."
+  }
+}
